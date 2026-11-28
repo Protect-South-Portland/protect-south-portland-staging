@@ -1194,6 +1194,31 @@ blockquote {
 
 .cal-add__hint { color: var(--muted); }
 
+/* feedback #13 (2026-11-28): the calendar popup gains a visible [X] close
+   control, reusing the alert-strip close grammar (bordered &times;, aria
+   label, hover, focus ring) in the menu's own light colours */
+.cal-add__close {
+  position: absolute;
+  top: 6px;
+  right: 8px;
+  background: transparent;
+  border: 2px solid var(--teal-900);
+  border-radius: 4px;
+  color: var(--ink);
+  font-size: 1rem;
+  line-height: 1;
+  padding: 2px 8px;
+  cursor: pointer;
+}
+
+.cal-add__close:hover { background: var(--teal-100); }
+
+.cal-add__close:focus-visible { outline: 3px solid var(--teal-900); outline-offset: 2px; }
+
+/* the first link spans the full menu width; this keeps its click area out
+   from under the close button */
+.cal-add__menu a:first-of-type { padding-right: 36px; }
+
 .cal-add__other code {
   font-size: 0.78rem;
   word-break: break-all;

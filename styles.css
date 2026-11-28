@@ -990,30 +990,6 @@ blockquote {
 
 .card--photo .card__more { display: inline-block; padding-bottom: 12px; }
 
-/* ---------- footer action strip (ruling A, 2026-11-05) ---------- */
-
-.action-strip {
-  background: var(--cyan-soft);
-  border-bottom: 1px solid var(--line);
-  font-size: 0.92rem;
-  color: var(--ink);
-}
-
-/* Row 135 (2026-11-25): the links take the dark red-kite step, 6.40:1 on
-   --cyan-soft; the hover darkens to --red-kite-darker at 8.10:1. The old
-   #de5021 on --cyan-soft) measured 3.48:1, under AA for this
-   16.6px/800 text, so the retarget fixes a standing miss rather than
-   trading one accent for another. */
-.action-strip a { color: var(--red-kite-dark); font-weight: 800; }
-
-.action-strip a:hover { color: var(--red-kite-darker); text-decoration: none; }
-
-.action-strip p {
-  margin: 0;
-  padding: 10px 20px;
-  text-align: center;
-}
-
 /* ---------- placeholder blocks (operator decisions) ---------- */
 
 .placeholder-block {

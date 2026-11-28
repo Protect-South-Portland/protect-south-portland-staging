@@ -987,6 +987,10 @@ blockquote {
 
 .figure--half { max-width: 620px; }
 
+/* Width cap for the annotated lecture-hall map, 845px real size (operator
+   map directive, 2026-11-28): never upscale past the image's own pixels. */
+.figure--map { max-width: 845px; }
+
 /* campaign cards with a photo head */
 
 .card--photo { padding: 0 0 4px; }

@@ -103,8 +103,15 @@
     var note = document.createElement('span');
     note.className = 'staging-bar__updated';
     var updated = 'Last updated: ' + easternTime(manifest.served);
+    var buildSha = null;
     if (manifest.head) {
-      updated += ' (' + String(manifest.head).slice(0, 12) + '). ';
+      buildSha = String(manifest.head).slice(0, 12);
+      updated += ' (' + buildSha + '). ';
+      /* Operator directive 2026-11-28: the Feedback link seeds the GitHub
+         new-issue title with the build sha the bar displays - one source of
+         truth (buildSha), URL-encoded; the template param stays. */
+      feedback.href = FEEDBACK_URL + '&title=' +
+        encodeURIComponent('[' + buildSha + '] Feedback on Staging Site');
     }
     note.textContent = updated;
     bar.insertBefore(note, feedback);

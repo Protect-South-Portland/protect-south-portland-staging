@@ -508,8 +508,10 @@ img { max-width: 100%; height: auto; }
 .btn--light:hover { background: var(--teal-100); }
 
 /* Design-system rule (operator ruling 2026-11-28): a container whose content
-   is only buttons centers them; text-and-button lines stay left-aligned. */
-.cta-row { text-align: center; }
+   is only buttons centers them; text-and-button lines stay left-aligned.
+   Row owns spacing: flex + 12px gap (operator ruling 2026-11-28, matching
+   the ask-card convention), replacing the literal &nbsp; separators. */
+.cta-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
 
 /* ---------- the family's keyboard ring ----------------------------------
 

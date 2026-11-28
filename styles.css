@@ -1147,7 +1147,10 @@ blockquote {
   .ask-step__action { margin-top: auto; padding-top: 14px; }
 }
 
-.cal-add { position: relative; }
+/* 2026-11-28 (operator directive): the meeting column's control line carries
+   the dropdown AND the More details button side by side, so the dropdown
+   renders inline in the centered action line instead of as a block */
+.cal-add { position: relative; display: inline-block; }
 
 .cal-add summary { list-style: none; }
 

@@ -507,6 +507,10 @@ img { max-width: 100%; height: auto; }
 .btn--light { background: #fff; color: var(--teal-900); }
 .btn--light:hover { background: var(--teal-100); }
 
+/* Design-system rule (operator ruling 2026-11-28): a container whose content
+   is only buttons centers them; text-and-button lines stay left-aligned. */
+.cta-row { text-align: center; }
+
 /* ---------- the family's keyboard ring ----------------------------------
 
    Every member of the family needs a ring a keyboard reader can see. Until

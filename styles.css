@@ -438,6 +438,10 @@ img { max-width: 100%; height: auto; }
 
 .hero__meta { margin: 0; font-size: 0.95rem; color: var(--cyan-soft); }
 
+/* The hero ask list (operator edit 2026-11-28): sits between hero__meta and
+   hero__ask, inherits their size and color so the card reads as one block. */
+.hero__list { margin: 0.5rem 0 0; padding-left: 1.25rem; font-size: 0.95rem; color: var(--cyan-soft); }
+
 .hero__ask { margin: 0; }
 
 /* The ask line's pill, scoped to the hero card (board item #14 filer

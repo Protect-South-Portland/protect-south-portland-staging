@@ -1081,7 +1081,36 @@ blockquote {
   margin-bottom: 2.4em;
 }
 
-.callout--ask .btn { margin-bottom: 0; }
+/* The ask panel's CTA row: the two pills are anchors in one paragraph, and
+   with every margin stripped (`.callout--ask .btn` below,
+   `.callout p:last-child` at line 734) their only separator was the single
+   text space between them - they rendered touching and flush against the
+   card's bottom padding edge (operator screenshot, decision
+   dl-20261128T154217-1bad via the lane). The row owns the spacing, the
+   same convention as `.signup .btn` ("margin: 0; the row owns this
+   button's spacing"): the paragraph becomes a wrapping flex row with a
+   12px gap, the pills drop their own margins entirely, and a 6px bottom
+   offset on the row keeps the pills off the card's padding edge - chosen
+   at both pinning widths (412, 1440) as the smallest offset that visibly
+   separates the pills from the edge without reading as a stray band.
+   act-now.html's panel carries no such paragraph (its last child is the
+   .ask-steps grid), so this rule moves nothing there; the pill margin
+   zero does move its buttons, and the suite's spacing pins cover that
+   page. The inline space between the anchors stays in the markup and is
+   irrelevant under flex gap. */
+.callout--ask p:last-child { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin-bottom: 6px; }
+.callout--ask .btn { margin: 0; }
+
+/* The panel's headings: the base h2/h3 rules paint var(--teal-900), the
+   same fill the panel carries, so a heading inside the card rendered
+   invisible (1:1, WCAG 1.4.3 - the dec-1-workshop card title, PR #161
+   round-1 review FAIL). The ink follows the site's one dark-band heading
+   precedent, `.section--teal h2, .section--teal h3 { color: #fff; }`
+   (11.49:1 on --teal-900); the top margin is carried here so the card's
+   first heading sits flush with the panel's padding and pages need no
+   inline style. act-now.html's panel carries no heading today; the rule
+   protects it if one is ever added. */
+.callout--ask h2, .callout--ask h3 { color: #fff; margin-top: 0; }
 
 .callout--ask .btn:focus-visible { outline-color: var(--cyan-soft); }
 
@@ -1148,6 +1177,20 @@ blockquote {
 
   .ask-step__action { margin-top: auto; padding-top: 14px; }
 }
+
+/* 2026-11-28 (PR #164 review verdict, spacing repair): at phone width the
+   meeting column's control line wraps the calendar summary and the More
+   details pill onto two lines, and with the pills' margins zeroed above
+   (`.callout--ask .btn`) the wrapped pair touched edge to edge at 0px and
+   read as one white blob - the dl-20261128T154217-1bad defect class again.
+   The row owns its spacing the way `.cta-row` and the dec-1 ask card's row
+   do (506f355): a wrapping flex row with a 12px gap, each control centered
+   on both axes, so the gap is real between pills on one line and between
+   the wrapped lines. Scoped to `.ask-step__action`, which only act-now.html
+   carries, so the dec-1 card's pinned `p:last-child` row does not move.
+   Browser-measured at 412 (two lines, 12px) and 1440 (one line) in
+   tests/evidence/act-now-action-row-wrap-gap-2026-11-28/. */
+.ask-step__action { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 12px; }
 
 /* 2026-11-28 (operator directive): the meeting column's control line carries
    the dropdown AND the More details button side by side, so the dropdown

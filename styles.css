@@ -1106,7 +1106,7 @@ blockquote {
    invisible (1:1, WCAG 1.4.3 - the dec-1-workshop card title, PR #161
    round-1 review FAIL). The ink follows the site's one dark-band heading
    precedent, `.section--teal h2, .section--teal h3 { color: #fff; }`
-   (11.49:1 on --teal-900); the top margin is carried here so the card's
+   (11.57:1 on --teal-900); the top margin is carried here so the card's
    first heading sits flush with the panel's padding and pages need no
    inline style. act-now.html's panel carries no heading today; the rule
    protects it if one is ever added. */

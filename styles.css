@@ -476,6 +476,12 @@ img { max-width: 100%; height: auto; }
 
 .btn {
   display: inline-block;
+  /* 2026-11-29 (operator report, post-flip): a label long enough to wrap at
+     phone width rendered its second line flush left, because an inline-block
+     without text-align inherits the row's start alignment. Centered so every
+     wrapped pill reads as one label; single-line pills size to their content,
+     so nothing moves for them. */
+  text-align: center;
   /* a button always keeps its own breathing room, so a wrapping paragraph
      with zeroed margins can never squash it against the text around it */
   margin: 0.4rem 0;
@@ -1120,8 +1126,19 @@ blockquote {
   gap: 18px;
 }
 
+/* 2026-11-29 (#11 refiled, 2026-11-26): the 40px gutter from row 150 still
+   read crowded at desktop widths - the left column's left-aligned text runs
+   flush to the gutter, so 40px read as one continuous text field. 64px is the
+   widest step measured that keeps the ask ledes' wraps intact: candidate gaps
+   40/48/56/64/72 were measured in headless Chromium at 412/768/1024/1100/
+   1243/1440 (probe_gutter.py in tests/evidence/act-now-feedback-2026-11-29/),
+   and 72px orphaned the first ask paragraph's last line at 1100, 1243 and
+   1440, which the no-orphan pin forbids. 64px holds every pin width at two or
+   more words on the last line. The 1024 single-word last line reproduces at
+   the shipped 40px too, so it is pre-existing and not this rule's doing. The
+   stacked mobile shape keeps its 18px gap. */
 @media (min-width: 720px) {
-  .ask-steps { grid-template-columns: 1fr 1fr; gap: 40px; }
+  .ask-steps { grid-template-columns: 1fr 1fr; gap: 64px; }
 }
 
 .ask-step .lede { margin: 0; }

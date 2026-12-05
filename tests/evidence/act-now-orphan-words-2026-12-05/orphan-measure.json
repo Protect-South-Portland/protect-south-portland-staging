@@ -1,45 +1,43 @@
 {
-  "leg": "Act-now ask-paragraph orphan measurements, re-recorded after the timed-banner leg (ledger row 151's pin)",
+  "leg": "Act-now ask-paragraph orphan measurements, re-recorded by the post-Dec 1 cleanup leg (ledger row 151's pin)",
   "recorded": "2026-12-05",
-  "method": "headless Chromium over a fresh `python3 tools/build.py --today 2026-11-30` tree, served over http: for every .callout--ask .ask-step .lede paragraph, per-word Range rects grouped by line-top; last-line word count recorded at the two pinning widths, with the page clock pinned to 2026-11-30 so the timed alert banner renders as it does inside its window",
-  "page_sha256": "684ddb9ea1b8b8c0dc4f17a36998d388f88531e15629274a46ef70bba4f19bb3",
+  "method": "headless Chromium over a fresh `tools/build.py --today 2026-11-30` fixture tree (the shared banner-window build the suite uses): for every .callout--ask .ask-step .lede paragraph, per-word Range rects grouped by line-top; last-line word count recorded at the two pinning widths",
+  "page_sha256": "341a7cb40faff31ab4db5b4619a806c9a0b8954fee7012135d855856caa0d297",
   "pin_contract": "the sha256 must equal the built act-now.html's hash at test time, so any copy change invalidates the pin until a fresh measurement is recorded; every last_line_word_count must be >= 2",
   "widths": {
     "412": [
       {
-        "last_line_word_count": 2,
-        "last_line": "city\u2019s authority.",
-        "opening": "Email the Council and as"
+        "opening": "Email the Council with f",
+        "last_line": "Email the Council with four asks",
+        "last_line_word_count": 6
       },
       {
-        "last_line_word_count": 2,
-        "last_line": "Council meeting.",
-        "opening": "Wear green and come to t"
+        "opening": "Come to City Council mee",
+        "last_line": "when you come.",
+        "last_line_word_count": 3
       },
       {
-        "last_line_word_count": 3,
-        "last_line": "637 Highland Ave.",
-        "opening": "The meeting is Tuesday, "
+        "opening": "Report an odor. Every re",
+        "last_line": "the public record the Council sees.",
+        "last_line_word_count": 6
       }
     ],
     "1440": [
       {
-        "last_line_word_count": 7,
-        "last_line": "special counsel advises about the city\u2019s authority.",
-        "opening": "Email the Council and as"
+        "opening": "Email the Council with f",
+        "last_line": "Email the Council with four asks",
+        "last_line_word_count": 6
       },
       {
-        "last_line_word_count": 9,
-        "last_line": "Wear green and come to the City Council meeting.",
-        "opening": "Wear green and come to t"
+        "opening": "Come to City Council mee",
+        "last_line": "green when you come.",
+        "last_line_word_count": 4
       },
       {
-        "last_line_word_count": 8,
-        "last_line": "Portland High School Lecture Hall, 637 Highland Ave.",
-        "opening": "The meeting is Tuesday, "
+        "opening": "Report an odor. Every re",
+        "last_line": "the Council sees.",
+        "last_line_word_count": 3
       }
     ]
-  },
-  "why_a_new_recording": "The timed-banner leg (operator instruction 2026-12-05: 'timed alert banners should be removed after their time has passed. Also warrants a daily automation') changed every built page's bytes: the alert strip gained data-ends plus a sunset branch, and the served tree then lost the banner entirely once its Dec. 1 window closed. The pin's own contract says a moved sha256 needs a fresh browser measurement, so it was re-run. Every count and every last line is identical to the 2026-11-25 recording (412: 2/2/3, 1440: 7/9/8), because the banner sits above <main> and never changes an ask paragraph's width. Only page_sha256 moved. This is a new directory on purpose: the 2026-11-25 recording stays exactly as it was measured, with the sha of the page it measured.",
-  "remeasured_after_videos_page": "2026-12-05, after rebasing onto the videos page (fork main 708d182, PR #1): act-now.html gained the Watch the meetings card below the ask block, so the built page's sha256 moved to 684ddb9ea1b8b8c0dc4f17a36998d388f88531e15629274a46ef70bba4f19bb3. Per this recording's own contract both probes were re-run in headless Chromium at 412x900 and 1440x900 against the rebuilt page, with the timed banner inside its window. Every measured number is identical to the recording above; only page_sha256 moved (and the captures now show the new card)."
+  }
 }

@@ -82,7 +82,16 @@ body {
   font-family: "Lato", "Avenir Next", Avenir, "Segoe UI", system-ui, -apple-system, sans-serif;
   font-size: 1rem;
   line-height: 1.65;
+  /* 2026-12-05 release gate: a page shorter than the viewport (the 404 page)
+     left a white band under the dark footer at desktop widths. The shell is
+     a flex column, main takes the leftover height, and the footer closes the
+     viewport bottom. Pages taller than the viewport are unchanged. */
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
 }
+
+main { flex: 1 0 auto; }
 
 /* Headlines take the experiment's contrasting face: Bitter, a slab serif,
    against Lato's humanist sans (2026-11-25 visual-brand experiment). The serif fallback keeps a
@@ -1011,7 +1020,11 @@ blockquote {
   border-radius: 13px 13px 0 0;
 }
 
-.card--photo .card__body { padding: 16px 20px 12px; }
+/* 2026-12-05 release gate: the body is a flex column so the paragraph's
+   flex:1 below actually pushes the action link to the card bottom. The body
+   rule used to leave the paragraph as a plain block inside a non-flex box,
+   so with uneven copy lengths the action links sat at different heights. */
+.card--photo .card__body { padding: 16px 20px 12px; display: flex; flex-direction: column; flex: 1; }
 
 .card--photo h3 { margin: 0 0 8px; }
 
@@ -1139,6 +1152,15 @@ blockquote {
    stacked mobile shape keeps its 18px gap. */
 @media (min-width: 720px) {
   .ask-steps { grid-template-columns: 1fr 1fr; gap: 64px; }
+
+  /* 2026-12-05 release gate: the panel carries three asks now, and plain
+     auto-placement put the report step in row 2 column 1 with column 2 empty
+     (the full-class review flagged the empty dark half at 768, 1100 and
+     1440). The email step spans both rows in the left column and the two
+     short asks stack in the right column, so both columns fill. The
+     per-column controls keep their shared bottom axis through the
+     .ask-step flex rule below. */
+  .ask-steps .ask-step:first-child { grid-row: 1 / 3; }
 }
 
 .ask-step .lede { margin: 0; }
@@ -1299,10 +1321,11 @@ blockquote {
 @media (min-width: 720px) {
   .card-grid--act { grid-template-columns: 1fr 1fr; }
 
-  /* the redundancy ruling (2026-11-25): the act grid's first card spans the
-     full row so the removal of its former pair leaves no hole - the story
-     card reads wide, the two text asks pair below */
-  .card-grid--act .card:first-child { grid-column: 1 / -1; }
+  /* 2026-12-05 release gate: the grid carries four cards now (the videos leg
+     added Watch the meetings), so it pairs them 2x2 and the story card keeps
+     its glow as the only emphasis. The first-child full-row span below was
+     written for three cards (row 129) and left the fourth card alone beside a
+     half-row hole at every width above 720; it is retired with this leg. */
 }
 
 .card--glow { box-shadow: 0 0 0 4px var(--cyan-soft), var(--shadow); }

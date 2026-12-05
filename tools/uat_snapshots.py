@@ -138,6 +138,55 @@ def bb_close(session):
                    capture_output=True, text=True)
 
 
+# The timed alert banner removes itself once its data-ends has passed
+# (operator instruction 2026-12-05: "timed alert banners should be removed
+# after their time has passed"). A browser pin that measures the banner
+# therefore has to run on a date inside the banner's window; the real clock is
+# already past the Dec. 1 window, so without a pin the sticky, hit-test and
+# staging-stack probes would all measure an empty seat.
+BANNER_CLOCK_YMD = (2026, 12, 1)
+
+
+def pin_page_clock_js(ymd=BANNER_CLOCK_YMD, utc_hour=17):
+    """JS that pins the page's Date before any page script runs.
+
+    17:00 UTC is noon Eastern, so the pinned local date is the requested day
+    in every US timezone. Register it with page.evaluateOnNewDocument (the
+    harness's init-script hook): it lands before the document's inline
+    scripts, so the shipped banner script reads the pinned day. The shim
+    passes explicit constructor arguments through, so `new Date(iso)` in the
+    staging bar still parses.
+    """
+    year, month, day = ymd
+    return (
+        "await p.evaluateOnNewDocument(() => {\n"
+        "  const RealDate = Date;\n"
+        f"  const FIXED = RealDate.UTC({year}, {month - 1}, {day}, {utc_hour}, 0, 0);\n"
+        "  const FakeDate = new Proxy(RealDate, {\n"
+        "    construct(target, args) {\n"
+        "      return args.length ? new target(...args) : new target(FIXED);\n"
+        "    },\n"
+        "    get(target, prop, receiver) {\n"
+        "      if (prop === 'now') return () => FIXED;\n"
+        "      return Reflect.get(target, prop, receiver);\n"
+        "    },\n"
+        "  });\n"
+        "  globalThis.Date = FakeDate;\n"
+        "});\n"
+    )
+
+
+def pin_page_clock(script, ymd=BANNER_CLOCK_YMD):
+    """Insert the clock pin right after the probe takes its page handle, so
+    the pin is registered before the probe navigates. A probe that changes
+    shape fails loud here rather than silently measuring a past-dated page."""
+    marker = "const p = await browser.getPage('main');"
+    if marker not in script:
+        raise AuditInfraError(
+            "probe script has no page handle to pin the clock on")
+    return script.replace(marker, marker + "\n" + pin_page_clock_js(ymd), 1)
+
+
 def run_script(session, script, timeout_ms=60000):
     """One trusted dev-browser script; returns the parsed run output."""
     proc = subprocess.run(

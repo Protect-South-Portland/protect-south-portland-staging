@@ -1,0 +1,13 @@
+{
+  "leg": "Timed alert banners: windows in the build, a runtime sunset, and a daily banner-sunset automation (operator instruction 2026-12-05)",
+  "date": "2026-12-05",
+  "branch": "bb/banner-sunset-2026-12-05 (off staging-fork/main bf9e2d8)",
+  "why_this_capture_exists": "tests/test_site.py::test_act_now_ask_paragraphs_pin_no_orphans pins the built act-now.html sha256 to the page its orphan measurement read. The timed-banner leg changed every built page's bytes, so the 2026-11-25 recording no longer describes the page on screen. Rather than edit that historical recording, this directory is a new recording of the new bytes.",
+  "measured": "orphan-measure.json: headless Chromium per-word Range rects grouped by line-top over a fresh `--today 2026-11-30` build served over http, page clock pinned to the same day so the timed banner renders inside its window. Last-line word counts 2/2/3 (412) and 7/9/8 (1440), none below 2 - identical to the 2026-11-25 recording, because the banner sits above <main> and does not change an ask paragraph's width.",
+  "captures": [
+    "after-412.jpg - act-now at 412x900, full page, the timed banner in its window",
+    "after-1440.jpg - act-now at 1440x900, full page, the timed banner in its window"
+  ],
+  "not_done": "not published; the banner removal in this leg is authored work on the staging fork, and nothing was pushed to upstream main",
+  "git_head_at_capture": "the leg's work tree at the recording commit"
+}

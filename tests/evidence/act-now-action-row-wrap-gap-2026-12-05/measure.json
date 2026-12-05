@@ -1,0 +1,71 @@
+{
+  "leg": "Act-now ask action row wrap gap: re-recorded after the timed-banner leg (the 2026-11-28 pin's page hash moved)",
+  "date": "2026-12-05",
+  "why_a_new_recording": "The timed-banner leg (operator instruction 2026-12-05: 'timed alert banners should be removed after their time has passed. Also warrants a daily automation') moved every built page's bytes, and tests/test_site.py::test_act_now_action_row_keeps_its_gap_when_the_pills_wrap pins the built act-now.html sha256 to the page its browser measurement read. The 2026-11-28 recording stays exactly as it was measured; this is a new recording of the new bytes, measured with the same method and the same element set.",
+  "method": "bb browser-automation headless Chrome over a local python http.server on a fresh `python3 tools/build.py --today 2026-11-30` tree, with the page clock pinned to 2026-11-30 so the timed alert banner renders inside its window; one viewport per width (412, 1440); getBoundingClientRect of .cal-add, the More details anchor and .ask-step__action inside the second ask step. The before-side numbers below are the historical a986c76 record from the 2026-11-28 recording and were not re-measured.",
+  "result": "every after-side number is identical to the 2026-11-28 recording: 412 gives lines_after 2, vertical gap 12.00px, row height 120.41px, calendar pill 1544.81-1599.02 and More details pill 1611.02-1665.22, both centered on 206; 1440 gives lines_after 1, horizontal gap 12.00px, row height 68.20px, both pills on 968.86-1023.06, row center 990.5 and pair center 990.49. Only page_sha256 and the stylesheet hash moved.",
+  "page_sha256": "684ddb9ea1b8b8c0dc4f17a36998d388f88531e15629274a46ef70bba4f19bb3",
+  "widths": {
+    "412": {
+      "lines_before": 2,
+      "row_display_before": "block",
+      "gap_axis": "vertical",
+      "gap_px_before": 0,
+      "row_height_px_before": 108.41,
+      "lines_after": 2,
+      "row_display_after": "flex",
+      "row_gap_after": "12px",
+      "gap_px_after": 12.0,
+      "row_height_px_after": 120.41,
+      "calendar_pill_after": {
+        "top": 1544.81,
+        "bottom": 1599.02,
+        "left": 97.69,
+        "right": 314.3
+      },
+      "more_pill_after": {
+        "top": 1611.02,
+        "bottom": 1665.22,
+        "left": 117.45,
+        "right": 294.55
+      },
+      "row_center_px": 206,
+      "pair_center_px": 206.0
+    },
+    "1440": {
+      "lines_before": 1,
+      "row_display_before": "block",
+      "gap_axis": "horizontal",
+      "gap_px_before": 10.44,
+      "row_height_px_before": 68.2,
+      "lines_after": 1,
+      "row_display_after": "flex",
+      "row_gap_after": "12px",
+      "gap_px_after": 12.0,
+      "row_height_px_after": 68.2,
+      "calendar_pill_after": {
+        "top": 968.86,
+        "bottom": 1023.06,
+        "left": 787.64,
+        "right": 1004.25
+      },
+      "more_pill_after": {
+        "top": 968.86,
+        "bottom": 1023.06,
+        "left": 1016.25,
+        "right": 1193.34
+      },
+      "row_center_px": 990.5,
+      "pair_center_px": 990.49
+    }
+  },
+  "measured_bytes": {
+    "docs/act-now.html sha256": "684ddb9ea1b8b8c0dc4f17a36998d388f88531e15629274a46ef70bba4f19bb3",
+    "site/styles.css sha256": "7051df454fd62eb3705144d784e02e3901e5b575543f419923a9bc76b6f1a934"
+  },
+  "captures": [
+    "after-412.jpg - full-page capture at 412 of the rebuilt page: two lines, 12px between the pills",
+    "after-1440.jpg - full-page capture at 1440 of the rebuilt page: one line, 12px between the pills"
+  ],
+  "remeasured_after_videos_page": "2026-12-05, after rebasing onto the videos page (fork main 708d182, PR #1): act-now.html gained the Watch the meetings card below the ask block, so the built page's sha256 moved to 684ddb9ea1b8b8c0dc4f17a36998d388f88531e15629274a46ef70bba4f19bb3. Per this recording's own contract both probes were re-run in headless Chromium at 412x900 and 1440x900 against the rebuilt page, with the timed banner inside its window. Every measured number is identical to the recording above; only page_sha256 moved (and the captures now show the new card)."
+}

@@ -84,8 +84,8 @@ def test_alert_strip_no_longer_sticks_at_the_viewport_top():
 @pytest.fixture(scope="module")
 def docs(tmp_path_factory):
     out = tmp_path_factory.mktemp("docs-build")
-    subprocess.run([sys.executable, BUILD, str(out)], check=True,
-                   capture_output=True)
+    subprocess.run([sys.executable, BUILD, "--today", "2026-11-30", str(out)],
+                   check=True, capture_output=True)
     return out
 
 
@@ -99,7 +99,9 @@ def session():
 
 
 def _probe(session, script):
-    data = us.run_script(session, script, timeout_ms=90000)
+    # The banner is timed now; the probe runs on a pinned clock inside its
+    # window (see tools/uat_snapshots.pin_page_clock_js).
+    data = us.run_script(session, us.pin_page_clock(script), timeout_ms=90000)
     try:
         return json.loads(data.get("text") or "{}")
     except ValueError as exc:
@@ -218,3 +220,58 @@ class TestBannerFullyVisibleWhileScrolling:
             "the dismissal must write the localStorage day key")
         assert out.get("renderedAfterHide") is False, (
             "the dismissed banner must stop rendering (the [hidden] guard)")
+
+
+_SUNSET_PROBE = """const p = await browser.getPage('main');
+await p.setViewport({width: 1440, height: 900});
+await p.goto(PAGE, {waitUntil: 'load'});
+await new Promise(r => setTimeout(r, 400));
+return await p.evaluate(() => ({
+  stripPresent: !!document.getElementById('alert-strip'),
+  pageRendered: !!document.querySelector('.main-nav'),
+}));"""
+
+
+@pytest.mark.skipif(shutil.which("bb") is None,
+                    reason="bb CLI not on PATH: the browser pins need the "
+                           "bb browser-automation headless Chrome mechanism")
+class TestBannerSunsAtRuntime:
+    """The shipped script retires an expired banner on a page that is already
+    deployed, and keeps it inside the window.
+
+    Operator instruction 2026-12-05, verbatim: "timed alert banners should be
+    removed after their time has passed." A static page can sit un-rebuilt for
+    weeks, so the strip carries data-ends and its one script compares the
+    LOCAL date against it before any other logic, removing the element when
+    the day is past. These pins run the real script with the clock pinned to
+    either side of the Dec. 1 end date: the same built bytes answer
+    differently on different days, which is the behavior a build-time check
+    cannot prove.
+
+    Known limit, not worked around: with JavaScript off a deployed page keeps
+    showing the expired banner until it is rebuilt. tools/banner_sunset.py
+    reads the committed tree daily because of that residue.
+    """
+
+    def _sunset_probe(self, session, docs, day):
+        base = docs.as_uri().rstrip("/") + "/"
+        script = us.pin_page_clock(
+            _SUNSET_PROBE.replace("PAGE", repr(base + "index.html")), ymd=day)
+        data = us.run_script(session, script, timeout_ms=90000)
+        try:
+            return json.loads(data.get("text") or "{}")
+        except ValueError as exc:
+            raise AssertionError(f"probe unreadable: {data}") from exc
+
+    def test_banner_stays_on_its_last_day(self, docs, session):
+        out = self._sunset_probe(session, docs, (2026, 12, 1))
+        assert out.get("pageRendered"), out
+        assert out.get("stripPresent") is True, (
+            "the banner must still show on its inclusive last day")
+
+    def test_banner_removes_itself_the_next_day(self, docs, session):
+        out = self._sunset_probe(session, docs, (2026, 12, 2))
+        assert out.get("pageRendered"), out
+        assert out.get("stripPresent") is False, (
+            "the shipped script must remove an expired banner from a page "
+            "that is already deployed")

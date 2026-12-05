@@ -93,8 +93,8 @@ def test_alert_strip_layers_below_the_masthead_and_above_page_content():
 @pytest.fixture(scope="module")
 def docs(tmp_path_factory):
     out = tmp_path_factory.mktemp("docs-build")
-    subprocess.run([sys.executable, BUILD, str(out)], check=True,
-                   capture_output=True)
+    subprocess.run([sys.executable, BUILD, "--today", "2026-11-30", str(out)],
+                   check=True, capture_output=True)
     return out
 
 
@@ -115,7 +115,9 @@ class TestNavAboveAlertBannerBrowser:
     element the browser would really click at its center — never the banner."""
 
     def _probe(self, session, script):
-        data = us.run_script(session, script, timeout_ms=90000)
+        # The banner is timed now; the probe runs on a pinned clock inside its
+        # window (see tools/uat_snapshots.pin_page_clock_js).
+        data = us.run_script(session, us.pin_page_clock(script), timeout_ms=90000)
         try:
             return json.loads(data.get("text") or "{}")
         except ValueError as exc:

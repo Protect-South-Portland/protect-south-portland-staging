@@ -12,6 +12,8 @@ deliberately boring: stdlib only, no dependencies. CI runs the tests and the
 build; publishing is the mirror pipeline (tools/publish.py, see AGENTS.md
 "Publishing to the public mirror").
 """
+import argparse
+import datetime
 import html
 import os
 import re
@@ -171,26 +173,63 @@ FOOTER_BODY = """
 """
 
 # The site-wide event banner (staging-feedback issue #2, 2026-11-24, upgraded
-# 2026-11-25 by the operator's mobile-screenshot directive, ledger row 124):
-# one element in the shared shell, now sitting directly BELOW the nav (the
-# nav comes first; the 2026-11-24 build put the strip above the masthead),
-# sticky while the page scrolls. The copy leads with the event in the
-# operator's own shape, the Details link is the glyph affordance, and a
-# close button dismisses the banner until local midnight: the dismissal
-# stores the local date string under one localStorage key, the load check
-# hides the banner only when the stored day equals today, so tomorrow's
-# date mismatch brings it back — no cookies, no consent machinery, and the
-# close button ships hidden in the markup and is revealed by script only,
-# so with scripting off the banner shows and nothing is lost. The map
-# subtree is outside this shell and stays chrome-free by construction.
-ALERT_STRIP = """<div class="alert-strip" id="alert-strip">
-  <p class="alert-strip__text">🚨 Next event: City Council meeting, Tuesday, Dec. 1 at 6:30 p.m., South Portland High School Lecture Hall, 637 Highland Ave. Show up by wearing green! <a class="alert-strip__details" href="dec-1-workshop.html">Details</a></p>
-  <button class="alert-strip__close" type="button" aria-label="Dismiss the event banner; it comes back tomorrow" hidden>&times;</button>
-</div>
-<script>
-(function () {
+# 2026-11-25 by the operator's mobile-screenshot directive, ledger row 124, and
+# timed 2026-12-05 by the operator's instruction: "timed alert banners should
+# be removed after their time has passed. Also warrants a daily automation").
+# One element in the shared shell, sitting directly BELOW the nav (the nav
+# comes first; the 2026-11-24 build put the strip above the masthead), sticky
+# while the page scrolls. The copy leads with the event in the operator's own
+# shape, the Details link is the glyph affordance, and a close button
+# dismisses the banner until local midnight: the dismissal stores the local
+# date string under one localStorage key, the load check hides the banner only
+# when the stored day equals today, so tomorrow's date mismatch brings it
+# back — no cookies, no consent machinery, and the close button ships hidden
+# in the markup and is revealed by script only, so with scripting off the
+# banner shows and nothing is lost. The map subtree is outside this shell and
+# stays chrome-free by construction.
+#
+# A banner is TIMED now: every entry carries ISO `starts` and `ends` dates,
+# `ends` being the LAST day the banner may show, plus its copy and its Details
+# link. build() renders the one entry whose window contains its `today`, and
+# an empty alert slot when no window is open. Two windows that could both show
+# on one day refuse the build (they would stack strips and race for the same
+# element id), so the table is an invariant, not a per-day guess. To put a new
+# event banner on the site, add an entry here and rebuild; tools/banner_sunset.py
+# runs daily precisely because a deployed page can outlive its window.
+BANNERS = (
+    {
+        "starts": "2026-11-24",
+        "ends": "2026-12-01",
+        "copy": ("🚨 Next event: City Council meeting, Tuesday, Dec. 1 at "
+                 "6:30 p.m., South Portland High School Lecture Hall, 637 "
+                 "Highland Ave. Show up by wearing green!"),
+        "details_href": "dec-1-workshop.html",
+        "details_label": "Details",
+    },
+)
+
+# The strip's one script. The sunset check runs BEFORE any other logic, because
+# a page can sit deployed for weeks: the local date string (year, month, day
+# getters — never toISOString, which flips the day at 19:00 or 20:00 Eastern)
+# is compared against the root's data-ends, and a later day removes the element
+# from the DOM outright. Below it, unchanged: the sticky seat measured from the
+# masthead's own stuck height (2026-11-25 refinement; set on load and on window
+# resize only, never on nav-panel open, so the menus-above-banner composition
+# stays natural), and the day-keyed dismiss.
+#
+# Known limit, stated here rather than worked around: with JavaScript off, a
+# deployed page keeps showing an expired banner until it is rebuilt. That
+# residue is exactly why tools/banner_sunset.py exists, and why it reads the
+# committed docs/ tree rather than the build source.
+ALERT_SCRIPT = """(function () {
   var strip = document.getElementById('alert-strip');
   if (!strip) return;
+  var now = new Date();
+  var day = now.getFullYear() + '-' +
+    ('0' + (now.getMonth() + 1)).slice(-2) + '-' +
+    ('0' + now.getDate()).slice(-2);
+  var ends = strip.getAttribute('data-ends');
+  if (ends && day > ends) { strip.remove(); return; }
   /* 2026-11-25 sticky-top refinement: the banner's stuck seat is the
      masthead's own stuck height, measured live so it can never drift from
      a constant. Set on load and on window resize only — never on nav-panel
@@ -213,8 +252,63 @@ ALERT_STRIP = """<div class="alert-strip" id="alert-strip">
     try { localStorage.setItem(KEY, new Date().toDateString()); } catch (e) { /* storage refused: the banner returns on the next visit, nothing is stored */ }
     strip.hidden = true;
   });
-})();
-</script>"""
+})();"""
+
+
+def banner_window(entry):
+    """(start, end) dates for one table entry. A malformed entry refuses the
+    build with the entry named, rather than silently shipping no banner."""
+    try:
+        start = datetime.date.fromisoformat(entry["starts"])
+        end = datetime.date.fromisoformat(entry["ends"])
+    except (KeyError, TypeError, ValueError) as exc:
+        raise ValueError(
+            f"banner window is not a pair of ISO dates: {entry!r}") from exc
+    if end < start:
+        raise ValueError(
+            f"banner window {start}..{end} ends before it starts")
+    return start, end
+
+
+def active_banner(banners, today):
+    """The one banner entry whose window contains `today`, or None.
+
+    Overlapping windows refuse the build and name both windows: two strips
+    live on the same day would stack and share the #alert-strip id, and a
+    table that can do that on the wrong day must not ship on a good one.
+    """
+    windows = [banner_window(entry) for entry in banners]
+    for index, (start, end) in enumerate(windows):
+        for other_start, other_end in windows[index + 1:]:
+            if start <= other_end and other_start <= end:
+                raise ValueError(
+                    f"banner windows overlap: {start}..{end} and "
+                    f"{other_start}..{other_end}")
+    for entry, (start, end) in zip(banners, windows):
+        if start <= today <= end:
+            return entry
+    return None
+
+
+def render_alert(entry):
+    """The alert slot for one banner entry: strip markup plus its one script,
+    or the empty string when no window is open. The root carries data-ends so
+    the shipped script, and tools/banner_sunset.py, can read the window from
+    the served bytes."""
+    if entry is None:
+        return ""
+    _, end = banner_window(entry)
+    return (
+        f'\n<div class="alert-strip" id="alert-strip" data-ends="{end.isoformat()}">\n'
+        f'  <p class="alert-strip__text">{entry["copy"]} '
+        f'<a class="alert-strip__details" href="{entry["details_href"]}">'
+        f'{entry["details_label"]}</a></p>\n'
+        '  <button class="alert-strip__close" type="button" '
+        'aria-label="Dismiss the event banner; it comes back tomorrow" '
+        'hidden>&times;</button>\n'
+        '</div>\n<script>\n' + ALERT_SCRIPT + '\n</script>'
+    )
+
 
 SHELL = """<!DOCTYPE html>
 <html lang="en">
@@ -227,8 +321,7 @@ SHELL = """<!DOCTYPE html>
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-{nav}
-{alert}
+{nav}{alert}
 <script src="assets/js/staging-bar.js" defer></script>
 <main id="content">
 {body}
@@ -423,8 +516,16 @@ def apply_mailto_bodies(body: str) -> str:
     return body
 
 
-def build(out_dir: str) -> list:
-    """Assemble every page into out_dir; return the list of pages written."""
+def build(out_dir: str, today=None) -> list:
+    """Assemble every page into out_dir; return the list of pages written.
+
+    `today` selects the alert banner (default: the real date). A banner ships
+    only inside its window; when none is open the alert slot is the empty
+    string and no banner markup or script reaches any page.
+    """
+    if today is None:
+        today = datetime.date.today()
+    alert = render_alert(active_banner(BANNERS, today))
     os.makedirs(out_dir, exist_ok=True)
     written = []
     for name in sorted(os.listdir(PAGES)):
@@ -450,7 +551,7 @@ def build(out_dir: str) -> list:
         nav = NAV_BODY
         if f'<a href="{name}">' in nav:
             nav = nav.replace(f'<a href="{name}">', f'<a href="{name}" aria-current="page">', 1)
-        html = SHELL.format(title=title, desc=desc, alert=ALERT_STRIP, nav=nav, body=body, footer=FOOTER_BODY)
+        html = SHELL.format(title=title, desc=desc, alert=alert, nav=nav, body=body, footer=FOOTER_BODY)
         dest = os.path.join(out_dir, name)
         open(dest, "w", encoding="utf-8").write(html)
         written.append(name)
@@ -471,7 +572,32 @@ def build(out_dir: str) -> list:
     return written
 
 
+def main(argv=None):
+    """The CLI: `python3 tools/build.py [out_dir] [--today YYYY-MM-DD]`.
+
+    --today pins the day the banner table is read against, so tests and the
+    daily banner-sunset tool can build or verify a specific day; omitted, the
+    real date applies, which is what a normal rebuild means.
+    """
+    parser = argparse.ArgumentParser(
+        description="Assemble the static Protect South Portland site into out_dir.")
+    parser.add_argument("out_dir", nargs="?", default=os.path.join(ROOT, "docs"),
+                        help="output directory (default: docs/)")
+    parser.add_argument("--today", default=None, metavar="YYYY-MM-DD",
+                        help="date the alert-banner windows are read against "
+                             "(default: the real date)")
+    args = parser.parse_args(argv)
+    if args.today is None:
+        today = None
+    else:
+        try:
+            today = datetime.date.fromisoformat(args.today)
+        except ValueError:
+            parser.error(f"--today expects YYYY-MM-DD, got {args.today!r}")
+    build(args.out_dir, today=today)
+    print("built into", args.out_dir)
+    return 0
+
+
 if __name__ == "__main__":
-    out = sys.argv[1] if len(sys.argv) > 1 else os.path.join(ROOT, "docs")
-    build(out)
-    print("built into", out)
+    sys.exit(main())

@@ -134,10 +134,20 @@ EXTERNAL_ALLOWLIST = (
 )
 
 
+# The shared fixture builds inside BANNER_WINDOW_DAY so the banner pins below
+# keep their subject. The windows are timed (operator instruction 2026-12-05,
+# "timed alert banners should be removed after their time has passed"), so a
+# fixture built on the real clock would have no banner at all once the Dec. 1
+# window closed; test_default_build_carries_no_banner_today pins that other
+# side of the contract.
+BANNER_WINDOW_DAY = "2026-11-30"
+
+
 @pytest.fixture(scope="module")
 def docs(tmp_path_factory):
     out = tmp_path_factory.mktemp("site_out")
-    subprocess.run([sys.executable, BUILD, str(out)], check=True, capture_output=True)
+    subprocess.run([sys.executable, BUILD, "--today", BANNER_WINDOW_DAY, str(out)],
+                   check=True, capture_output=True)
     return out
 
 
@@ -422,9 +432,11 @@ def test_site_wide_alert_strip(docs):
         assert "new Date().toDateString()" in page, page_name
         assert "if (stored === today) { strip.hidden = true; return; }" in page, page_name
     # the no-JS path: the banner has no hidden attribute in the served markup
-    # (it shows without scripting; only the script reveals the close button)
+    # (it shows without scripting; only the script reveals the close button).
+    # The root also carries data-ends since the banners were timed (operator
+    # instruction 2026-12-05): the inclusive last day the strip may show.
     idx = read(docs, "index.html")
-    assert '<div class="alert-strip" id="alert-strip">' in idx
+    assert '<div class="alert-strip" id="alert-strip" data-ends="2026-12-01">' in idx
     # the featured block's facts agree with the banner's facts (wording
     # divergence named: the operator's comma form vs the block's "in")
     act = read(docs, "act-now.html")
@@ -435,6 +447,137 @@ def test_site_wide_alert_strip(docs):
         map_html = open(os.path.join(map_dir, "map.html"), encoding="utf-8").read()
         assert "alert-strip" not in map_html
 
+
+# ---------- timed banners: a window, a sunset, no un-windowed strip ----------
+#
+# Operator instruction to the website lane (2026-12-05, verbatim): "timed alert
+# banners should be removed after their time has passed. Also warrants a daily
+# automation". The one hardcoded Dec. 1 strip became build.py's BANNERS table:
+# every entry carries ISO `starts` and `ends` dates (ends is the LAST day the
+# banner may show), its copy, and its Details link. build() renders the one
+# banner whose window contains its `today` (default: the real date), and an
+# empty alert slot when no window is open.
+
+# "No banner" means no markup, no window attribute and no script. The bare
+# word "alert-strip" is not the signal: one page's own source comment mentions
+# the banner script's click-outside pattern beside a <details> popup, and that
+# comment ships in the built bytes.
+BANNER_MARKERS = ('class="alert-strip"', 'id="alert-strip"', "data-ends=",
+                  "psp-event-banner-day", "Next event")
+
+
+def _banner_markers_on(page):
+    return [marker for marker in BANNER_MARKERS if marker in page]
+
+
+def _build_on(tmp_path, day):
+    out = tmp_path / day.isoformat()
+    build.build(str(out), today=day)
+    return out
+
+
+def test_timed_banner_shows_inside_its_window(tmp_path):
+    """The Dec. 1 window (2026-11-24 through 2026-12-01) is the shipped
+    entry; a build three days inside it still carries the banner."""
+    out = _build_on(tmp_path, datetime.date(2026, 11, 30))
+    for name in ("index.html", "act-now.html"):
+        page = (out / name).read_text(encoding="utf-8")
+        assert '<div class="alert-strip" id="alert-strip" data-ends="2026-12-01">' in page, name
+        assert "Next event: City Council meeting" in page, name
+
+
+def test_timed_banner_shows_on_its_last_day(tmp_path):
+    """`ends` is inclusive: Dec. 1 is still a day to wear green, so the
+    banner ships on Dec. 1 and disappears on Dec. 2."""
+    out = _build_on(tmp_path, datetime.date(2026, 12, 1))
+    page = (out / "index.html").read_text(encoding="utf-8")
+    assert 'class="alert-strip"' in page
+    assert 'data-ends="2026-12-01"' in page
+
+
+def test_timed_banner_is_absent_the_day_before_it_starts(tmp_path):
+    out = _build_on(tmp_path, datetime.date(2026, 11, 23))
+    page = (out / "index.html").read_text(encoding="utf-8")
+    assert _banner_markers_on(page) == []
+
+
+def test_timed_banner_is_gone_the_next_day(tmp_path):
+    """The operator's instruction, in bytes: the day after the window closes,
+    no page carries banner markup, its window attribute or its script. The
+    committed docs/ tree is regenerated to this state."""
+    out = _build_on(tmp_path, datetime.date(2026, 12, 2))
+    pages = sorted(out.glob("*.html"))
+    assert pages, "the build wrote no pages"
+    for path in pages:
+        assert _banner_markers_on(path.read_text(encoding="utf-8")) == [], path.name
+
+
+def test_overlapping_banner_windows_refuse_the_build(tmp_path, monkeypatch):
+    """Two banners that could both be live on one day would stack strips and
+    race for the same DOM id, so the table refuses to build and names both
+    windows. The refusal is about the table, not the chosen day: a bad table
+    must never ship on a day that happens to show only one entry."""
+    monkeypatch.setattr(build, "BANNERS", (
+        {"starts": "2026-11-24", "ends": "2026-12-01", "copy": "first",
+         "details_href": "a.html", "details_label": "Details"},
+        {"starts": "2026-12-01", "ends": "2026-12-08", "copy": "second",
+         "details_href": "b.html", "details_label": "Details"},
+    ))
+    with pytest.raises(ValueError) as refusal:
+        build.build(str(tmp_path / "out"), today=datetime.date(2026, 11, 25))
+    message = str(refusal.value)
+    assert "2026-11-24..2026-12-01" in message, message
+    assert "2026-12-01..2026-12-08" in message, message
+
+
+def test_no_banner_in_the_table_is_not_an_error(tmp_path, monkeypatch):
+    """A site between campaigns is the ordinary state, not a fault: an empty
+    table builds every page with an empty alert slot."""
+    monkeypatch.setattr(build, "BANNERS", ())
+    out = tmp_path / "out"
+    written = build.build(str(out), today=datetime.date(2026, 12, 5))
+    assert "index.html" in written
+    page = (out / "index.html").read_text(encoding="utf-8")
+    assert "alert-strip" not in page
+
+
+def test_served_strip_sunsets_itself_at_runtime(docs):
+    """Static pages can sit deployed for weeks, so the shipped script must
+    drop an expired banner on its own, not only at build time.
+
+    The date compare is LOCAL (year/month/day getters): toISOString would
+    flip the day at 19:00 or 20:00 Eastern and hide a banner that is still
+    due. The branch runs before the sticky seat and before the day-keyed
+    dismiss, so an expired strip never gets measured or wired. Known limit,
+    stated and not worked around: with JavaScript off a deployed page keeps
+    showing an expired banner until it is rebuilt, and tools/banner_sunset.py
+    exists because of that residue.
+    """
+    page = read(docs, "index.html")
+    # the rendered root carries the inclusive end date
+    assert 'data-ends="2026-12-01"' in page
+    # the local-date compare, never UTC
+    assert "toISOString" not in page
+    assert "strip.getAttribute('data-ends')" in page
+    assert "strip.remove();" in page
+    # the sunset runs first: before the sticky seat, before the dismiss
+    sunset = page.index("strip.getAttribute('data-ends')")
+    assert sunset < page.index("masthead.offsetHeight"), (
+        "the sunset check must run before the sticky-seat measurement")
+    assert sunset < page.index("psp-event-banner-day"), (
+        "the sunset check must run before the dismiss wiring")
+
+
+def test_default_build_carries_no_banner_today(tmp_path):
+    """The table's only window closed 2026-12-01, so a default build (today =
+    the real date) ships no banner. This is the state the committed docs/
+    tree is regenerated to. A leg that adds a banner window moves this test
+    with it; that is the point, because the served tree and the table have to
+    agree on the day the suite runs."""
+    out = tmp_path / "out"
+    build.build(str(out))
+    for path in sorted(out.glob("*.html")):
+        assert _banner_markers_on(path.read_text(encoding="utf-8")) == [], path.name
 
 def test_alert_banner_dismissal_is_day_keyed(docs):
     """Ledger row 124 (2026-11-25), the operator's dismissal rule: "Banner
@@ -3999,7 +4142,7 @@ def test_act_now_ask_paragraphs_pin_no_orphans(docs):
     """Cut-rider leg #12 (ledger row 151): no featured-block ask paragraph
     breaks with a single word on its final line at the pinning widths
     (412px, 1440px). Wrap is layout-dependent, so the honest pin is a
-    RECORDED MEASUREMENT: tests/evidence/act-now-orphan-words-2026-11-25/
+    RECORDED MEASUREMENT: tests/evidence/act-now-orphan-words-<date>/
     orphan-measure.json carries a browser-measured last-line word count for
     every ask paragraph at both widths plus the sha256 of the built page it
     measured. This pin asserts the recorded count table stays valid - every
@@ -4008,9 +4151,15 @@ def test_act_now_ask_paragraphs_pin_no_orphans(docs):
     browser measurement is recorded (the pre-fix build fails this pin on the
     sha256 and, once measured, on the Wear-green step's 1-word "Ave." line
     at 412).
+
+    The 2026-12-05 recording is the timed-banner leg's: that leg moved every
+    built page's bytes (data-ends and a sunset branch on the alert strip, then
+    the banner leaving the served tree), so the 2026-11-25 recording was left
+    exactly as measured and the page was re-measured at both widths. Every
+    count is identical; only the sha256 moved.
     """
     path = os.path.join(ROOT, "tests", "evidence",
-                        "act-now-orphan-words-2026-11-25", "orphan-measure.json")
+                        "act-now-orphan-words-2026-12-05", "orphan-measure.json")
     import hashlib
     measured = json.load(open(path, encoding="utf-8"))
     assert measured["page_sha256"] == _act_now_page_sha256(docs), (
@@ -4610,29 +4759,37 @@ def test_heading_order_is_sequential(docs):
 # model. These tests are the red-first record of both.
 
 
+# Where publish.page_sha256 points: the committed docs/ tree, the bytes Pages
+# serves. The gate tests below must write their verdicts against THIS tree, not
+# the temp build the shared `docs` fixture makes: that fixture is pinned to a
+# banner day, so it is not byte-identical to the served tree, and a verdict is
+# content-addressed to the pages publish reads.
+SERVED_DOCS = os.path.join(ROOT, "docs")
+
+
 def gate_source_pages():
     pages_dir = os.path.join(ROOT, "site", "pages")
     return sorted(n for n in os.listdir(pages_dir) if n.endswith(".html"))
 
 
-def gate_page_sha256(docs, name):
-    return hashlib.sha256(open(os.path.join(docs, name), "rb").read()).hexdigest()
+def gate_page_sha256(name):
+    return hashlib.sha256(open(os.path.join(SERVED_DOCS, name), "rb").read()).hexdigest()
 
 
-def gate_pages(docs):
+def gate_pages():
     return {
-        name: {"rounds": 1, "outcome": "pass", "sha256": gate_page_sha256(docs, name)}
+        name: {"rounds": 1, "outcome": "pass", "sha256": gate_page_sha256(name)}
         for name in gate_source_pages()
     }
 
 
-def write_gate_report(tmp_path, docs, pages=None, drop=(), name="gate.json",
+def write_gate_report(tmp_path, pages=None, drop=(), name="gate.json",
                       **overrides):
     report = {
         "date": "2026-11-04-test",
         "review_model": "synthetic/hf:zai-org/GLM-5.3",
         "review_class": "full",
-        "pages": gate_pages(docs) if pages is None else pages,
+        "pages": gate_pages() if pages is None else pages,
         "scope_note": "test fixture",
     }
     for key in drop:
@@ -4643,35 +4800,35 @@ def write_gate_report(tmp_path, docs, pages=None, drop=(), name="gate.json",
     return path
 
 
-def test_gate_report_current_hashes_publish(tmp_path, docs):
+def test_gate_report_current_hashes_publish(tmp_path):
     # The legitimate case: every page carries the hash of the file as it
     # stands now, so the verdict travels with the content it reviewed.
-    path = write_gate_report(tmp_path, docs)
+    path = write_gate_report(tmp_path)
     model, review_class, per_page = publish.load_gate_report(str(path))
     assert "GLM-5.3" in model
     assert review_class == "full"
     assert per_page.count("r1") == len(gate_source_pages())
 
 
-def test_gate_report_refuses_page_hash_mismatch(tmp_path, docs):
+def test_gate_report_refuses_page_hash_mismatch(tmp_path):
     # A page edited after review must be refused by name, with both hashes.
-    pages = gate_pages(docs)
+    pages = gate_pages()
     pages["index.html"]["sha256"] = "0" * 64
-    path = write_gate_report(tmp_path, docs, pages=pages)
+    path = write_gate_report(tmp_path, pages=pages)
     with pytest.raises(SystemExit) as exc:
         publish.load_gate_report(str(path))
     message = str(exc.value)
     assert "index.html" in message, message
     assert "0" * 64 in message, message
-    assert gate_page_sha256(docs, "index.html") in message, message
+    assert gate_page_sha256("index.html") in message, message
 
 
-def test_gate_report_refuses_legacy_entry_without_hash(tmp_path, docs):
+def test_gate_report_refuses_legacy_entry_without_hash(tmp_path):
     # Legacy decision (option a): a missing hash is refused outright, never
     # trusted by default. Nothing can prove what was reviewed otherwise.
-    pages = gate_pages(docs)
+    pages = gate_pages()
     del pages["about.html"]["sha256"]
-    path = write_gate_report(tmp_path, docs, pages=pages)
+    path = write_gate_report(tmp_path, pages=pages)
     with pytest.raises(SystemExit) as exc:
         publish.load_gate_report(str(path))
     message = str(exc.value)
@@ -4679,8 +4836,8 @@ def test_gate_report_refuses_legacy_entry_without_hash(tmp_path, docs):
     assert "sha256" in message, message
 
 
-def test_gate_report_refuses_flash_model(tmp_path, docs):
-    path = write_gate_report(tmp_path, docs, review_model="vendor/some-model-flash")
+def test_gate_report_refuses_flash_model(tmp_path):
+    path = write_gate_report(tmp_path, review_model="vendor/some-model-flash")
     with pytest.raises(SystemExit) as exc:
         publish.load_gate_report(str(path))
     message = str(exc.value)
@@ -4688,8 +4845,8 @@ def test_gate_report_refuses_flash_model(tmp_path, docs):
     assert "flash" in message.lower(), message
 
 
-def test_gate_report_requires_review_class(tmp_path, docs):
-    path = write_gate_report(tmp_path, docs, drop=("review_class",))
+def test_gate_report_requires_review_class(tmp_path):
+    path = write_gate_report(tmp_path, drop=("review_class",))
     with pytest.raises(SystemExit) as exc:
         publish.load_gate_report(str(path))
     message = str(exc.value)
@@ -4697,8 +4854,8 @@ def test_gate_report_requires_review_class(tmp_path, docs):
     assert "full" in message, message
 
 
-def test_gate_report_refuses_non_full_class(tmp_path, docs):
-    path = write_gate_report(tmp_path, docs, review_class="flash")
+def test_gate_report_refuses_non_full_class(tmp_path):
+    path = write_gate_report(tmp_path, review_class="flash")
     with pytest.raises(SystemExit) as exc:
         publish.load_gate_report(str(path))
     message = str(exc.value)
@@ -4706,17 +4863,17 @@ def test_gate_report_refuses_non_full_class(tmp_path, docs):
     assert "full" in message, message
 
 
-def gate_pages_with_pending(docs, page="act-now.html"):
-    pages = gate_pages(docs)
+def gate_pages_with_pending(page="act-now.html"):
+    pages = gate_pages()
     pages[page] = {
         "rounds": 0,
         "outcome": "pending",
-        "sha256": gate_page_sha256(docs, page),
+        "sha256": gate_page_sha256(page),
     }
     return pages
 
 
-def test_gate_report_pending_entry_publishes_to_the_staging_leg(tmp_path, docs):
+def test_gate_report_pending_entry_publishes_to_the_staging_leg(tmp_path):
     """Ledger row 93: the operator's 2026-11-24 policy says a staging publish
     does not wait for review, so a page whose verdict is still in flight needs
     a state of its own to travel in. `pending` with rounds 0 is that state and
@@ -4724,7 +4881,7 @@ def test_gate_report_pending_entry_publishes_to_the_staging_leg(tmp_path, docs):
     leg accepts it, and nothing on the way upgrades it to a pass."""
     page = "act-now.html"
     path = write_gate_report(
-        tmp_path, docs, pages=gate_pages_with_pending(docs, page))
+        tmp_path, pages=gate_pages_with_pending(page))
     model, review_class, per_page = publish.load_gate_report(
         str(path), target=publish.STAGING_REPO)
     assert "GLM-5.3" in model
@@ -4732,7 +4889,7 @@ def test_gate_report_pending_entry_publishes_to_the_staging_leg(tmp_path, docs):
     assert f"{page} r0 PENDING" in per_page, per_page
 
 
-def test_gate_report_pending_entry_refused_on_a_production_leg(tmp_path, docs):
+def test_gate_report_pending_entry_refused_on_a_production_leg(tmp_path):
     """The same report is a release credential nowhere. A production-targeted
     leg refuses it, and the refusal names the page and says production needs a
     real verdict rather than a borrowed pass. An unstated target is refused
@@ -4740,7 +4897,7 @@ def test_gate_report_pending_entry_refused_on_a_production_leg(tmp_path, docs):
     inferred by silence."""
     page = "act-now.html"
     path = write_gate_report(
-        tmp_path, docs, pages=gate_pages_with_pending(docs, page))
+        tmp_path, pages=gate_pages_with_pending(page))
     for target in (publish.PROD_REPO, None):
         with pytest.raises(SystemExit) as exc:
             publish.load_gate_report(str(path), target=target)
@@ -4751,15 +4908,15 @@ def test_gate_report_pending_entry_refused_on_a_production_leg(tmp_path, docs):
         assert "verdict" in message.lower(), message
 
 
-def test_gate_report_amend_refuses_a_page_whose_hash_moved(tmp_path, docs):
+def test_gate_report_amend_refuses_a_page_whose_hash_moved(tmp_path):
     """The amend path exists for one case: a verdict lands for a page that
     published as pending. It refuses the case content addressing exists to
     prevent, a verdict amended onto bytes the reviewer did not see, and a
     refused amendment leaves the report byte-identical."""
     page = "act-now.html"
-    pages = gate_pages_with_pending(docs, page)
+    pages = gate_pages_with_pending(page)
     pages[page]["sha256"] = "0" * 64
-    path = write_gate_report(tmp_path, docs, pages=pages)
+    path = write_gate_report(tmp_path, pages=pages)
     before = path.read_text()
     with pytest.raises(SystemExit) as exc:
         gate_report.amend_gate_report(
@@ -4771,13 +4928,13 @@ def test_gate_report_amend_refuses_a_page_whose_hash_moved(tmp_path, docs):
     assert path.read_text() == before, "a refused amendment must not rewrite it"
 
 
-def test_gate_report_amended_pending_entry_publishes_on_both_legs(tmp_path, docs):
+def test_gate_report_amended_pending_entry_publishes_on_both_legs(tmp_path):
     """The landings: the reviewer's verdict replaces the pending entry, the
     report records who was amended and what it was before, and the amended
     report is accepted by both legs because it now carries a real verdict."""
     page = "act-now.html"
     path = write_gate_report(
-        tmp_path, docs, pages=gate_pages_with_pending(docs, page))
+        tmp_path, pages=gate_pages_with_pending(page))
     amended = gate_report.amend_gate_report(
         str(path), page, {"rounds": 2, "outcome": "pass"})
     entry = amended["pages"][page]
@@ -4796,27 +4953,27 @@ def test_gate_report_amended_pending_entry_publishes_on_both_legs(tmp_path, docs
         publish.load_gate_report(str(path), target=target)
 
 
-def test_gate_report_all_pass_behaviour_unchanged_on_both_legs(tmp_path, docs):
+def test_gate_report_all_pass_behaviour_unchanged_on_both_legs(tmp_path):
     """The pre-2026-11-24 rule set is not loosened by the pending allowance:
     all-pass stays accepted on either leg, and a missing page or a hash that
     no longer matches is refused on either leg. A pending page keeps its
     content address, so pending is a state of the verdict, never of the
     bytes."""
-    path = write_gate_report(tmp_path, docs)
+    path = write_gate_report(tmp_path)
     for target in (publish.STAGING_REPO, publish.PROD_REPO, None):
         model, _, per_page = publish.load_gate_report(str(path), target=target)
         assert "GLM-5.3" in model
         assert per_page.count("r1") == len(gate_source_pages())
         assert "PENDING" not in per_page
 
-    pages = gate_pages(docs)
+    pages = gate_pages()
     del pages["contact.html"]
     missing = write_gate_report(
-        tmp_path, docs, pages=pages, name="missing.json")
-    moved_pages = gate_pages(docs)
+        tmp_path, pages=pages, name="missing.json")
+    moved_pages = gate_pages()
     moved_pages["index.html"]["sha256"] = "0" * 64
     moved = write_gate_report(
-        tmp_path, docs, pages=moved_pages, name="moved.json")
+        tmp_path, pages=moved_pages, name="moved.json")
     for target in (publish.STAGING_REPO, publish.PROD_REPO):
         with pytest.raises(SystemExit) as exc:
             publish.load_gate_report(str(missing), target=target)
@@ -4827,10 +4984,10 @@ def test_gate_report_all_pass_behaviour_unchanged_on_both_legs(tmp_path, docs):
         assert "index.html" in message, message
         assert "0" * 64 in message, message
 
-    pending_moved_pages = gate_pages_with_pending(docs)
+    pending_moved_pages = gate_pages_with_pending()
     pending_moved_pages["act-now.html"]["sha256"] = "0" * 64
     pending_moved = write_gate_report(
-        tmp_path, docs, pages=pending_moved_pages, name="pending-moved.json")
+        tmp_path, pages=pending_moved_pages, name="pending-moved.json")
     with pytest.raises(SystemExit) as exc:
         publish.load_gate_report(str(pending_moved), target=publish.STAGING_REPO)
     assert "act-now.html" in str(exc.value), str(exc.value)
@@ -5387,9 +5544,11 @@ def test_act_now_action_row_keeps_its_gap_when_the_pills_wrap(docs):
     assert dec1.get("gap") == "12px", (
         "the dec-1 card's CTA row keeps its 12px gap")
     # the recorded measurement: wrap is layout-dependent, so the honest pin
-    # is the browser probe's own numbers against the built page's hash
+    # is the browser probe's own numbers against the built page's hash. The
+    # 2026-12-05 recording is the timed-banner leg's (that leg moved every
+    # built page's bytes); the 2026-11-28 recording stays as measured.
     path = os.path.join(ROOT, "tests", "evidence",
-                        "act-now-action-row-wrap-gap-2026-11-28", "measure.json")
+                        "act-now-action-row-wrap-gap-2026-12-05", "measure.json")
     measured = json.load(open(path, encoding="utf-8"))
     assert measured["page_sha256"] == _act_now_page_sha256(docs), (
         "measure.json measured a different act-now.html build; re-measure at "

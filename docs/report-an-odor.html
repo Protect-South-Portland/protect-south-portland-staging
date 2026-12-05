@@ -52,38 +52,6 @@
   </div>
 </header>
 
-<div class="alert-strip" id="alert-strip">
-  <p class="alert-strip__text">🚨 Next event: City Council meeting, Tuesday, Dec. 1 at 6:30 p.m., South Portland High School Lecture Hall, 637 Highland Ave. Show up by wearing green! <a class="alert-strip__details" href="dec-1-workshop.html">Details</a></p>
-  <button class="alert-strip__close" type="button" aria-label="Dismiss the event banner; it comes back tomorrow" hidden>&times;</button>
-</div>
-<script>
-(function () {
-  var strip = document.getElementById('alert-strip');
-  if (!strip) return;
-  /* 2026-11-25 sticky-top refinement: the banner's stuck seat is the
-     masthead's own stuck height, measured live so it can never drift from
-     a constant. Set on load and on window resize only — never on nav-panel
-     open, so the menus-above-banner composition (a later fix, 2026-11-25)
-     stays the natural behavior when the panel grows the masthead. */
-  var masthead = document.querySelector('.masthead');
-  var seat = function () {
-    if (masthead) strip.style.top = masthead.offsetHeight + 'px';
-  };
-  seat();
-  window.addEventListener('resize', seat);
-  var KEY = 'psp-event-banner-day';
-  var close = strip.querySelector('.alert-strip__close');
-  if (close) close.hidden = false;
-  var today = new Date().toDateString();
-  var stored = null;
-  try { stored = localStorage.getItem(KEY); } catch (e) { stored = null; }
-  if (stored === today) { strip.hidden = true; return; }
-  if (close) close.addEventListener('click', function () {
-    try { localStorage.setItem(KEY, new Date().toDateString()); } catch (e) { /* storage refused: the banner returns on the next visit, nothing is stored */ }
-    strip.hidden = true;
-  });
-})();
-</script>
 <script src="assets/js/staging-bar.js" defer></script>
 <main id="content">
 <section class="section page-head">

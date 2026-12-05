@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Watch the City Council meetings — Protect South Portland</title>
+<meta name="description" content="The city records its own Council and workshop meetings. Watch the newest recording here, then follow the links to earlier meetings on Vimeo.">
+<link rel="icon" type="image/png" href="assets/psp-favicon.png">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<a class="skip-link" href="#content">Skip to content</a>
+<header class="masthead">
+  <div class="masthead__inner">
+    <a class="logo-link" href="index.html">
+      <img src="assets/psp-logo.png" alt="Protect South Portland">
+    </a>
+    <input type="checkbox" id="nav-toggle" class="nav-toggle">
+    <label class="nav-toggle-label" for="nav-toggle" aria-label="Toggle navigation">MENU</label>
+    <nav class="main-nav" aria-label="Main">
+      <!-- Header items, in order: Home, Our work, About, Share your story,
+           Contact, then the Act now pill. Home returned here after the
+           2026-11-23 header pass dropped it on the reasoning that the seal
+           already links home; Newsletter left the header for the signup on
+           its own page, which the footer still links. -->
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li class="has-sub">
+          <a href="our-campaigns.html" aria-haspopup="true" aria-expanded="false">Our work</a>
+          <ul class="submenu">
+            <li><a href="tank-farms.html">South Portland Tank Farms</a></li>
+            <li><a href="coastal-flooding.html">Coastal Flooding</a></li>
+            <li class="has-sub has-flyout">
+              <a href="past-work.html" aria-haspopup="true" aria-expanded="false">Past work</a>
+              <ul class="submenu flyout">
+                <li><a href="past-work.html">All past work</a></li>
+                <li><a href="yard-south-proposal.html">Yard South Proposal</a></li>
+                <li><a href="clear-skies.html">Clear Skies</a></li>
+                <li><a href="fertilizer-ban.html">Fertilizer Ban</a></li>
+                <li><a href="pesticides.html">Pesticides</a></li>
+              </ul>
+            </li>
+          </ul>
+        </li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="share-your-story.html">Share your story</a></li>
+        <li><a href="contact.html">Contact</a></li>
+        <li class="nav-cta"><a href="act-now.html">Act now</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<div class="alert-strip" id="alert-strip">
+  <p class="alert-strip__text">🚨 Next event: City Council meeting, Tuesday, Dec. 1 at 6:30 p.m., South Portland High School Lecture Hall, 637 Highland Ave. Show up by wearing green! <a class="alert-strip__details" href="dec-1-workshop.html">Details</a></p>
+  <button class="alert-strip__close" type="button" aria-label="Dismiss the event banner; it comes back tomorrow" hidden>&times;</button>
+</div>
+<script>
+(function () {
+  var strip = document.getElementById('alert-strip');
+  if (!strip) return;
+  /* 2026-11-25 sticky-top refinement: the banner's stuck seat is the
+     masthead's own stuck height, measured live so it can never drift from
+     a constant. Set on load and on window resize only — never on nav-panel
+     open, so the menus-above-banner composition (a later fix, 2026-11-25)
+     stays the natural behavior when the panel grows the masthead. */
+  var masthead = document.querySelector('.masthead');
+  var seat = function () {
+    if (masthead) strip.style.top = masthead.offsetHeight + 'px';
+  };
+  seat();
+  window.addEventListener('resize', seat);
+  var KEY = 'psp-event-banner-day';
+  var close = strip.querySelector('.alert-strip__close');
+  if (close) close.hidden = false;
+  var today = new Date().toDateString();
+  var stored = null;
+  try { stored = localStorage.getItem(KEY); } catch (e) { stored = null; }
+  if (stored === today) { strip.hidden = true; return; }
+  if (close) close.addEventListener('click', function () {
+    try { localStorage.setItem(KEY, new Date().toDateString()); } catch (e) { /* storage refused: the banner returns on the next visit, nothing is stored */ }
+    strip.hidden = true;
+  });
+})();
+</script>
+<script src="assets/js/staging-bar.js" defer></script>
+<main id="content">
+<section class="section page-head">
+  <div class="wrap">
+    <span class="kicker">Watch</span>
+    <h1>Watch the City Council meetings</h1>
+    <p class="lede">The city records its own Council and workshop meetings, and we gather the recent ones here, newest first.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap prose">
+    <h2>Recent meetings</h2>
+    <p>Where we know the moment a topic starts, the link jumps straight to it. The rest of the meeting is there too, ready when you are.</p>
+
+    <ol class="meeting-list">
+      <li class="meeting">
+        <h3><time datetime="2026-12-01">Tuesday, Dec. 1, 2026</time> &middot; Council</h3>
+        <p>Tank farms, ordinance, public comment.</p>
+        <div class="map-frame">
+          <iframe src="https://player.vimeo.com/video/1252093041?dnt=1" title="South Portland City Council meeting, Dec. 1, 2026, recorded by SPC-TV" loading="lazy" allow="fullscreen; picture-in-picture" allowfullscreen style="height:auto;aspect-ratio:16/9"></iframe>
+        </div>
+        <p><a href="https://vimeo.com/1252093041">Watch the full Dec. 1 meeting on Vimeo</a></p>
+        <p>Public comment on the tank farms starts at 1:34:25. <a href="https://vimeo.com/1252093041#t=5665">Jump to that moment</a>.</p>
+      </li>
+      <li class="meeting">
+        <h3><time datetime="2026-11-17">Tuesday, Nov. 17, 2026</time> &middot; Council</h3>
+        <p>School budget, building permits, zoning.</p>
+        <p><a href="https://vimeo.com/1248000500">Watch the Nov. 17 meeting on Vimeo</a></p>
+      </li>
+      <li class="meeting">
+        <h3><time datetime="2026-11-12">Thursday, Nov. 12, 2026</time> &middot; Council</h3>
+        <p>Mayoral caucus, boards and committees.</p>
+        <p><a href="https://vimeo.com/1246623763">Watch the Nov. 12 meeting on Vimeo</a></p>
+      </li>
+      <li class="meeting">
+        <h3><time datetime="2026-11-05">Thursday, Nov. 5, 2026</time> &middot; Council</h3>
+        <p>Zoning, comprehensive plan, Ferry Village.</p>
+        <p><a href="https://vimeo.com/1244394571">Watch the Nov. 5 meeting on Vimeo</a></p>
+      </li>
+      <li class="meeting">
+        <h3><time datetime="2026-10-27">Tuesday, Oct. 27, 2026</time> &middot; Council</h3>
+        <p>Tank farms, air quality.</p>
+        <p><a href="https://vimeo.com/1240326356">Watch the Oct. 27 meeting on Vimeo</a></p>
+      </li>
+      <li class="meeting">
+        <h3><time datetime="2026-10-13">Tuesday, Oct. 13, 2026</time> &middot; Council</h3>
+        <p>Public comment, council business.</p>
+        <p><a href="https://vimeo.com/1235910487">Watch the Oct. 13 meeting on Vimeo</a></p>
+      </li>
+      <li class="meeting">
+        <h3><time datetime="2026-09-15">Tuesday, Sept. 15, 2026</time> &middot; Council</h3>
+        <p>Housing ordinance, zoning.</p>
+        <p><a href="https://vimeo.com/1227393556">Watch the Sept. 15 meeting on Vimeo</a></p>
+      </li>
+      <li class="meeting">
+        <h3><time datetime="2026-09-08">Tuesday, Sept. 8, 2026</time> &middot; Workshop</h3>
+        <p>Cottage Road zoning, transit, parking.</p>
+        <p><a href="https://vimeo.com/1225318380">Watch the Sept. 8 workshop on Vimeo</a></p>
+      </li>
+    </ol>
+
+    <p>Newer meetings land at the top of the list as SPC-TV posts them.</p>
+  </div>
+</section>
+</main>
+
+<footer class="footer">
+  <div class="wrap footer__grid">
+    <div>
+      <img src="assets/psp-logo.png" alt="Protect South Portland logo">
+    </div>
+    <div class="footer__links">
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="our-campaigns.html">Our work</a></li>
+        <li><a href="tank-farms.html">Tank farms</a></li>
+        <li><a href="toolkit.html">Tank farms toolkit</a></li>
+        <li><a href="fertilizer-ban.html">Fertilizer ban</a></li>
+        <li><a href="coastal-flooding.html">Coastal flooding</a></li>
+        <li><a href="past-work.html">Past work</a></li>
+        <li><a href="yard-south-proposal.html">Yard South proposal</a></li>
+        <li><a href="clear-skies.html">Clear Skies</a></li>
+        <li><a href="pesticides.html">Pesticides</a></li>
+        <li><a href="newsletter.html">Newsletter</a></li>
+        <li><a href="act-now.html">Act now</a></li>
+        <li><a href="report-an-odor.html">Report an odor</a></li>
+        <li><a href="donate.html">Donate</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </div>
+    <div class="footer__donate">
+      <p>Help defend our <strong>COMMUNITY</strong>. Please donate to Protect South Portland.</p>
+      <a class="btn btn--cta" href="donate.html">Donate</a>
+    </div>
+  </div>
+  <div class="wrap footer__base">
+    <div class="social">
+      <a href="https://x.com/ProtectSoPo" rel="noopener">X</a>
+      <a href="https://www.facebook.com/protectsouthportland/" rel="noopener">Facebook</a>
+    </div>
+    <p class="credit">A special thank you goes out to Dan Woods and Karen Silverman for their photography donations.</p>
+  </div>
+</footer>
+<script>
+/* Dropdown a11y (2026-10-15), progressive enhancement only. The menus already
+   open and close in CSS (:hover and :focus-within; blur closes) with no
+   JavaScript at all; this script adds Escape-to-close (drop focus, the
+   :focus-within release closes the panel) and keeps aria-expanded truthful
+   on the two parent links, including the mobile static list where the
+   children are always visible at <=1120px. */
+(function () {
+  var nav = document.querySelector(".main-nav");
+  if (!nav) return;
+  var parents = nav.querySelectorAll(".has-sub > a");
+  var MOBILE = window.matchMedia("(max-width: 1120px)");
+  function sync() {
+    parents.forEach(function (a) {
+      var li = a.parentElement;
+      var open = MOBILE.matches || li.matches(":hover") || li.matches(":focus-within");
+      a.setAttribute("aria-expanded", String(open));
+    });
+  }
+  parents.forEach(function (a) {
+    ["focusin", "focusout", "mouseenter", "mouseleave"].forEach(function (type) {
+      a.addEventListener(type, function () { setTimeout(sync, 0); });
+    });
+  });
+  nav.addEventListener("keydown", function (e) {
+    if (e.key !== "Escape" || !e.target.closest(".has-sub")) return;
+    e.preventDefault();
+    if (document.activeElement) document.activeElement.blur();
+    sync();
+  });
+  if (typeof MOBILE.addEventListener === "function") MOBILE.addEventListener("change", sync);
+  sync();
+})();
+</script>
+
+</body>
+</html>

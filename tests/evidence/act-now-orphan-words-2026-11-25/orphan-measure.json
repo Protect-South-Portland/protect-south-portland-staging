@@ -2,7 +2,7 @@
   "leg": "Cut-rider #12 orphan measurements (ledger row 151)",
   "recorded": "2026-11-28",
   "method": "headless Chromium over the freshly built docs/: for every .callout--ask .ask-step .lede paragraph, per-word Range rects grouped by line-top; last-line word count recorded at the two pinning widths",
-  "page_sha256": "b2de67a359a5c00563d95624af02ae17437529110f694859caf2a2d94fa143de",
+  "page_sha256": "cd014b0831e1cb75dffd0e8565e384f0d861e1f772b0ae3fc3f0b95a83ae81a1",
   "pin_contract": "the sha256 must equal the built act-now.html's hash at test time, so any copy change invalidates the pin until a fresh measurement is recorded; every last_line_word_count must be >= 2",
   "widths": {
     "412": [
@@ -42,5 +42,6 @@
   },
   "remeasured_after": "2026-11-28 action-row spacing repair (PR #164): site/pages/act-now.html dropped the literal &nbsp; between the calendar dropdown and the More details pill, so the built page's sha256 moved; per this recording's pin_contract the browser measurement was re-run at both widths and every count is identical (412: 2/2/3, 1440: 7/9/8). Only page_sha256 changed.",
   "remeasured_after_rebase": "2026-11-28 DR-0001 rebased onto main a0c1fd1: the built page now carries both the letters-block restructure and PR #164's action-row gap fix, so the sha256 moved again (6579a16d2c4d1c2214920d67de52ae5ee4c724f6727669a626d4928fe2308330). Per the pin_contract the measurement was re-run in headless Chromium at 412x900 and 1440x900 against that build. Every count and every last line is identical to the 2026-11-25 recording: 412 gives 2/2/3 and 1440 gives 7/9/8. Only page_sha256 changed.",
-  "remeasured_after_2026_11_29": "2026-11-29 act-now feedback leg (#16 email sentence, #12 paragraph split): the built page's sha256 moved, so per this recording's own pin_contract the browser measurement was re-run in headless Chromium at both widths against the rebuilt page."
+  "remeasured_after_2026_11_29": "2026-11-29 act-now feedback leg (#16 email sentence, #12 paragraph split): the built page's sha256 moved, so per this recording's own pin_contract the browser measurement was re-run in headless Chromium at both widths against the rebuilt page.",
+  "remeasured_after_2026_12_05": "2026-12-05 videos page (feedback issue #28): act-now.html gained a fourth action card, Watch the meetings, below the ask block, so the built page's sha256 moved to cd014b0831e1cb75dffd0e8565e384f0d861e1f772b0ae3fc3f0b95a83ae81a1. Per the pin_contract the measurement was re-run in headless Chromium at 412x900 and 1440x900 against that build. Every ask paragraph is unchanged and every count and last line is identical to the 2026-11-25 recording: 412 gives 2/2/3 and 1440 gives 7/9/8. Only page_sha256 changed."
 }

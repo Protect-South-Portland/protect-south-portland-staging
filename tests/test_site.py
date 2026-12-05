@@ -126,6 +126,11 @@ EXTERNAL_ALLOWLIST = (
     "web.archive.org",
     "youtu.be",
     "youtube.com",
+    # Feedback issue #28 (videos page): the city's SPC-TV recordings live on
+    # Vimeo, and the page links the meetings plus embeds the newest one from
+    # Vimeo's player host.
+    "vimeo.com",
+    "player.vimeo.com",
 )
 
 

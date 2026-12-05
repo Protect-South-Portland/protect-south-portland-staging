@@ -59,7 +59,8 @@ def test_sweep_pages_covers_the_real_built_pages():
         "map/embed.html", "map/map.html",
         "newsletter.html", "our-campaigns.html", "past-work.html",
         "pesticides.html", "report-an-odor.html", "share-your-story.html",
-        "tank-farms.html", "toolkit.html", "yard-south-proposal.html",
+        "tank-farms.html", "toolkit.html", "videos.html",
+        "yard-south-proposal.html",
     ]
 
 

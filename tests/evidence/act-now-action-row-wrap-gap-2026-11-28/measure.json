@@ -6,7 +6,7 @@
   "fix": "the row owns its spacing, following 506f355's .cta-row precedent and the dec-1 ask card's own p:last-child row: .ask-step__action { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 12px; }. Scoped to .ask-step__action, which only act-now.html carries, so the dec-1 card's p:last-child row does not move. The literal &nbsp; separator between the two controls is removed from site/pages/act-now.html: under flex gap it would render as a stray anonymous flex item and put ~27.5px between the pills on one line instead of the site's 12px convention (the same separator removal 506f355 made on the .cta-row pages)",
   "pin": "test_act_now_action_row_keeps_its_gap_when_the_pills_wrap (tests/test_site.py): asserts the rule, asserts the fix stays scoped (the dec-1 card's row keeps flex + 12px), and asserts this recorded measurement against the built page's sha256. Written first and confirmed FAILING on the a986c76 tree before the CSS rule existed",
   "method": "bb browser-automation headless Chrome over a local python http.server on the built docs/, one viewport per width (412, 1440); getBoundingClientRect of .cal-add, the More details anchor and .ask-step__action inside the second ask step; the before numbers come from a second server rooted at a copy of the same build with docs/act-now.html and docs/styles.css restored from a986c76 (the pre-fix bytes)",
-  "page_sha256": "b2de67a359a5c00563d95624af02ae17437529110f694859caf2a2d94fa143de",
+  "page_sha256": "cd014b0831e1cb75dffd0e8565e384f0d861e1f772b0ae3fc3f0b95a83ae81a1",
   "remeasured_after_rebase": {
     "date": "2026-11-28",
     "change": "DR-0001 (letters-block restructure) rebased onto main a0c1fd1 moved docs/act-now.html's sha256, so this recording's own contract re-fired. The action row's geometry was re-measured on the rebuilt page at 412 and 1440 with the same method and the same element set.",
@@ -111,13 +111,18 @@
     "after-1440.jpg (sha256 eb9663f99baa5faf38483d74faf8b060d12849e28cd09b07ad49f97b53be0a14; viewport capture at 1440 after the fix: one line, 12px between the pills, both on the shared axis)"
   ],
   "measured_bytes": {
-    "docs/act-now.html sha256": "b2de67a359a5c00563d95624af02ae17437529110f694859caf2a2d94fa143de",
-    "site/styles.css sha256": "e2b992a74f4b61d6d574f389dbaee1dd10d699254b27916d04d31b67c5c1f93f",
-    "site/pages/act-now.html sha256": "cfc5f2f3d4d39371ad6dc04411139107a2f38ec7f1e18e3db91c39414f794755"
+    "docs/act-now.html sha256": "cd014b0831e1cb75dffd0e8565e384f0d861e1f772b0ae3fc3f0b95a83ae81a1",
+    "site/styles.css sha256": "7051df454fd62eb3705144d784e02e3901e5b575543f419923a9bc76b6f1a934",
+    "site/pages/act-now.html sha256": "93219798b0d505efcf2269401abd8b6170fcfc4e9c9346bec224aae346b23e8c"
   },
   "remeasured_after_2026_11_29": {
     "date": "2026-11-29",
     "change": "2026-11-29 act-now feedback leg (#16 email sentence, #12 paragraph split): the built page's sha256 moved, so per this recording's own pin_contract the browser measurement was re-run in headless Chromium at both widths against the rebuilt page.",
     "result": "after-side geometry re-measured at 412 and 1440; the pre-change 'before' numbers are the historical a986c76 record and stay as recorded"
+  },
+  "remeasured_after_2026_12_05": {
+    "date": "2026-12-05",
+    "change": "2026-12-05 videos page (feedback issue #28): act-now.html gained a fourth action card, Watch the meetings, below the ask block, so the built page's sha256 moved to cd014b0831e1cb75dffd0e8565e384f0d861e1f772b0ae3fc3f0b95a83ae81a1. Per this recording's own pin_contract the action row was re-measured in headless Chromium at 412x900 and 1440x900 against the rebuilt page.",
+    "result": "every after-side number is identical to the recording above: 412 gives 2 lines, a 12.00px vertical gap, row height 120.41px, calendar pill 1544.81-1599.02, More details pill 1611.02-1665.22, and the first ask step's email pill 92.31-319.67; 1440 gives 1 line, a 12.00px horizontal gap, and both pills on 968.86-1023.06. The pre-change 'before' numbers stay as the historical a986c76 record. The three measured_bytes hashes were refreshed to the tree measured here."
   }
 }

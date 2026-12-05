@@ -125,6 +125,16 @@ One operational fact from the first run day (2026-10-15): an audit racing a Page
 
 Clean-run auto-close (2026-11-27): on the operator's directive, verbatim, "on github repos, clean audits and runs should be auto-closed as issues", a clean run (zero findings) of the digest tools now closes its own digest issue and every other still-open digest carrying that tool's label (`staging-audit` for the audit, `payload-sweep` for the sweep), each with a one-line comment naming the clean run. A run with findings files its digest and closes nothing, so earlier findings stay visible until a clean run retires them; a close-step failure exits loud.
 
+## Timed alert banners — window, runtime sunset, daily guard (operator instruction, 2026-12-05)
+
+Operator instruction, verbatim: "timed alert banners should be removed after their time has passed. Also warrants a daily automation."
+
+**The window lives in the build.** `tools/build.py`'s `BANNERS` table carries one entry per banner: ISO `starts` and `ends` dates (`ends` is the LAST day it may show), the strip's copy, and its Details link. `build()` renders the entry whose window contains its `today` (default: the real date) and an empty alert slot otherwise, so the rebuild after a window closes removes the banner from every page. Two windows that could both be live on one day refuse the build with a `ValueError` naming both windows. `python3 tools/build.py --today YYYY-MM-DD` pins the date for tests, and `python3 tools/build.py docs` keeps working as before.
+
+**The served page sunsets itself too.** The rendered strip carries `data-ends` on its root, and its one script compares the LOCAL date against it before any other logic, removing the element once the day has passed. That covers a page that is already deployed and will not be rebuilt soon. Known limit, stated rather than worked around: with JavaScript off, a deployed page keeps showing an expired banner until it is rebuilt.
+
+**The daily guard is the backstop for that residue.** `tools/banner_sunset.py` reads the committed `docs/` tree (the exact bytes Pages serves, no network) and files one digest issue labeled `banner-sunset` naming every expired banner, every banner with no readable `data-ends`, and every page carrying more than one. Schedule: daily at 12:45 UTC (7:45 a.m. EST / 8:45 a.m. EDT) plus `workflow_dispatch`, via `.github/workflows/banner-sunset.yml`. It follows the audit's non-blocking contract: findings exit 0, and only a broken environment exits 1. A clean run files its digest and closes the `banner-sunset` stream.
+
 ## Hard constraints (tests enforce; never bypass)
 
 1. No links to the tank-farms research surfaces anywhere public: `report.html`, `factcheck.html`, `data.html`, `github.com/cristoslc/south-portland-tank-farms`, or their nav labels ("Research report", "Fact-check log", "Data files", "GitHub repo"). The map is self-hosted: index.html and tank-farms.html iframe the RELATIVE `map/embed.html` copy built into this repo's `docs/` (constraint text revised 2026-10-13 by orchestrator — the absolute github.io embed URL is superseded; the publish scanner also bans that host from the public tree).

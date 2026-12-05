@@ -1,0 +1,34 @@
+name: Timed banner sunset (non-blocking)
+on:
+  schedule:
+    # Daily US-Eastern morning. Cron is UTC and has no DST, so the slot is
+    # picked by the math: 12:45 UTC is 7:45 a.m. EST in winter and 8:45 a.m.
+    # EDT in summer, which lands in the morning either way. A banner's
+    # data-ends is a local date, so the first expired moment is 00:00 Eastern
+    # (05:00 UTC in winter, 04:00 in summer): this slot is hours past it in
+    # both seasons, and still before the workday.
+    - cron: "45 12 * * *"
+  workflow_dispatch:
+permissions:
+  contents: read
+  issues: write
+concurrency:
+  group: banner-sunset
+  cancel-in-progress: false
+jobs:
+  sunset:
+    # Same reason as the staging audit and the payload sweep: the digest lands
+    # on the site repo, and a staging-fork token cannot create issues there.
+    # Schedule on the site repo only; the fork keeps workflow_dispatch.
+    if: github.event_name != 'schedule' || github.repository == 'Protect-South-Portland/protect-south-portland-site'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - name: Read the served tree for banners past their window and file the digest issue
+        env:
+          GH_TOKEN: ${{ github.token }}
+        # stdlib only, no network: the tool reads the committed docs/ bytes
+        # (the exact tree Pages serves) and files one digest issue per run.
+        # Findings exit 0 by contract; only a broken environment exits 1. A
+        # clean run files its digest and closes the banner-sunset stream.
+        run: python3 tools/banner_sunset.py

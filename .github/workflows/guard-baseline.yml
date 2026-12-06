@@ -14,6 +14,11 @@ on:
         description: "Why this baseline is being recorded (goes in the run log)"
         required: false
         default: "refresh the platform baseline"
+  # A one-ref trigger for bootstrapping: workflow_dispatch needs the workflow
+  # on the default branch, and the guard branch is not main. This trigger is
+  # removed once the platform section is recorded.
+  push:
+    branches: [bb/guards-visual-2026-12-05]
 
 permissions:
   contents: read

@@ -60,7 +60,7 @@ def test_bad_contact_fails_as_current_seat_and_as_mailto_cc():
     result = run_guard(os.path.join(FIXTURES, "bad_contacts"), "2026-12-07")
     assert_rule_fires(result, "contacts", "contact.html",
                       "rcoleman@southportland.gov", "District 2",
-                      "current seat", "mailto cc")
+                      "current District 2 seat", "mailto cc")
 
 
 def test_bad_shared_block_drift_fails():

@@ -1,0 +1,30 @@
+[
+  {
+    "id": "dec1-workshop-time",
+    "pattern": "Dec\\. 1(?:, 2026)? at 6:30 p\\.m\\.",
+    "expires_on": "2026-12-02",
+    "allowed_paths": ["dec-1-workshop.html"],
+    "note": "The Dec. 1 workshop was upcoming until it happened. The outcome record may keep the date; every other page must not present it as an event to attend."
+  },
+  {
+    "id": "dec1-as-next-workshop",
+    "pattern": "(?:next|upcoming) (?:tank farms )?workshop[^<]{0,160}Dec\\. 1|Dec\\. 1[^<]{0,80}(?:next|upcoming) (?:tank farms )?workshop",
+    "expires_on": "2026-12-02",
+    "allowed_paths": ["dec-1-workshop.html"],
+    "note": "Dec. 1 as the next or upcoming workshop. After Dec. 1 the site says no next workshop has been announced, so the date cannot stay in a forward-looking sentence."
+  },
+  {
+    "id": "dec7-seat-transition",
+    "match": "seated Dec. 7",
+    "expires_on": "2026-12-07",
+    "allowed_paths": [],
+    "note": "Ellen Clancy takes the District 2 seat on Dec. 7. From that day the page must say she is seated, not that she will be."
+  },
+  {
+    "id": "coleman-through-dec6",
+    "match": "through Dec. 6",
+    "expires_on": "2026-12-07",
+    "allowed_paths": [],
+    "note": "Rachael Coleman's District 2 term ends Dec. 6. From Dec. 7 the page must not label her as the sitting councilor or print her address as current."
+  }
+]

@@ -1,0 +1,44 @@
+[
+  {
+    "id": "weighing",
+    "phrase": "weighing",
+    "retired_on": "2026-12-05",
+    "reason": "Until the Dec. 1 workshop the Council was deciding what to require. It has since directed staff to pursue a local air emissions ordinance, so 'weighing' describes a stage the Council has left. Say what it directed, or what it still has to decide.",
+    "allowed_paths": []
+  },
+  {
+    "id": "upcoming-workshop",
+    "phrase": "upcoming workshop",
+    "retired_on": "2026-12-05",
+    "reason": "The only upcoming workshop the campaign could name was Dec. 1. After it, the site says no next tank farms workshop has been announced. 'Upcoming workshop' promises an event the campaign cannot date.",
+    "allowed_paths": []
+  },
+  {
+    "id": "arrive-by-615",
+    "phrase": "arrive by 6:15",
+    "retired_on": "2026-12-05",
+    "reason": "The 6:15 arrival call belonged to the Dec. 1 fill-the-room push, when seats mattered. A future event needs its own time; reusing this one would send people early to a meeting that may not exist.",
+    "allowed_paths": []
+  },
+  {
+    "id": "plans-its-next-workshop",
+    "phrase": "plans its next workshop",
+    "retired_on": "2026-12-05",
+    "reason": "The Council's next workshop was Dec. 1. After the workshop the campaign says none has been announced, so copy cannot claim the Council has one planned.",
+    "allowed_paths": []
+  },
+  {
+    "id": "next-workshop-is",
+    "phrase": "next workshop is",
+    "retired_on": "2026-12-05",
+    "reason": "Same stale promise as 'plans its next workshop': after Dec. 1 there is no next workshop for the sentence to name.",
+    "allowed_paths": []
+  },
+  {
+    "id": "high-school-venue",
+    "phrase": "South Portland High School Lecture Hall, 637 Highland Ave",
+    "retired_on": "2026-12-05",
+    "reason": "The South Portland High School Lecture Hall was the Dec. 1 venue after the City Hall move. It is a past meeting location, not the campaign's standing venue, so it must not appear as an address for a future event.",
+    "allowed_paths": []
+  }
+]

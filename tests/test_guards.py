@@ -63,6 +63,39 @@ def test_bad_contact_fails_as_current_seat_and_as_mailto_cc():
                       "current District 2 seat", "mailto cc")
 
 
+def test_historical_contact_row_passes_after_the_term():
+    """A row that says 'through Dec. 6' or 'served through' is a dated record,
+    not a current seat. It stays correct after the term and must not force a
+    release on the transition day."""
+    result = run_guard(os.path.join(FIXTURES, "contacts_historical"),
+                       "2026-12-07")
+    assert result.returncode == 0, output(result)
+
+
+def test_real_act_now_row_passes_after_the_term():
+    result = run_guard(os.path.join(ROOT, "docs"), "2026-12-07",
+                       data=REAL_DATA)
+    assert result.returncode == 0, output(result)
+
+
+def test_real_act_now_row_fails_without_its_history_marker(tmp_path):
+    """The 2026-12-07 check stays meaningful: remove the self-dating phrase
+    and the same address is read as the current seat again."""
+    tree = tmp_path / "docs"
+    shutil.copytree(os.path.join(ROOT, "docs"), tree)
+    act_now = tree / "act-now.html"
+    text = act_now.read_text(encoding="utf-8")
+    changed = text.replace("(District 2, through Dec. 6)", "(District 2)", 1)
+    assert changed != text
+    act_now.write_text(changed, encoding="utf-8")
+    result = run_guard(tree, "2026-12-07", data=REAL_DATA)
+    body = output(result)
+    assert result.returncode == 1, body
+    assert "contacts [district-2-coleman]" in body, body
+    assert "act-now.html" in body, body
+    assert "current District 2 seat" in body, body
+
+
 def test_bad_shared_block_drift_fails():
     result = run_guard(os.path.join(FIXTURES, "bad_shared_drift"), RELEASE_DATE)
     assert_rule_fires(result, "shared_blocks", "four-asks", "campaign.html",

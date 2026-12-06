@@ -9,8 +9,10 @@ Four rule sets, each read from a committed JSON file under tools/guard_data/:
   from expires_on, the first day it is stale, outside allowed_paths.
 - contacts: a seat holder's address. It fails after serves_through when a
   page presents the address as current, or when a mailto cc/bcc still
-  copies it. The general council address is never a contact entry, so it
-  stays valid everywhere.
+  copies it. A row that carries a historical marker ("through Dec. 6",
+  "served through") is a dated record, not a current seat, so it passes;
+  the cc/bcc check still fails. The general council address is never a
+  contact entry, so it stays valid everywhere.
 - shared_blocks: one block carried by several pages. It fails when a listed
   page drops the block or when the copies are not byte-identical.
 
@@ -161,6 +163,16 @@ def _prepare_contact(source, index, entry):
         raise _bad(source, index,
                    "the general council address is always valid and cannot "
                    "be a contact entry")
+    markers = entry.get("historical_markers")
+    if not isinstance(markers, list):
+        raise _bad(source, index,
+                   "historical_markers must be a JSON array (it may be empty)")
+    clean_markers = []
+    for marker in markers:
+        if not isinstance(marker, str) or not marker.strip():
+            raise _bad(source, index,
+                       "historical_markers entries must be non-empty strings")
+        clean_markers.append(marker.strip())
     return {
         "id": _expect_str(entry, "id", source, index),
         "seat": _expect_str(entry, "seat", source, index),
@@ -169,6 +181,7 @@ def _prepare_contact(source, index, entry):
         "_address": address.casefold(),
         "serves_through": _expect_date(entry, "serves_through", source, index),
         "next_holder": _expect_str(entry, "next_holder", source, index),
+        "historical_markers": clean_markers,
         "allowed_paths": _expect_paths(entry, source, index),
     }
 
@@ -297,6 +310,53 @@ def _mailto_cc(text):
     return found
 
 
+# A date like "Dec. 6" must not end a sentence, so the boundary needs a
+# period followed by whitespace and an uppercase letter or a tag. A <br> or
+# a newline also ends the sentence.
+SENTENCE_BOUNDARY_RE = re.compile(
+    r"(?<=[.!?])\s+(?=[A-Z<])|<br\s*/?>|\n", re.IGNORECASE)
+
+
+def _enclosing_tag(text, index, tag):
+    """The enclosing <tag>...</tag> around index, or None.
+
+    Only an element that opens before the address and closes after it counts;
+    a previous sibling's close tag disqualifies an earlier open, so a marker
+    in one list item cannot excuse an address in the next.
+    """
+    folded = text.casefold()
+    opened = folded.rfind(f"<{tag}", 0, index)
+    if opened == -1:
+        return None
+    closed = folded.find(f"</{tag}>", index)
+    if closed == -1:
+        return None
+    previous_close = folded.rfind(f"</{tag}>", 0, index)
+    if previous_close > opened:
+        return None
+    return text[opened:closed + len(tag) + 3]
+
+
+def _sentence_context(text, index):
+    """The sentence around index, with date abbreviations left intact."""
+    start = 0
+    for boundary in SENTENCE_BOUNDARY_RE.finditer(text, 0, index):
+        start = boundary.end()
+    after = SENTENCE_BOUNDARY_RE.search(text, index)
+    end = after.start() if after else len(text)
+    return text[start:end]
+
+
+def _contact_context(text, index):
+    """The list item holding the address, else its sentence."""
+    return _enclosing_tag(text, index, "li") or _sentence_context(text, index)
+
+
+def _has_history_marker(context, markers):
+    folded = context.casefold()
+    return any(marker.casefold() in folded for marker in markers)
+
+
 # ---------- rule checks ----------
 
 def _check_retired(text, path, entries, today):
@@ -362,15 +422,23 @@ def _check_contacts(text, path, entries, today):
             break
         if _allowed(path, entry["allowed_paths"]):
             continue
-        index = folded.find(entry["_address"])
-        if index == -1:
+        position = folded.find(entry["_address"])
+        current = None
+        while position != -1:
+            if not _has_history_marker(_contact_context(text, position),
+                                       entry["historical_markers"]):
+                current = position
+                break
+            position = folded.find(
+                entry["_address"], position + len(entry["_address"]))
+        if current is None:
             continue
         findings.append(Finding(
             path, "contacts", entry["id"], entry["address"],
             f"presented as the current {entry['seat']} seat, but "
             f"{entry['name']}'s term ended {ended}; "
             f"{entry['next_holder']} is the current holder",
-            _line_number(text, index)))
+            _line_number(text, current)))
     return findings
 
 

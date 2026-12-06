@@ -31,7 +31,9 @@ Staging is reviewed by looking at the site. The operator is never asked to read 
 
 Every staging round ends with `/review.html` rewritten for that round. The page is rendered from `staging/review.yaml` by `tools/staging_serve.py` into the serve tree only, carries the passphrase gate and noindex like every served page, and never enters `docs/`, the build, or any navigation. The operator gets one URL and one reply: `ship it`, or the page name and what is wrong.
 
-Staging changes land by direct push to the staging repo's `main` under the existing test, build and scan gate. Pull requests are for the production release only. The staging serve runs on that push and rewrites the review page with the new head sha and serve time.
+**Precondition: direct pushes to staging begin only once the blocking guard suite exists.** The suite covers content, dates, contacts, layout, accessibility and baselines, and every check is deterministic. Until that suite is green in CI, staging changes keep the existing check path. The operator's reason, verbatim: "this means we also need strong regression guards that don't rely on a human." No agent writes that suite as part of a content round; sibling legs own it.
+
+Once the precondition holds, staging changes land by direct push to the staging repo's `main` under the existing test, build and scan gate. Pull requests are for the production release only. The staging serve runs on that push and rewrites the review page with the new head sha and serve time.
 
 The feedback repo stays an internal record. The lane transcribes the operator's chat reply into it. The operator never triages it, and no issue needs opening or reading to review a staging change.
 

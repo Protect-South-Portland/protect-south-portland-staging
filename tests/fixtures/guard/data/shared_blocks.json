@@ -1,0 +1,8 @@
+[
+  {
+    "name": "four-asks",
+    "pages": ["index.html", "campaign.html"],
+    "pattern": "(?P<block><ul>\\s*<li>Publish the advice\\.</li>.*?</ul>)",
+    "note": "The same four asks render on the homepage and the campaign page; an edit to one must reach the other."
+  }
+]

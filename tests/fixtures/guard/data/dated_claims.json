@@ -1,0 +1,9 @@
+[
+  {
+    "id": "dec1-workshop-time",
+    "pattern": "Dec\\. 1(?:, 2026)? at 6:30 p\\.m\\.",
+    "expires_on": "2026-12-02",
+    "allowed_paths": ["outcome.html"],
+    "note": "The Dec. 1 workshop time is upcoming copy until the workshop happens; only the outcome record may keep the date."
+  }
+]

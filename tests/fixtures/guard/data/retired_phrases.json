@@ -1,0 +1,9 @@
+[
+  {
+    "id": "weighing",
+    "phrase": "weighing",
+    "retired_on": "2026-12-05",
+    "reason": "The Dec. 1 workshop ended the weighing stage: the Council directed staff to pursue an ordinance, so copy that says it is still weighing options describes a decision that has moved.",
+    "allowed_paths": ["archive.html"]
+  }
+]

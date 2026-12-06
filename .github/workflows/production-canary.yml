@@ -1,0 +1,29 @@
+name: Production canary
+on:
+  schedule:
+    # Every 30 minutes. The canary fetches the live site, so it notices a bad
+    # deploy after the fact, when no reviewer is looking.
+    - cron: "*/30 * * * *"
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: production-canary
+  cancel-in-progress: false
+jobs:
+  canary:
+    # One scheduler is enough. The fork carries this file too; without the
+    # guard its schedule would duplicate every alert. Dispatch works anywhere.
+    if: github.event_name != 'schedule' || github.repository == 'Protect-South-Portland/protect-south-portland-site'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+      - name: Fetch production and alert on failure
+        env:
+          # Repository secret. Unset means the canary cannot alert, so the
+          # tool exits 2 loudly instead of passing silently.
+          NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
+          # Optional, for a write-protected topic. Empty is fine.
+          NTFY_TOKEN: ${{ secrets.NTFY_TOKEN }}
+        run: python3 tools/canary.py

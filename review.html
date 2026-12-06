@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><!-- staging-gate:injected -->
+<meta name="robots" content="noindex, nofollow">
+<style>
+.staging-gate body{visibility:hidden!important}
+.staging-gate .staging-bar{visibility:visible!important;position:relative;z-index:2147483647}
+.staging-gate-overlay{position:fixed;inset:0;z-index:2147483646;display:flex;align-items:center;justify-content:center;background:#122a2c;color:#e6f1f1;font:16px/1.5 'Segoe UI',system-ui,sans-serif}
+.staging-gate-card{background:#fff;color:#26383a;padding:22px 26px;border-radius:14px;max-width:22rem;box-shadow:0 2px 14px rgba(0,0,0,.35)}
+.staging-gate-title{margin:0 0 10px;font-weight:800;color:#1d3e40}
+.staging-gate-label{display:block;margin-bottom:6px;font-size:.85rem;color:#5c6b6d}
+.staging-gate-input{box-sizing:border-box;width:100%;padding:9px 10px;border:1px solid #dde8e8;border-radius:8px;font:inherit}
+.staging-gate-submit{margin-top:10px;padding:9px 16px;border:0;border-radius:999px;background:#b8401a;color:#fff;font-weight:800;cursor:pointer}
+.staging-gate-wrong{margin:8px 0 0;color:#b8401a;font-size:.85rem}
+</style>
+<script>
+(function () {
+  /* Staging review gate (row 42): deterrence-grade, staging mirror only. */
+  var REQUIRED = "fc951e44474a1600c1deb43d775c49a01da0064f29ced85c967cfa6d65a833b7";
+  var COOKIE = "psp_staging";
+  var docEl = document.documentElement;
+  docEl.className += " staging-gate";
+  function cookieValue() {
+    var parts = document.cookie.split(/;\s*/);
+    for (var i = 0; i < parts.length; i++) {
+      var pair = parts[i].split("=");
+      if (pair[0] === COOKIE) return pair[1];
+    }
+    return null;
+  }
+  function reveal() {
+    docEl.className = docEl.className.replace(" staging-gate", "");
+    var overlay = document.querySelector(".staging-gate-overlay");
+    if (overlay && overlay.parentElement) overlay.parentElement.removeChild(overlay);
+  }
+  function hex(buffer) {
+    var out = [], bytes = new Uint8Array(buffer);
+    for (var i = 0; i < bytes.length; i++) out.push(("0" + bytes[i].toString(16)).slice(-2));
+    return out.join("");
+  }
+  function boot() {
+    if (cookieValue() === REQUIRED) { reveal(); return; }
+    if (!window.crypto || !crypto.subtle) {
+      // fail closed with a plain message: no digest API, no check, no page
+      // (real staging serves over TLS or 127.0.0.1, where subtle exists)
+      card = document.createElement("div");
+      card.className = "staging-gate-card";
+      card.textContent = "This browser cannot verify the access phrase.";
+      var shell = document.createElement("div");
+      shell.className = "staging-gate-overlay";
+      shell.appendChild(card);
+      docEl.appendChild(shell);
+      return;
+    }
+    var overlay = document.createElement("div");
+    overlay.className = "staging-gate-overlay";
+    var card = document.createElement("div");
+    card.className = "staging-gate-card";
+    card.innerHTML = '<p class="staging-gate-title">Staging review</p>' +
+      '<form><label class="staging-gate-label" for="staging-gate-phrase">Enter access phrase</label>' +
+      '<input class="staging-gate-input" id="staging-gate-phrase" type="password" autocomplete="off">' +
+      '<button class="staging-gate-submit" type="submit">Enter</button>' +
+      '<p class="staging-gate-wrong" hidden>Access phrase not recognized.</p></form>';
+    overlay.appendChild(card);
+    docEl.appendChild(overlay);
+    var input = card.querySelector(".staging-gate-input");
+    card.querySelector("form").addEventListener("submit", function (event) {
+      event.preventDefault();
+      crypto.subtle.digest("SHA-256", new TextEncoder().encode(input.value))
+        .then(function (digest) {
+          if (hex(digest) === REQUIRED) {
+            document.cookie = COOKIE + "=" + REQUIRED +
+              "; Path=/; Secure; SameSite=Lax; Max-Age=2592000";
+            reveal();
+          } else {
+            card.querySelector(".staging-gate-wrong").hidden = false;
+            input.value = "";
+            input.focus();
+          }
+        });
+    });
+    input.focus();
+    window.addEventListener("load", function () {
+      /* the embedded map iframe can take focus as it loads; take it back */
+      if (document.querySelector(".staging-gate-overlay")) input.focus();
+    });
+    /* Row 128 delta fix (thr_cip6wf9r3h), capture-proven: the iframe's own
+       load can complete AFTER the window's, and the steal was seen live
+       (focus on the field at load, on the iframe 300ms later), defeating
+       the window-load refocus. Reclaim from every iframe's load too —
+       while the gate is locked the phrase field is the only interactive
+       element. */
+    Array.prototype.forEach.call(document.querySelectorAll("iframe"), function (frame) {
+      frame.addEventListener("load", function () {
+        if (document.querySelector(".staging-gate-overlay")) input.focus();
+      });
+    });
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot);
+  else boot();
+})();
+</script>
+<!-- /staging-gate:injected -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Staging round review &mdash; Protect South Portland</title>
+<meta name="description" content="The staging round review of site changes, rewritten every round.">
+<style>
+:root{color-scheme:light}
+body{margin:0;background:#f4f7f7;color:#1d3e40;font:16px/1.55 'Segoe UI',system-ui,sans-serif}
+main{max-width:46rem;margin:0 auto;padding:2.4rem 1.2rem 4rem}
+h1{margin:0 0 .4rem;font-size:1.7rem}
+h2{margin:1.9rem 0 .6rem;font-size:1.15rem}
+a{color:#255e7c}
+.round{margin:0 0 1rem;font-size:1.05rem}
+.meta{margin:0 0 1.4rem;color:#5c6b6d;font-size:.9rem}
+code{font:.85em ui-monospace,SFMono-Regular,Menlo,monospace;word-break:break-all}
+ul{margin:.3rem 0 0;padding-left:1.2rem}
+li{margin:.35rem 0}
+.status{display:inline-block;min-width:6.3rem;margin-right:.45rem;padding:.05rem .45rem;border-radius:999px;font-size:.78rem;font-weight:700;text-align:center;text-transform:none}
+.status--fixed{background:#d8ece2;color:#1d5c3c}
+.status--new{background:#dbe8f4;color:#1d4a6b}
+.status--not-in-this-round{background:#eee9dc;color:#5b4d2a}
+.deferred,.reply{margin-top:2.2rem;padding-top:.4rem;border-top:1px solid #d5e0e0}
+</style>
+</head>
+<body>
+<main class="review">
+<h1>Staging round review</h1>
+<p class="round">The staging round review for December 5, 2026. This page is rewritten every round.</p>
+<p class="meta">Served head <code>3c3812c762c416b4b8a128120cd34a67ed419c76</code>. Rendered <time datetime="2026-12-06T04:34:00+00:00">2026-12-06T04:34:00+00:00</time>.</p>
+<section>
+<h2><a href="https://staging.protectsouthportland.org/index.html#tank-farms">Homepage</a></h2>
+<ul>
+<li><span class="status status--fixed">fixed</span>The Dec. 1 banner names the outcome and a Details link, then hides itself after its end date.</li>
+<li><span class="status status--fixed">fixed</span>The hero ask invites a timetable and a Council meeting visit, not another workshop.</li>
+<li><span class="status status--fixed">fixed</span>The benzene line says six South Portland terminals in a statewide eleven, with the 4.5x reading named.</li>
+<li><span class="status status--new">new</span>A Report an odor button sits beside Act now in the hero.</li>
+</ul>
+</section>
+<section>
+<h2><a href="https://staging.protectsouthportland.org/act-now.html#content">Act now</a></h2>
+<ul>
+<li><span class="status status--fixed">fixed</span>The ask is four steps that turn the Dec. 1 direction into an ordinance.</li>
+<li><span class="status status--fixed">fixed</span>The Council list says Coleman serves through Dec. 6 and Clancy is seated Dec. 7, with the general address until hers is posted.</li>
+<li><span class="status status--new">new</span>Report an odor is a step in the ask, with its own button.</li>
+<li><span class="status status--new">new</span>A Watch the meetings card opens the new videos page.</li>
+</ul>
+</section>
+<section>
+<h2><a href="https://staging.protectsouthportland.org/tank-farms.html#where-things-stand">Tank farms</a></h2>
+<ul>
+<li><span class="status status--fixed">fixed</span>Where things stand is dated December 2026 and leads with the ordinance direction.</li>
+<li><span class="status status--fixed">fixed</span>The benzene line names six South Portland terminals and the 4.5x local reading.</li>
+<li><span class="status status--fixed">fixed</span>Media coverage runs to Dec. 5 and splits campaign coverage from the record of the issue.</li>
+<li><span class="status status--fixed">fixed</span>The page says no next workshop has been announced.</li>
+</ul>
+</section>
+<section>
+<h2><a href="https://staging.protectsouthportland.org/dec-1-workshop.html#the-record">Dec. 1 outcome page</a></h2>
+<ul>
+<li><span class="status status--fixed">fixed</span>The page reads as an outcome, with what Council directed, what it left open, and who spoke.</li>
+<li><span class="status status--fixed">fixed</span>The recording is linked, with public comment at 1:34:25.</li>
+<li><span class="status status--fixed">fixed</span>The monitoring commitments and the state&#x27;s next move are named.</li>
+</ul>
+</section>
+<section>
+<h2><a href="https://staging.protectsouthportland.org/videos.html#recent-meetings">Videos</a></h2>
+<ul>
+<li><span class="status status--new">new</span>A new page lists recent Council and workshop recordings newest first.</li>
+<li><span class="status status--new">new</span>The Dec. 1 meeting embeds, with a jump to the tank farms public comment.</li>
+</ul>
+</section>
+<section>
+<h2><a href="https://staging.protectsouthportland.org/share-your-story.html#how-to-share">Share your story</a></h2>
+<ul>
+<li><span class="status status--fixed">fixed</span>The Dec. 1 ask is past tense and the archive invitation stays open.</li>
+<li><span class="status status--fixed">fixed</span>The page says the recordings will be shared with decision-makers and the public.</li>
+<li><span class="status status--not-in-this-round">not in this round</span>The collected recordings themselves are not published yet.</li>
+</ul>
+</section>
+<section class="deferred">
+<h2>Not in this round</h2>
+<ul>
+<li>The press page. press.html still redirects to Act now, and there is no media contact.</li>
+<li>The duplicated action block. The same Now is the time to act list is hand-copied on the homepage, Act now, and tank farms.</li>
+</ul>
+</section>
+<section class="reply">
+<h2>How to reply</h2>
+<ul>
+<li>Reply once in chat with ship it, or name the page and what is wrong.</li>
+<li>No issue or PR needs opening or reading.</li>
+</ul>
+</section>
+</main>
+</body>
+</html>

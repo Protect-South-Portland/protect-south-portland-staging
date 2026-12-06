@@ -19,6 +19,10 @@ branch instead:
   this file is the place that ruling amends. The branch's own commit
   names what it serves, which is the stamp's question answered
   structurally;
+- renders review.html from the committed staging/review.yaml just before the
+  gate is applied, so every round has one page the operator can look at and
+  one reply. The page exists only in this serve tree: docs/ never carries it,
+  no page links it, and production cannot ship it;
 - writes the CNAME naming the staging host, the one file that makes this
   branch differ from main and the reason it exists;
 - commits the tree onto staging-pages and pushes, appending — never a
@@ -43,6 +47,7 @@ Usage:
 """
 import argparse
 import datetime
+import html
 import os
 import re
 import shutil
@@ -82,8 +87,241 @@ def require_fresh(diffs):
 GATE_MARKER = publish.GATE_MARKER
 GATE_ROBOTS_TEXT = publish.GATE_ROBOTS_TEXT
 
+# The round review's source of truth. Committed, hand-edited each round, and
+# read at serve time with no network. The page it becomes lives only in the
+# serve tree; docs/ never carries it.
+REVIEW_SOURCE = os.path.join(ROOT, "staging", "review.yaml")
+REVIEW_STATUSES = ("fixed", "new", "not in this round")
 
-def prepare_serve_tree(src_docs, dst, cname, base_sha=None, passphrase=None):
+
+def _review_text(value, where):
+    """One scalar from the review source, unquoted when quoted."""
+    value = value.strip()
+    if len(value) >= 2 and value[0] == value[-1] and value[0] in "\"'":
+        value = value[1:-1]
+    if not value:
+        raise SystemExit(f"{where}: empty value in the review source")
+    return value
+
+
+def load_review_source(path):
+    """Read staging/review.yaml into plain data, loud on any shape it lacks.
+
+    The committed file is deliberately a small YAML subset: one `round`
+    line, a `sections` list of title/href/entries, and `deferred` and
+    `how_to_reply` lists. The build pipeline is stdlib-only, so this parser
+    covers that subset instead of importing a YAML library. Every
+    unexpected line, missing field, or unknown status is a SystemExit that
+    names the file and line.
+    """
+    data = {"round": None, "sections": [], "deferred": [], "how_to_reply": []}
+    block = None
+    section = None
+    entry = None
+    with open(path, encoding="utf-8") as handle:
+        for line_no, raw in enumerate(handle, 1):
+            line = raw.rstrip("\n")
+            stripped = line.strip()
+            where = f"{path}:{line_no}"
+            if not stripped or stripped.startswith("#"):
+                continue
+            indent = len(line) - len(line.lstrip(" "))
+            if indent == 0:
+                key, sep, rest = stripped.partition(":")
+                if not sep:
+                    raise SystemExit(f"{where}: expected 'key: value', got {stripped!r}")
+                if key == "round":
+                    data["round"] = _review_text(rest, where)
+                    block = None
+                elif key in ("sections", "deferred", "how_to_reply"):
+                    if rest.strip():
+                        raise SystemExit(
+                            f"{where}: {key} must open a block, not hold a value")
+                    block = key
+                    section = None
+                    entry = None
+                else:
+                    raise SystemExit(f"{where}: unknown top-level key {key!r}")
+                continue
+            if block is None:
+                raise SystemExit(f"{where}: indented line outside a block")
+            if block == "sections":
+                if indent == 2 and stripped.startswith("- "):
+                    section = {"title": None, "href": None, "entries": []}
+                    data["sections"].append(section)
+                    entry = None
+                    key, sep, rest = stripped[2:].partition(":")
+                    if not sep or key != "title":
+                        raise SystemExit(f"{where}: a section starts with '- title:'")
+                    section["title"] = _review_text(rest, where)
+                elif indent == 4 and section is not None:
+                    key, sep, rest = stripped.partition(":")
+                    if not sep:
+                        raise SystemExit(f"{where}: expected 'key: value', got {stripped!r}")
+                    if key == "href":
+                        section["href"] = _review_text(rest, where)
+                    elif key == "entries":
+                        if rest.strip():
+                            raise SystemExit(
+                                f"{where}: entries must open a block, not hold a value")
+                    else:
+                        raise SystemExit(f"{where}: unknown section key {key!r}")
+                elif indent == 6 and stripped.startswith("- ") and section is not None:
+                    entry = {"status": None, "text": None}
+                    section["entries"].append(entry)
+                    key, sep, rest = stripped[2:].partition(":")
+                    if not sep or key != "status":
+                        raise SystemExit(f"{where}: an entry starts with '- status:'")
+                    entry["status"] = _review_text(rest, where)
+                elif indent == 8 and entry is not None:
+                    key, sep, rest = stripped.partition(":")
+                    if not sep:
+                        raise SystemExit(f"{where}: expected 'key: value', got {stripped!r}")
+                    if key == "text":
+                        entry["text"] = _review_text(rest, where)
+                    elif key == "issue":
+                        try:
+                            entry["issue"] = int(rest.strip())
+                        except ValueError:
+                            raise SystemExit(
+                                f"{where}: issue must be a feedback issue number") from None
+                    else:
+                        raise SystemExit(f"{where}: unknown entry key {key!r}")
+                else:
+                    raise SystemExit(f"{where}: unexpected line or indentation in sections")
+            elif indent == 2 and stripped.startswith("- "):
+                data[block].append(_review_text(stripped[2:], where))
+            else:
+                raise SystemExit(
+                    f"{where}: {block} takes '- ' lines at two spaces")
+    if not data["round"]:
+        raise SystemExit(f"{path}: no round line")
+    if not data["sections"]:
+        raise SystemExit(f"{path}: no sections")
+    for section in data["sections"]:
+        if not section["title"] or not section["href"]:
+            raise SystemExit(f"{path}: a section is missing its title or href")
+        if not section["entries"]:
+            raise SystemExit(f"{path}: section {section['title']!r} has no entries")
+        for entry in section["entries"]:
+            if entry["status"] not in REVIEW_STATUSES:
+                raise SystemExit(
+                    f"{path}: section {section['title']!r} has status "
+                    f"{entry['status']!r}; use one of {REVIEW_STATUSES}")
+            if not entry["text"]:
+                raise SystemExit(
+                    f"{path}: section {section['title']!r} has an entry with no text")
+    for key in ("deferred", "how_to_reply"):
+        if not data[key]:
+            raise SystemExit(f"{path}: no {key} entries")
+    return data
+
+
+REVIEW_STYLE = """
+:root{color-scheme:light}
+body{margin:0;background:#f4f7f7;color:#1d3e40;font:16px/1.55 'Segoe UI',system-ui,sans-serif}
+main{max-width:46rem;margin:0 auto;padding:2.4rem 1.2rem 4rem}
+h1{margin:0 0 .4rem;font-size:1.7rem}
+h2{margin:1.9rem 0 .6rem;font-size:1.15rem}
+a{color:#255e7c}
+.round{margin:0 0 1rem;font-size:1.05rem}
+.meta{margin:0 0 1.4rem;color:#5c6b6d;font-size:.9rem}
+code{font:.85em ui-monospace,SFMono-Regular,Menlo,monospace;word-break:break-all}
+ul{margin:.3rem 0 0;padding-left:1.2rem}
+li{margin:.35rem 0}
+.status{display:inline-block;min-width:6.3rem;margin-right:.45rem;padding:.05rem .45rem;border-radius:999px;font-size:.78rem;font-weight:700;text-align:center;text-transform:none}
+.status--fixed{background:#d8ece2;color:#1d5c3c}
+.status--new{background:#dbe8f4;color:#1d4a6b}
+.status--not-in-this-round{background:#eee9dc;color:#5b4d2a}
+.deferred,.reply{margin-top:2.2rem;padding-top:.4rem;border-top:1px solid #d5e0e0}
+""".strip()
+
+
+def _review_href(href):
+    return f"https://{STAGING_HOST}/{href}"
+
+
+def render_review_page(dst, review_source=None):
+    """Render staging/review.yaml into review.html inside the serve tree.
+
+    Reads the staging manifest for the served head sha and the render time,
+    writes one standalone page (no site nav, no sitemap entry), and fails
+    loud when the source or manifest cannot supply what the page claims.
+    The staging gate is applied by the caller afterward, so this page
+    carries the same passphrase gate and noindex as every served page.
+    """
+    review_source = review_source or REVIEW_SOURCE
+    data = load_review_source(review_source)
+    manifest_path = os.path.join(dst, "staging-manifest.json")
+    if not os.path.exists(manifest_path):
+        raise SystemExit(
+            f"{manifest_path}: the serve manifest must exist before the "
+            "review page is rendered")
+    with open(manifest_path, encoding="utf-8") as handle:
+        manifest = json.load(handle)
+    head = manifest.get("head")
+    served = manifest.get("served")
+    if not head:
+        raise SystemExit(
+            f"{manifest_path}: no head sha, so the review page cannot say "
+            "which staging tree it describes")
+    if not served:
+        raise SystemExit(f"{manifest_path}: no served time for the review page")
+    lines = [
+        "<!DOCTYPE html>",
+        '<html lang="en">',
+        "<head>",
+        '<meta charset="utf-8">',
+        '<meta name="viewport" content="width=device-width, initial-scale=1">',
+        "<title>Staging round review &mdash; Protect South Portland</title>",
+        '<meta name="description" content="The staging round review of site changes, rewritten every round.">',
+        "<style>",
+        REVIEW_STYLE,
+        "</style>",
+        "</head>",
+        "<body>",
+        '<main class="review">',
+        "<h1>Staging round review</h1>",
+        f'<p class="round">{html.escape(data["round"])}</p>',
+        f'<p class="meta">Served head <code>{html.escape(head)}</code>. '
+        f'Rendered <time datetime="{html.escape(served)}">{html.escape(served)}</time>.</p>',
+    ]
+    for section in data["sections"]:
+        lines.append("<section>")
+        lines.append(
+            f'<h2><a href="{html.escape(_review_href(section["href"]))}">'
+            f'{html.escape(section["title"])}</a></h2>')
+        lines.append("<ul>")
+        for entry in section["entries"]:
+            css = entry["status"].replace(" ", "-")
+            lines.append(
+                f'<li><span class="status status--{css}">'
+                f'{html.escape(entry["status"])}</span>'
+                f'{html.escape(entry["text"])}</li>')
+        lines.append("</ul>")
+        lines.append("</section>")
+    lines.append('<section class="deferred">')
+    lines.append("<h2>Not in this round</h2>")
+    lines.append("<ul>")
+    for item in data["deferred"]:
+        lines.append(f"<li>{html.escape(item)}</li>")
+    lines.append("</ul>")
+    lines.append("</section>")
+    lines.append('<section class="reply">')
+    lines.append("<h2>How to reply</h2>")
+    lines.append("<ul>")
+    for item in data["how_to_reply"]:
+        lines.append(f"<li>{html.escape(item)}</li>")
+    lines.append("</ul>")
+    lines.append("</section>")
+    lines += ["</main>", "</body>", "</html>"]
+    path = os.path.join(dst, "review.html")
+    open(path, "w", encoding="utf-8").write("\n".join(lines) + "\n")
+    return path
+
+
+def prepare_serve_tree(src_docs, dst, cname, base_sha=None, passphrase=None,
+                       review_source=None):
     """... (gate note) ..."""
     """Build the serve tree in dst from the committed docs/ tree.
 
@@ -96,7 +334,10 @@ def prepare_serve_tree(src_docs, dst, cname, base_sha=None, passphrase=None):
     the passphrase resolves from the environment (workspace .env fallback),
     a serve run refuses loud without one, and publish.apply_staging_gate
     injects the noindex meta and the gate into every served page (row 128;
-    ledger row 42 as amended by row 60). Returns the gated page count.
+    ledger row 42 as amended by row 60). Before the gate runs, the round
+    review page is rendered from review_source (staging/review.yaml by
+    default) and scanned, so review.html is the last page the gate covers.
+    Returns the gated page count.
     """
     os.makedirs(dst, exist_ok=True)
     # Bytecode junk never rides the serve tree (ledger row 136, 2026-11-25):
@@ -124,6 +365,13 @@ def prepare_serve_tree(src_docs, dst, cname, base_sha=None, passphrase=None):
     psp_public.assert_clean(
         psp_public.scan_tree(dst), "staging serve tree (pre-injection)")
     open(os.path.join(dst, "CNAME"), "w", encoding="utf-8").write(cname + "\n")
+    # The round review page rides the serve tree and nothing else. It is
+    # rendered after the tree scan (so it cannot be forgotten) and scanned
+    # by name, then the gate below covers it like every other page.
+    review_page = render_review_page(dst, review_source)
+    psp_public.assert_clean(
+        psp_public.scan_file(review_page, "review.html"),
+        "staging review page")
     if passphrase is None:
         passphrase = publish.staging_passphrase()
     gated = publish.apply_staging_gate(dst, passphrase)
@@ -341,6 +589,9 @@ def main():
                         help="the committed docs/ tree to serve")
     parser.add_argument("--branch", default=SERVE_BRANCH,
                         help="generated serve branch name")
+    parser.add_argument("--review-source", default=REVIEW_SOURCE,
+                        help="the committed round review source rendered "
+                             "into review.html (default: staging/review.yaml)")
     parser.add_argument("--push", action="store_true", default=False,
                         help="commit the tree onto the serve branch and "
                              "push (default: prepare and verify only)")
@@ -357,7 +608,8 @@ def main():
     try:
         base_sha = _git("rev-parse", "HEAD", cwd=ROOT)[1]
         pages = prepare_serve_tree(args.src_docs, dst, args.cname,
-                                   base_sha=base_sha)
+                                   base_sha=base_sha,
+                                   review_source=args.review_source)
         if args.push:
             sha = push_serve_branch(dst, args.branch, ROOT, base_sha,
                                     cname=args.cname, remote=args.remote)

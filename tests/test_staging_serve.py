@@ -60,8 +60,8 @@ def test_serve_tree_swaps_domain_and_adds_crawl_protection(tmp_path):
     dst = tmp_path / "serve"
     pages = staging_serve.prepare_serve_tree(
         str(src), str(dst), "staging.protectsouthportland.org",
-        passphrase="serve-tree-test")
-    assert pages == 1
+        base_sha="b" * 40, passphrase="serve-tree-test")
+    assert pages == 2, "index.html plus the rendered review page"
     assert (dst / "CNAME").read_text() == "staging.protectsouthportland.org\n"
     assert (dst / "robots.txt").read_text() == staging_serve.GATE_ROBOTS_TEXT
     assert "Disallow: /" in (dst / "robots.txt").read_text()
@@ -92,7 +92,7 @@ def test_serve_tree_gates_every_page(tmp_path, monkeypatch):
     pages = staging_serve.prepare_serve_tree(
         str(src), str(dst), "staging.protectsouthportland.org",
         base_sha="a" * 40)
-    assert pages == 1
+    assert pages == 2, "index.html plus review.html, both gated"
     served = (dst / "index.html").read_text()
     assert staging_serve.GATE_MARKER in served, "the gate is on every served page"
     digest = hashlib.sha256(b"crawlers-keep-out").hexdigest()
@@ -119,7 +119,8 @@ def test_serve_refuses_loud_without_a_passphrase(tmp_path, monkeypatch):
     monkeypatch.setattr(publish, "STAGING_DOTENV", str(tmp_path / "missing.env"))
     with pytest.raises(SystemExit) as loud:
         staging_serve.prepare_serve_tree(
-            str(src), str(tmp_path / "serve"), "staging.protectsouthportland.org")
+            str(src), str(tmp_path / "serve"), "staging.protectsouthportland.org",
+            base_sha="c" * 40)
     assert "PSP_STAGING_PASSPHRASE" in str(loud.value)
 
 
@@ -151,7 +152,7 @@ def test_a_headless_page_refuses_the_serve(tmp_path):
     with pytest.raises(SystemExit) as loud:
         staging_serve.prepare_serve_tree(
             str(src), str(tmp_path / "serve"), "staging.example",
-            passphrase="serve-tree-test")
+            base_sha="d" * 40, passphrase="serve-tree-test")
     assert "no <head>" in str(loud.value)
 
 
@@ -162,6 +163,115 @@ def test_a_tree_failing_the_scan_refuses_the_serve(tmp_path):
             str(src), str(tmp_path / "serve"), "staging.example")
     assert "publication-safety violation" in str(loud.value)
     assert "south-portland-tank-farms" in str(loud.value)
+
+
+def test_prepare_renders_the_round_review_page(tmp_path):
+    """The serve tree carries one review page, gated like every other page.
+
+    staging/review.yaml is the round's source of truth. prepare renders it
+    into review.html just before the staging gate, and the page states the
+    served head and render time from staging-manifest.json so the operator
+    can tell which tree they are looking at.
+    """
+    src = _fixture_docs(tmp_path / "src")
+    dst = tmp_path / "serve"
+    staging_serve.prepare_serve_tree(
+        str(src), str(dst), "staging.protectsouthportland.org",
+        base_sha="1234567890abcdef", passphrase=GATE_TEST_PASSPHRASE)
+    page = (dst / "review.html").read_text()
+    assert staging_serve.GATE_MARKER in page, "the gate covers review.html"
+    assert '<meta name="robots" content="noindex, nofollow">' in page
+    assert "Staging round review" in page
+    assert "1234567890abcdef" in page, "the page names the served head"
+    assert "staging-manifest.json" not in page
+    # the round line is the page's first statement of what it is
+    assert "rewritten every round" in page
+    # every section links the live staging URL, not a local path
+    assert ("https://staging.protectsouthportland.org/index.html#tank-farms"
+            in page)
+    assert 'class="status status--fixed"' in page
+    assert 'class="status status--new"' in page
+    assert "Not in this round" in page
+    assert "How to reply" in page
+    assert "ship it" in page
+
+
+def test_review_source_fails_loud_on_an_unknown_status(tmp_path):
+    source = tmp_path / "review.yaml"
+    source.write_text(
+        "round: A round.\n"
+        "sections:\n"
+        "  - title: Page\n"
+        "    href: index.html\n"
+        "    entries:\n"
+        "      - status: maybe\n"
+        "        text: Something.\n"
+        "deferred:\n"
+        "  - Deferred work.\n"
+        "how_to_reply:\n"
+        "  - Reply once.\n")
+    with pytest.raises(SystemExit) as loud:
+        staging_serve.load_review_source(str(source))
+    assert "maybe" in str(loud.value)
+    assert "fixed" in str(loud.value)
+
+
+# The open issues this round claims to fix, read once from
+# Protect-South-Portland/staging-website-feedback on 2026-12-05. The suite
+# never calls the network: this constant is the round's claim, and the YAML
+# must cover every number in it.
+ROUND_CLAIMED_OPEN_ISSUES = frozenset({18, 19, 21, 22, 23, 25, 26, 28})
+
+
+@pytest.fixture(scope="module")
+def built_docs(tmp_path_factory):
+    out = tmp_path_factory.mktemp("review-docs")
+    subprocess.run(
+        [sys.executable, os.path.join(ROOT, "tools", "build.py"), str(out)],
+        check=True, capture_output=True)
+    return out
+
+
+def test_review_source_links_name_built_pages(built_docs):
+    """Every section href names a page and anchor the build actually ships.
+
+    The review page is a map of the round. A link to a page that does not
+    exist, or an anchor no element carries, is rot the operator would hit
+    before anyone noticed.
+    """
+    data = staging_serve.load_review_source(staging_serve.REVIEW_SOURCE)
+    for section in data["sections"]:
+        path, _, anchor = section["href"].partition("#")
+        target = os.path.join(built_docs, path)
+        assert os.path.isfile(target), (
+            f"{section['title']}: {path} is not a built page")
+        if anchor:
+            page = open(target, encoding="utf-8").read()
+            assert f'id="{anchor}"' in page, (
+                f"{section['title']}: {path} carries no #{anchor}")
+
+
+def test_review_source_covers_the_rounds_claimed_open_issues():
+    data = staging_serve.load_review_source(staging_serve.REVIEW_SOURCE)
+    claimed = {entry["issue"]
+               for section in data["sections"]
+               for entry in section["entries"]
+               if "issue" in entry}
+    missing = ROUND_CLAIMED_OPEN_ISSUES - claimed
+    assert not missing, (
+        f"the round claims these open issues but the review source omits "
+        f"them: {sorted(missing)}")
+    extra = claimed - ROUND_CLAIMED_OPEN_ISSUES
+    assert not extra, (
+        f"the review source names issues outside the round's open claim: "
+        f"{sorted(extra)}")
+
+
+def test_review_source_names_the_deferred_work():
+    data = staging_serve.load_review_source(staging_serve.REVIEW_SOURCE)
+    deferred = " ".join(data["deferred"]).lower()
+    assert "press" in deferred
+    assert "duplicated" in deferred
 
 
 def test_a_stale_committed_tree_refuses_the_serve():
@@ -340,7 +450,8 @@ def test_the_prepared_serve_tree_carries_no_bytecode_junk(tmp_path):
     src = _junk_fixture_docs(tmp_path / "src")
     dst = tmp_path / "serve"
     staging_serve.prepare_serve_tree(
-        str(src), str(dst), "staging.example", passphrase=GATE_TEST_PASSPHRASE)
+        str(src), str(dst), "staging.example", base_sha="e" * 40,
+        passphrase=GATE_TEST_PASSPHRASE)
     junk = [os.path.join(dirpath, name)
             for dirpath, dirnames, filenames in os.walk(dst)
             for name in list(dirnames) + list(filenames)
@@ -355,12 +466,13 @@ def test_the_serve_tree_is_exactly_the_intended_set(tmp_path):
     src = _fixture_docs(tmp_path / "src")
     dst = tmp_path / "serve"
     staging_serve.prepare_serve_tree(
-        str(src), str(dst), "staging.example", passphrase=GATE_TEST_PASSPHRASE)
+        str(src), str(dst), "staging.example", base_sha="f" * 40,
+        passphrase=GATE_TEST_PASSPHRASE)
     served = {os.path.relpath(os.path.join(dirpath, name), dst)
               for dirpath, _, filenames in os.walk(dst)
               for name in filenames}
-    assert served == {"index.html", "robots.txt", ".nojekyll", "CNAME",
-                      "staging-manifest.json"}, served
+    assert served == {"index.html", "review.html", "robots.txt", ".nojekyll",
+                      "CNAME", "staging-manifest.json"}, served
 
 
 def test_a_push_sweeps_untracked_bytecode_from_the_checkout(tmp_path):

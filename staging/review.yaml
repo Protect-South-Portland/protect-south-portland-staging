@@ -1,0 +1,96 @@
+# Staging round review source.
+#
+# tools/staging_serve.py renders this file into review.html in the serve tree,
+# just before the staging gate is applied. It is never copied into docs/, so
+# production cannot ship it. Rewrite the sections and entries each round; the
+# renderer and tests read this file at serve time with no network.
+#
+# Schema: round is one line; sections is a list of title/href/entries; every
+# entry carries a status of fixed, new, or not in this round; issue is the
+# staging-website-feedback number the entry answers, when there is one.
+
+round: The staging round review for December 5, 2026. This page is rewritten every round.
+
+sections:
+  - title: Homepage
+    href: index.html#tank-farms
+    entries:
+      - status: fixed
+        issue: 18
+        text: The Dec. 1 banner names the outcome and a Details link, then hides itself after its end date.
+      - status: fixed
+        issue: 22
+        text: The hero ask invites a timetable and a Council meeting visit, not another workshop.
+      - status: fixed
+        issue: 23
+        text: The benzene line says six South Portland terminals in a statewide eleven, with the 4.5x reading named.
+      - status: new
+        issue: 26
+        text: A Report an odor button sits beside Act now in the hero.
+  - title: Act now
+    href: act-now.html#content
+    entries:
+      - status: fixed
+        issue: 22
+        text: The ask is four steps that turn the Dec. 1 direction into an ordinance.
+      - status: fixed
+        issue: 25
+        text: The Council list says Coleman serves through Dec. 6 and Clancy is seated Dec. 7, with the general address until hers is posted.
+      - status: new
+        issue: 26
+        text: Report an odor is a step in the ask, with its own button.
+      - status: new
+        issue: 28
+        text: A Watch the meetings card opens the new videos page.
+  - title: Tank farms
+    href: tank-farms.html#where-things-stand
+    entries:
+      - status: fixed
+        issue: 22
+        text: Where things stand is dated December 2026 and leads with the ordinance direction.
+      - status: fixed
+        issue: 23
+        text: The benzene line names six South Portland terminals and the 4.5x local reading.
+      - status: fixed
+        issue: 21
+        text: Media coverage runs to Dec. 5 and splits campaign coverage from the record of the issue.
+      - status: fixed
+        text: The page says no next workshop has been announced.
+  - title: Dec. 1 outcome page
+    href: dec-1-workshop.html#the-record
+    entries:
+      - status: fixed
+        issue: 19
+        text: The page reads as an outcome, with what Council directed, what it left open, and who spoke.
+      - status: fixed
+        issue: 19
+        text: The recording is linked, with public comment at 1:34:25.
+      - status: fixed
+        issue: 19
+        text: The monitoring commitments and the state's next move are named.
+  - title: Videos
+    href: videos.html#recent-meetings
+    entries:
+      - status: new
+        issue: 28
+        text: A new page lists recent Council and workshop recordings newest first.
+      - status: new
+        issue: 28
+        text: The Dec. 1 meeting embeds, with a jump to the tank farms public comment.
+  - title: Share your story
+    href: share-your-story.html#how-to-share
+    entries:
+      - status: fixed
+        text: The Dec. 1 ask is past tense and the archive invitation stays open.
+      - status: fixed
+        text: The page says the recordings will be shared with decision-makers and the public.
+      - status: not in this round
+        text: The collected recordings themselves are not published yet.
+
+deferred:
+  - The press page. press.html still redirects to Act now, and there is no media contact.
+  - The duplicated action block. The same Now is the time to act list is hand-copied on the homepage, Act now, and tank farms.
+
+how_to_reply:
+  - Reply once in chat with ship it, or name the page and what is wrong.
+  - No issue or PR needs opening or reading.

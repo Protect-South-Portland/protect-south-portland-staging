@@ -1120,6 +1120,26 @@ def test_row40_flyout_structure_on_built_page(docs):
         assert link in nav, link
 
 
+def test_the_round_review_page_never_enters_the_built_tree(docs):
+    """review.html is a staging surface, never a production page.
+
+    The round review is rendered by tools/staging_serve.py at serve time
+    from staging/review.yaml. It must not exist in site/pages/, in the
+    committed docs/ tree, or in a fresh build, and no built page or sitemap
+    may link it. Production cannot ship what the build never writes.
+    """
+    assert not os.path.exists(os.path.join(ROOT, "site", "pages", "review.html"))
+    assert not os.path.exists(os.path.join(ROOT, "docs", "review.html"))
+    assert not os.path.exists(os.path.join(docs, "review.html"))
+    assert os.path.isfile(os.path.join(ROOT, "staging", "review.yaml")), (
+        "the review source is committed at staging/review.yaml")
+    for name in html_files(docs):
+        assert "review.html" not in read(docs, name), name
+    sitemap = os.path.join(docs, "sitemap.xml")
+    if os.path.exists(sitemap):
+        assert "review.html" not in open(sitemap, encoding="utf-8").read()
+
+
 def test_row40_landing_retitle(docs):
     # row 40 landing coherence: the "Our work" nav item lands on a page whose
     # h1 + title carry the dictated label; the archive + the four past-work

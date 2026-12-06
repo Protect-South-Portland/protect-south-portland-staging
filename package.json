@@ -1,0 +1,11 @@
+{
+  "name": "psp-site-guards",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Pinned browser stack for the deterministic layout and accessibility guards (tools/guard_visual.py, tools/guard_baseline.py).",
+  "license": "UNLICENSED",
+  "dependencies": {
+    "axe-core": "4.14.1",
+    "playwright": "1.65.2"
+  }
+}

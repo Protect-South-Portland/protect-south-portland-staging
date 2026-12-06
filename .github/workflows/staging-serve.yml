@@ -9,7 +9,32 @@ concurrency:
   group: staging-serve
   cancel-in-progress: false
 jobs:
+  guard:
+    # A layout regression cannot reach staging: the same blocking rendered
+    # gate that runs on a pull request runs here before the serve push. The
+    # fork's serve job is the only consumer, so this job carries the same
+    # repository guard as `serve`.
+    if: vars.STAGING_SERVE_REPO == github.repository
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v7
+        with:
+          node-version: "22"
+          cache: npm
+      - name: Cache the pinned Chromium
+        uses: actions/cache@v6
+        with:
+          path: ~/.cache/ms-playwright
+          key: playwright-${{ runner.os }}-${{ hashFiles('package-lock.json') }}
+      - name: Install the pinned browser stack
+        run: |
+          npm ci
+          npx playwright install --with-deps chromium
+      - name: Deterministic gate (content, layout, accessibility, baselines)
+        run: python3 tools/guard_all.py
   serve:
+    needs: guard
     # Inert everywhere except the repository that names itself in the
     # STAGING_SERVE_REPO variable. Upstream (production) never runs a serve;
     # the fork sets the variable in its settings at cutover (runbook phase 1)

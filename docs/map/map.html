@@ -17,14 +17,14 @@
 .leg .star{color:#f77f00;font-size:1.15rem;flex:none;line-height:1}
 .leg .mon{width:10px;height:10px;flex:none;background:#2d6a4f;transform:rotate(45deg);border:2px solid #fff;box-shadow:0 1px 2px rgba(0,0,0,.3)}
 .fact{display:flex;gap:9px;margin:7px 0;align-items:baseline}
-.fact .n{font-weight:800;color:#52b788;font-size:1.02rem;min-width:28px}
+.fact .n{font-weight:800;color:#2d6a4f;font-size:1.02rem;min-width:28px}
 .fact .t{color:#1a1a2e}
 .side-sec p{margin:6px 0;color:#1a1a2e}
 .side-note{font-size:.76rem;color:#555}
 a.side-link{color:#2d6a4f;text-decoration:none;font-weight:600}
 a.side-link:hover{text-decoration:underline}
 .leaflet-container{font:inherit;background:#fff}
-.map-sidebar input[type=range]{width:100%;accent-color:#f77f00;cursor:pointer}
+.map-sidebar input[type=range]{width:100%;height:44px;accent-color:#f77f00;cursor:pointer}
 .leaflet-popup-content{font-size:.85rem;line-height:1.45}
 .leaflet-popup-content b{color:#1b4332}
 .farm-label{background:#1b4332;color:#fff;padding:2px 7px;border-radius:4px;font-weight:700;font-size:.72rem;white-space:nowrap;border:none;box-shadow:0 1px 4px rgba(0,0,0,.4)}
@@ -39,7 +39,7 @@ a.side-link:hover{text-decoration:underline}
   <aside class="map-sidebar">
     <div class="side-sec">
       <h3>Search radius</h3>
-      <input id="radius" type="range" min="0.1" max="1" step="0.1" value="1" list="radius-ticks"/>
+      <input id="radius" type="range" min="0.1" max="1" step="0.1" value="1" list="radius-ticks" aria-label="Search radius in miles"/>
       <div id="radius-label" style="font-weight:800;color:#1b4332;margin:4px 0 6px">1.0 mi</div>
       <div id="radius-counts" style="font-size:.8rem;line-height:1.45"></div>
       <div class="side-note" style="margin-top:6px">Markers outside the radius are dimmed. Buffer is recomputed from the fence-line geometry at each step.</div>

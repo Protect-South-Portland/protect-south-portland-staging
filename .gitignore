@@ -9,3 +9,8 @@ _ci_scratch/
 tests/evidence/uat-snapshots/
 # Agent worktrees live here, never in the checkout.
 /.worktrees/
+
+# Deterministic layout guard (2026-12-05): the pinned browser stack is
+# installed per checkout, and failure diff images are run artifacts.
+node_modules/
+tests/guards/out/

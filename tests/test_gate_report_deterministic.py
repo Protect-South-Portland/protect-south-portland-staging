@@ -161,3 +161,22 @@ def test_missing_content_tool_is_an_error_not_a_skip(tmp_path, monkeypatch):
     assert result["ok"] is False
     assert result["returncode"] == "missing"
     assert "not a skip" in result["stderr"]
+
+
+def test_content_findings_mark_only_the_named_page():
+    content = {
+        "ok": False,
+        "parsed_pages": True,
+        "report": {"pages": {"act-now.html": {"ok": False}},
+                   "findings": ["docs/act-now.html: contacts [x]: stale"]},
+    }
+    status, default = guard_all._content_page_status(content)
+    assert status == {"act-now.html": "fail"}
+    assert default == "pass"
+
+
+def test_unparseable_content_failure_fails_every_page():
+    content = {"ok": False, "parsed_pages": False, "report": {"pages": {}}}
+    status, default = guard_all._content_page_status(content)
+    assert status == {}
+    assert default == "fail"

@@ -61,7 +61,5 @@ jobs:
           pip install pytest
           python -m pytest tests/test_guards_visual.py tests/test_guards_baseline.py \
             tests/test_gate_report_deterministic.py -q
-      - name: Rendered layout + accessibility (axe serious/critical = 0)
-        run: python3 tools/guard_visual.py
-      - name: Layout and pixel baselines (no drift outside tolerance)
-        run: python3 tools/guard_baseline.py
+      - name: Deterministic gate (content, layout, accessibility, baselines)
+        run: python3 tools/guard_all.py

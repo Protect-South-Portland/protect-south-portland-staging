@@ -8,14 +8,11 @@ reports a finding or fails to run.
 
 The content guard is the sibling lane's tool at tools/guard_content.py. It is
 required: a missing tool is an infrastructure failure with a clear message,
-never a silent skip. Its contract (so the two lanes can run as one gate):
-
-  python3 tools/guard_content.py --json <path>
-    exit 0 = pass, 1 = findings, 2 = infrastructure failure
-    JSON: {"pages": {page: {"ok": bool, "checks": {name: "pass"|"fail"}},
-                     "findings": [...]}}
-  A JSON file without a "pages" object is accepted; the tool's exit status
-  then applies to every page, and the combined report says so.
+never a silent skip. It is called with no arguments (it checks docs/ by
+default) and its exit status is its verdict. When it reports findings, its
+`<path>: <rule> [...]` lines name the failing pages; those pages are marked
+content=fail and the rest pass, because the tool checks every page. If its
+output cannot be parsed, a non-zero exit fails every page rather than guessing.
 
 The combined JSON is the input to tools/gate_report_deterministic.py, which
 turns it into the content-addressed release report.
@@ -31,6 +28,7 @@ import argparse
 import datetime as dt
 import json
 import os
+import re
 import subprocess
 import sys
 import tempfile
@@ -44,6 +42,10 @@ BASELINE_TOOL = os.path.join(ROOT, "tools", "guard_baseline.py")
 
 LAYOUT_CHECKS = ("overflow", "offscreen", "masthead", "footer", "targets",
                  "paint", "grids")
+
+# A guard_content finding line: "  docs/index.html: retired_phrases [id]: ..."
+FINDING_RE = re.compile(r"^\s{2}(?P<path>[^\s:][^:]*): (?P<rule>[a-z_]+) "
+                        r"\[(?P<entry>[^\]]+)\]")
 
 
 def _run(command, timeout, json_out=None):
@@ -102,10 +104,23 @@ def run_content(timeout, json_path):
                 "skip. The content lane owns that tool."),
             "json": None,
             "report": None,
+            "parsed_pages": False,
         }
-    result = _run([sys.executable, CONTENT_TOOL, "--json", json_path],
-                  timeout, json_out=json_path)
-    result["report"] = _load_report(json_path)
+    result = _run([sys.executable, CONTENT_TOOL], timeout)
+    pages = {}
+    findings = []
+    for line in result["stdout"].splitlines():
+        match = FINDING_RE.match(line)
+        if not match:
+            continue
+        page = match.group("path")
+        pages[page] = {"ok": False,
+                       "checks": {"content": "fail", "dates": "fail",
+                                  "contacts": "fail"}}
+        findings.append(line.strip())
+    result["report"] = {"ok": result["ok"], "pages": pages,
+                        "findings": findings}
+    result["parsed_pages"] = bool(pages)
     return result
 
 
@@ -132,7 +147,13 @@ def run_baseline(timeout, pages, widths, json_path):
 
 
 def _content_page_status(content):
-    """{page: "pass"|"fail"} from the content report, or a global verdict."""
+    """({page: "pass"|"fail"}, default) from the content tool's output.
+
+    The tool prints one finding line per failing page. A clean run names no
+    pages, so its exit status is the default for every page. A non-zero run
+    whose output could not be parsed is a default fail: the gate never guesses
+    that an unreadable failure was someone else's page.
+    """
     report = content.get("report") or {}
     pages = report.get("pages")
     if isinstance(pages, dict) and pages:
@@ -142,8 +163,12 @@ def _content_page_status(content):
                 status[page] = "pass" if entry.get("ok", True) else "fail"
             else:
                 status[page] = "pass" if entry else "fail"
-        return status
-    return None
+        return status, "pass"
+    if content.get("ok"):
+        return {}, "pass"
+    if content.get("parsed_pages"):
+        return {}, "pass"
+    return {}, "fail"
 
 
 def aggregate(tools):
@@ -171,19 +196,14 @@ def aggregate(tools):
             "baseline_layout": entry.get("layout", "unknown"),
             "baseline_pixels": entry.get("pixels", "n/a"),
         })
-    content_pages = _content_page_status(tools["content"])
+    content_pages, content_default = _content_page_status(tools["content"])
     for page, target in pages.items():
-        if content_pages is not None and page in content_pages:
-            target["content"] = content_pages[page]
-        elif tools["content"]["ok"]:
-            target["content"] = "pass"
-        else:
-            target["content"] = "fail"
+        target["content"] = content_pages.get(page, content_default)
         target["status"] = "pass" if all(
             target[key] == "pass"
             for key in ("content", "layout", "accessibility", "baseline")
         ) else "fail"
-    for page, status in (content_pages or {}).items():
+    for page, status in content_pages.items():
         if page not in pages:
             pages[page] = {
                 "content": status,

@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Guard fixture: good</title>
+<style>
+* { box-sizing: border-box; }
+html, body { margin: 0; min-height: 100vh; }
+body { display: flex; flex-direction: column; font-family: system-ui, sans-serif; background: #fff; color: #111; }
+.masthead { background: #12343b; color: #fff; padding: 12px 20px; }
+main { flex: 1 0 auto; padding: 24px 20px; }
+.footer { background: #12343b; color: #fff; padding: 20px; }
+h1 { margin: 0 0 16px; font-size: 2rem; }
+.btn--cta { display: inline-flex; align-items: center; justify-content: center; min-width: 44px; min-height: 44px; background: #a02b23; color: #fff; text-decoration: none; padding: 0 16px; border-radius: 8px; }
+.card-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 20px; padding: 0; list-style: none; }
+.card { border: 1px solid #ccd; border-radius: 10px; padding: 12px; min-height: 80px; }
+</style>
+</head>
+<body>
+<header class="masthead">Protect South Portland</header>
+<main id="content">
+  <h1>A page that passes every guard</h1>
+  <p>This fixture is the control: no overflow, no covered heading, a footer at the viewport bottom, targets at 44px, and readable contrast.</p>
+  <p><a class="btn btn--cta" href="#content">Act now</a></p>
+  <ul class="card-grid">
+    <li class="card">Card one</li>
+    <li class="card">Card two</li>
+    <li class="card">Card three</li>
+    <li class="card">Card four</li>
+  </ul>
+</main>
+<footer class="footer">Footer text</footer>
+</body>
+</html>

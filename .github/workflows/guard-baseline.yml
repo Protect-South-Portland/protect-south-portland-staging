@@ -1,0 +1,47 @@
+name: Guard baseline (record a platform)
+
+# The layout/pixel baseline is recorded per platform because Chromium's text
+# rasterization and scrollbar behavior differ between macOS and Linux. CI runs
+# on ubuntu-latest, so the linux-x64 section is the blocking one; a local
+# darwin run uses the darwin-arm64 section. This workflow records the runner's
+# platform section and uploads it. Download the artifact and commit the update
+# on its own: the baseline must never silently follow the change that caused
+# the reflow (tools/guard_baseline.py, module docstring).
+on:
+  workflow_dispatch:
+    inputs:
+      note:
+        description: "Why this baseline is being recorded (goes in the run log)"
+        required: false
+        default: "refresh the platform baseline"
+
+permissions:
+  contents: read
+
+jobs:
+  record:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+      - name: Cache the pinned Chromium
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/ms-playwright
+          key: playwright-${{ runner.os }}-${{ hashFiles('package-lock.json') }}
+      - name: Install the pinned browser stack
+        run: |
+          npm ci
+          npx playwright install --with-deps chromium
+      - name: Record this platform's baseline
+        run: |
+          echo "note: ${{ inputs.note }}"
+          python3 tools/guard_baseline.py --update
+      - uses: actions/upload-artifact@v4
+        with:
+          name: guard-baseline-${{ runner.os }}-${{ runner.arch }}
+          path: tests/guards/baseline
+          if-no-files-found: error

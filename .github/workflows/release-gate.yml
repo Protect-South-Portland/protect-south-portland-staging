@@ -34,3 +34,34 @@ jobs:
           else
             echo "no gate report in the tree yet (expected until the first release PR)"
           fi
+  deterministic:
+    # The blocking rendered gate (operator directive 2026-12-05). The vision
+    # review is advisory now; this job is what proves the page: layout,
+    # accessibility, and the committed layout/pixel baseline over docs/.
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+      - name: Cache the pinned Chromium
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/ms-playwright
+          key: playwright-${{ runner.os }}-${{ hashFiles('package-lock.json') }}
+      - name: Install the pinned browser stack
+        run: |
+          npm ci
+          npx playwright install --with-deps chromium
+      - name: Guard self-tests (browser required, never skipped here)
+        env:
+          GUARD_REQUIRE_BROWSER: "1"
+        run: |
+          pip install pytest
+          python -m pytest tests/test_guards_visual.py tests/test_guards_baseline.py \
+            tests/test_gate_report_deterministic.py -q
+      - name: Rendered layout + accessibility (axe serious/critical = 0)
+        run: python3 tools/guard_visual.py
+      - name: Layout and pixel baselines (no drift outside tolerance)
+        run: python3 tools/guard_baseline.py

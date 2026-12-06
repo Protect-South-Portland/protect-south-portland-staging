@@ -214,8 +214,13 @@ def main(argv=None):
             today = datetime.date.fromisoformat(args.today)
         except ValueError:
             parser.error(f"--today expects YYYY-MM-DD, got {args.today!r}")
-    stamp = datetime.datetime.now(datetime.timezone.utc).strftime(
-        "%Y-%m-%d %H:%M UTC")
+    now = datetime.datetime.now(datetime.timezone.utc)
+    stamp = now.strftime("%Y-%m-%d %H:%M UTC")
+    if args.today is not None:
+        # A pinned run names the date it audited, not the wall-clock date,
+        # so the digest and its close comments agree (the suite's clean-run
+        # test pins --today and broke when UTC crossed midnight).
+        stamp = f"{today.isoformat()} {now.strftime('%H:%M')} UTC"
 
     try:
         pages = served_pages(args.docs)

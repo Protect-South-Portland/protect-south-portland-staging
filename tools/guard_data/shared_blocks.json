@@ -2,7 +2,7 @@
   {
     "name": "four-asks-action-block",
     "pages": ["index.html", "tank-farms.html"],
-    "pattern": "(?P<block><ul>\\s*<li>Publish special counsel&rsquo;s advice.*?</ul>)",
+    "pattern": "(?P<block><ul>\\s*<li><strong>Stop the emissions\\.</strong>.*?</ul>)",
     "note": "The four asks are duplicated on the homepage callout and the campaign action band. They are one message in two places: an edit to one must reach the other or the site says two different things."
   }
 ]

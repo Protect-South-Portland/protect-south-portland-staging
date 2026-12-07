@@ -1713,8 +1713,10 @@ def test_row6_hero_replaced_and_act_now_landing(docs):
     assert "Make a difference" not in all_html
     act = read(docs, "act-now.html")
     assert "https://southportland.gov/411/City-Council" in act
-    assert "Publish special counsel&rsquo;s advice on the city&rsquo;s authority" in act
-    assert "Commit to the ordinance on a timetable" in act
+    assert "Stop the emissions." in act
+    assert "Communicate the risks." in act
+    assert "Account for the harm." in act
+    assert "Give us a seat at the table." in act
     assert "legal opinion the city is waiting on" not in act
 
 
@@ -5474,8 +5476,8 @@ def test_act_now_past_tense_and_one_email_action(docs):
     """Retargeted 2026-12-05 (post-Dec 1 cleanup, fb #22/#25).
 
     The page carries one real email-the-Council action, the current state
-    sentence, and the four asks that follow from the Dec. 1 direction. No
-    invitation to the meeting that already happened survives.
+    sentence, and the campaign's four asks. No invitation to the meeting that
+    already happened survives.
     """
     act = read(docs, "act-now.html")
     text = reading_text(act)
@@ -5485,8 +5487,10 @@ def test_act_now_past_tense_and_one_email_action(docs):
     assert "Dec. 1" in act
     assert "require better technology at the tank farms" not in act
     assert "make public what special counsel advises" not in act
-    assert "Publish special counsel&rsquo;s advice" in act
-    assert "Commit to the ordinance on a timetable" in act
+    assert "Stop the emissions." in act
+    assert "Communicate the risks." in act
+    assert "Account for the harm." in act
+    assert "Give us a seat at the table." in act
     assert "legal opinion the city is waiting on" not in act
     assert "Make plans to come to the City Council workshop" not in act
     assert "before the workshop" not in act
@@ -5722,6 +5726,31 @@ def test_act_now_lead_is_the_row130_rewrite(docs):
     assert "Current ask:" not in act
     assert "<strong>Email the Council</strong> with four asks" in act
     assert "Start with the ready-to-send message above, then send to the addresses below." in act
+
+
+def test_four_asks_are_the_campaigns_four_on_every_page(docs):
+    """Operator defect, 2026-12-05: act-now listed four process steps under a
+    heading that said "four asks."
+
+    The campaign's four asks were spoken at the Dec. 1 workshop and summarized
+    in the same record: stop the emissions, communicate the risks, account for
+    the harm, give us a seat at the table. Every page that names four asks
+    carries those four, in that order, so a heading and its list cannot drift
+    apart again.
+    """
+    asks = (
+        "Stop the emissions.",
+        "Communicate the risks.",
+        "Account for the harm.",
+        "Give us a seat at the table.",
+    )
+    for name in ("index.html", "tank-farms.html", "act-now.html", "dec-1-workshop.html"):
+        page = read(docs, name)
+        positions = [page.find(ask) for ask in asks]
+        assert all(pos != -1 for pos in positions), f"{name}: missing one of the four asks"
+        assert positions == sorted(positions), f"{name}: the four asks are out of order"
+
+
 def test_punchlist_a5_campaign_card_is_current(docs):
     # Nov. 5 meeting, A5: the tank card described the Oct. 27 workshop in the
     # present tense. The campaign page now points at the standing status.
@@ -6016,8 +6045,14 @@ def _bold_words(text):
             if re.search(r"[0-9A-Za-z]", token)]
 
 
-def _bold_runs(node):
-    """One entry per <strong>/<b> element: a run is an element, not its pieces."""
+def _bold_runs(node, stop_at_box=False):
+    """One entry per <strong>/<b> element: a run is an element, not its pieces.
+
+    With stop_at_box, a nested block's runs belong to that block and not to
+    the one that contains it, matching the text _bold_text reads for the
+    parent. Without that, a lead-in list item holding a nested list is
+    charged with each sub-item's bold.
+    """
     runs = []
 
     def walk(current):
@@ -6026,6 +6061,8 @@ def _bold_runs(node):
                 continue
             if child["tag"] in _BOLD_TAGS:
                 runs.append(_bold_words(_bold_text(child, stop_at_box=True)))
+            elif stop_at_box and child["tag"] in _BOLD_NESTED_BOXES:
+                continue
             else:
                 walk(child)
 
@@ -6103,7 +6140,7 @@ def test_bold_marks_a_phrase_not_a_sentence(docs):
             text = " ".join(html.unescape(
                 _bold_text(node, stop_at_box=True)).split())
             words = _bold_words(text)
-            runs = _bold_runs(node)
+            runs = _bold_runs(node, stop_at_box=True)
             limit = (BOLD_RUNS_TIGHT_MAX
                      if block["in_callout"] or block["tag"] == "li"
                      else BOLD_RUNS_PARAGRAPH_MAX)

@@ -142,8 +142,8 @@ def test_real_shared_block_drift_bites(tmp_path):
     index = tree / "index.html"
     text = index.read_text(encoding="utf-8")
     changed = text.replace(
-        "Decide the 500-foot moratorium near Citgo and South Portland Terminal.",
-        "Decide the moratorium.", 1)
+        "the strictest health-based limits the city can set",
+        "the strictest limits", 1)
     assert changed != text
     index.write_text(changed, encoding="utf-8")
     result = run_guard(tree, RELEASE_DATE, data=REAL_DATA)

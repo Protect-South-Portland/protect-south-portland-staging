@@ -76,7 +76,7 @@ sections:
         issue: 19
         text: The monitoring commitments and the state's next move are named.
   - title: Videos
-    href: videos.html#recent-meetings
+    href: videos.html
     entries:
       - status: new
         issue: 28
@@ -85,7 +85,7 @@ sections:
         issue: 28
         text: The Dec. 1 meeting embeds, with a jump to the tank farms public comment.
   - title: Share your story
-    href: share-your-story.html#how-to-share
+    href: share-your-story.html
     entries:
       - status: fixed
         text: The Dec. 1 ask is past tense and the archive invitation stays open.

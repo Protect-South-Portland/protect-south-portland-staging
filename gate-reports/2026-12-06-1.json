@@ -1,0 +1,108 @@
+{
+  "date": "2026-12-06-1",
+  "review_model": "cove/vision:heavy",
+  "review_class": "full",
+  "pages": {
+    "404.html": {
+      "rounds": 2,
+      "outcome": "pass",
+      "sha256": "3788bbb1c8cf0f4631b727dd8234d001db3eafabcb1f56682c458ac769aed312"
+    },
+    "about.html": {
+      "rounds": 2,
+      "outcome": "pass",
+      "sha256": "c82a0c3b2735a60a480a94521d7afb17a44e91eab2f9bbbcb31bda54aab8f284"
+    },
+    "act-now.html": {
+      "rounds": 3,
+      "outcome": "pass",
+      "sha256": "d4ae9706e6f0a4baee0fcbbf873b7aa7b98b3154affbd418b801340ff77271e2"
+    },
+    "clear-skies.html": {
+      "rounds": 2,
+      "outcome": "pass",
+      "sha256": "27fd5825547585736a4e4d73002c306ad330f931c76189f2c0dc6ddae201e877"
+    },
+    "coastal-flooding.html": {
+      "rounds": 2,
+      "outcome": "pass",
+      "sha256": "86d7712d5ba4812dbffcc046a7b3b40937c61dfb7f96ec05f5061b1d30643c93"
+    },
+    "contact.html": {
+      "rounds": 2,
+      "outcome": "pass",
+      "sha256": "de5e84a99aab73a8bebe96e3b6d32b0f61247aa89d7e4beb792e942f616df0e0"
+    },
+    "dec-1-workshop.html": {
+      "rounds": 3,
+      "outcome": "pass",
+      "sha256": "59ccc1c072e2ac61c1b286c23f289101b47e2fc8e3c210a44eac0ee1f2ec07f0"
+    },
+    "donate.html": {
+      "rounds": 2,
+      "outcome": "pass",
+      "sha256": "62ad98fafe2f3683c2a6c93872b7f2b6391f936034874f60a28db4ee2f1be0ce"
+    },
+    "fertilizer-ban.html": {
+      "rounds": 2,
+      "outcome": "pass",
+      "sha256": "55ccc97c97bc164dfdbc17c21e87207e32b23583fd43930edfef5afbf0321fb4"
+    },
+    "index.html": {
+      "rounds": 3,
+      "outcome": "pass",
+      "sha256": "66842dd35f82ac1b64d757e38b8dcb883ce631658e3ae0366d068dbc429e2b59"
+    },
+    "newsletter.html": {
+      "rounds": 2,
+      "outcome": "pass",
+      "sha256": "0b6e4e8e7f4d001e31ccd59dff910a5435ef3aa4eecc11595bf9e53d8a810dac"
+    },
+    "our-campaigns.html": {
+      "rounds": 3,
+      "outcome": "pass",
+      "sha256": "0a1e31b8200a2bcbbeea86a1a82d82e54a9bbc41d18fe34acfa7696c7ab406d9"
+    },
+    "past-work.html": {
+      "rounds": 3,
+      "outcome": "pass",
+      "sha256": "cdb8535370be7e3fb4bf89ef21374c0ff1e5a85fb052332a1040d04081476a27"
+    },
+    "pesticides.html": {
+      "rounds": 2,
+      "outcome": "pass",
+      "sha256": "f61f858d981b72ff9c28915efca533bc3b7e010fc52aa6d3b53f5443725bd9d6"
+    },
+    "report-an-odor.html": {
+      "rounds": 2,
+      "outcome": "pass",
+      "sha256": "8e709c6c95f2fbd10127206de9505e49d6517a6a2dae2c3f000f5e05521175eb"
+    },
+    "share-your-story.html": {
+      "rounds": 2,
+      "outcome": "pass",
+      "sha256": "30a6e1c73e1051c4a660f7a5464898c160a20a25d176d276d59ebf3af5431495"
+    },
+    "tank-farms.html": {
+      "rounds": 3,
+      "outcome": "pass",
+      "sha256": "7654a92a35279f197d6d8966c279c3a1460869a361a6069083dad43663b97bce"
+    },
+    "toolkit.html": {
+      "rounds": 2,
+      "outcome": "pass",
+      "sha256": "0ef69f50047e25114fded2eaa00c870fecfc20e13b9ed27ce12719ca97922be2"
+    },
+    "videos.html": {
+      "rounds": 2,
+      "outcome": "pass",
+      "sha256": "cc017fb74a93fc5c55f4a81c00ad8faf892e96eb9a2719a9c3d9fe447a4f6523"
+    },
+    "yard-south-proposal.html": {
+      "rounds": 2,
+      "outcome": "pass",
+      "sha256": "f5d4652a4a71d688d0324509326adcf7512c28958b99fcaa8c379ad09f37ea7c"
+    }
+  },
+  "scope_note": "The four-asks copy fix on act-now, index, tank-farms and dec-1-workshop, reviewed at 412 and 1440 on the release build; the other 16 pages are unchanged and keep their 2026-12-05 verdicts. The deterministic content, layout, accessibility and baseline suite passed on the same built bytes on staging head 40a3ca0."
+}

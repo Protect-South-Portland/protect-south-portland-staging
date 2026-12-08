@@ -249,10 +249,13 @@ def test_expected_pages_built(docs):
 REDIRECT_PAGES = {
     "oil-tank-emissions.html", "vocs.html",
     # 2026-11-21 strip-back: agent-built pages retired to redirects
-    "tank-farms-history.html", "library.html", "press.html",
+    "tank-farms-history.html", "library.html",
     # 2026-11-24 page-set revision: the doc's action section is Act Now and the
     # odor section is its Report an Odor child, so Get involved leaves the set
     "get-involved.html",
+    # press.html left this set on 2026-12-08 (operator ruling, relayed by lane
+    # thr_tf8zuywpur): the URL is the press persona's real page again, so the
+    # shell-level checks apply to it like any built page.
 }
 
 
@@ -1026,12 +1029,13 @@ class _TopNavLinks(HTMLParser):
             self.depth -= 1
 
 
-def test_header_nav_pins_the_five_items(docs):
-    """The header nav: five items plus the Act now pill, in this order —
-    Home, Our work, About, Share your story, Contact.
+def test_header_nav_pins_the_items(docs):
+    """The header nav: six items plus the Act now pill, in this order —
+    Home, Our work, About, Share your story, Contact, For... .
 
-    This pin has been rewritten once and it carries all three rulings, in the
-    order they were made, because the third reverses the first:
+    This pin has been rewritten twice, and it carries all four rulings, in
+    the order they were made, because the third reverses the first and the
+    fourth extends the fifth item into a menu:
 
     1. 2026-11-23 (`9474c5e`): the header was cut to five items because Act
        now, Get involved and Donate all read as the same call to action. That
@@ -1046,9 +1050,14 @@ def test_header_nav_pins_the_five_items(docs):
     3. 2026-11-24, same day: Home returned as the first item, by operator
        instruction. The count held at five, so this was a swap of one item
        for another rather than a sixth entry.
+    4. 2026-12-08 (operator ruling, relayed by lane thr_tf8zuywpur): a
+       persona-named "For..." entry joins the header, USM "Info For..." style,
+       landing on for-residents.html, the campaign's most important reader;
+       the dropdown carries the three confirmed readers. The item is a real
+       sixth entry, not a swap, and the count moves to six.
 
     The assertion stays exact on purpose: not a count, not a subset, not a
-    membership test. A quiet sixth item, a reordering, or a renamed target
+    membership test. A quiet seventh item, a reordering, or a renamed target
     fails by name.
     """
     nav = re.search(r'<nav class="main-nav".*?</nav>',
@@ -1057,7 +1066,8 @@ def test_header_nav_pins_the_five_items(docs):
     collector.feed(nav)
     assert collector.hrefs == [
         "index.html", "our-campaigns.html", "about.html",
-        "share-your-story.html", "contact.html", "act-now.html",
+        "share-your-story.html", "contact.html", "for-residents.html",
+        "act-now.html",
     ], collector.hrefs
     assert nav.count('class="nav-cta"') == 1, "one pill, the Act now link"
     assert "toolkit.html" not in nav, "the toolkit page is not a nav item"
@@ -2752,18 +2762,23 @@ def test_row47_city_council_roster(docs):
 
 def test_strip_back_to_doc_pages(docs):
     """Operator approval, 2026-11-21: the site strips back to the pages the
-    website-copy doc describes. The three agent-built surfaces (Library,
-    Press, How-we-got-here) are retired: library and press never existed in
-    the doc, and the history split was an agent invention the doc writes as
-    one long campaign page. Their URLs redirect so no inbound link breaks.
+    website-copy doc describes. Three agent-built surfaces left that day
+    (Library, Press, How-we-got-here): library never existed in the doc, and
+    the history split was an agent invention the doc writes as one long
+    campaign page.
+
+    press.html rejoined the real page set on 2026-12-08 (operator ruling,
+    relayed by lane thr_tf8zuywpur): the URL is the press persona's landing
+    page again, which also answers ledger #20's press-kit ask, so the stub is
+    gone and the page links from the nav and the media coverage section.
 
     The doc's page set is the sanctioned surface list; nothing new may join
-    it without operator direction that names the page.
+    it without operator direction that names the page. The press page carries
+    that direction; library and the history split do not.
     """
     # the retired URLs are meta-refresh stubs to real destinations
     stubs = {
         "library.html": "tank-farms.html#reference-documents",
-        "press.html": "act-now.html",
         "tank-farms-history.html": "tank-farms.html#how-we-got-here",
         # 2026-11-24 page-set revision: the doc has no Get involved page; the
         # action content is Act Now and the odor section is Report an odor
@@ -2773,14 +2788,17 @@ def test_strip_back_to_doc_pages(docs):
         stub = read(docs, src)
         assert f"url={dest}" in stub, f"{src} must redirect to {dest}"
         assert 'class="masthead"' not in stub and len(stub) < 800, src
-    # the nav offers only the doc's pages: no library, no press
+    # press.html must be a real page again, not a meta-refresh stub: the URL
+    # is the press persona's landing page (revised 2026-12-08, see above)
+    press = read(docs, "press.html")
+    assert "<h1" in press, "press.html must be a built page, not a stub"
+    assert "url=act-now" not in press[:400], "press.html must not stay a stub"
+    # the nav offers the doc's pages: library stays retired
     idx = read(docs, "index.html")
     nav = re.search(r'<nav class="main-nav".*?</nav>', idx, re.S).group(0)
     assert 'href="library.html"' not in nav
-    assert 'href="press.html"' not in nav
     footer = idx[idx.index('class="footer'):]
     assert 'href="library.html"' not in footer
-    assert 'href="press.html"' not in footer
     # no live page links to a retired URL
     for name in html_files(docs):
         if name in REDIRECT_PAGES:

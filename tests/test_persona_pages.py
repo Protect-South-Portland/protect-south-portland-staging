@@ -145,11 +145,29 @@ def test_residents_page_answers_alone_with_public_evidence(docs):
     assert "Oct. 6, 2026" in alone
 
 
+def test_residents_city_sharing_claim_is_cited_to_the_city_form(docs):
+    """The form's own text says the city shares the collected data with DEP.
+    Keep that attribution attached to the direct city link in both places;
+    no campaign claim about what happens to a report should stand alone."""
+    page = main_of(read(docs, "for-residents.html"))
+    paragraphs = re.findall(r"<p(?:\s[^>]*)?>(.*?)</p>", page, re.S)
+    sharing = [p for p in paragraphs if "shares" in text_of(p).lower()]
+    assert len(sharing) == 2
+    for paragraph in sharing:
+        assert "City-of-South-Portland-Odor-Report-Form" in paragraph
+        assert "form" in text_of(paragraph).lower()
+
+
 def test_residents_page_is_honest_about_what_monitoring_cannot_say(docs):
     body = text_of(main_of(read(docs, "for-residents.html")))
     worried = body.split("How worried should I be?", 1)[1].split(
         "How do I keep myself and my family safe?", 1)[0]
     assert "four and a half times" in worried
+    assert "state toxicologist" in worried
+    assert "1-to-14-day window" in worried
+    assert "not acutely dangerous" in worried
+    assert "DEP has said short-term" not in worried
+    assert "not its concern here" not in worried
     assert "not health advice" in worried
     assert "your doctor" in worried
     assert "call 911" in worried
@@ -237,6 +255,10 @@ def test_press_checking_list_names_issuer_date_finding_and_place(docs):
             assert "not dated" in text, f"no date and no explanation: {text}"
         assert "<a href=" in item, f"source links no document: {text}"
         assert ("Look inside:" in text), f"no exact locator: {text}"
+        locators = ("search", "page ", "section", "subsection",
+                    "1:34:25", "590(1)(a)(7)")
+        assert any(locator in text.lower() for locator in locators), (
+            f"the locator is only a link, not a place to look: {text}")
 
 
 def test_press_page_gives_precise_locators_for_the_key_findings(docs):
@@ -268,6 +290,8 @@ def test_press_page_has_a_paragraph_to_quote(docs):
     quote = re.search(r"<blockquote>(.*?)</blockquote>", page, re.S)
     assert quote, "the press page carries no quotable paragraph"
     body = text_of(quote.group(1))
+    assert body.startswith("The state has now measured the air, and the measurement is public.")
+    assert "The numbers are no longer in dispute" not in body
     assert 300 <= len(body) <= 900, (
         "the quoted paragraph must be usable whole in a story")
     assert "Protect South Portland" in text_of(page)
@@ -297,8 +321,10 @@ OFFICIAL_ORDER = ("community-wants", "defend-in-public", "other-jurisdictions")
 def test_officials_carries_the_three_sections_in_the_operators_order(docs):
     """The operator's order: what the community wants, how to back it up in
     public and politically, what other places have done. Sections cannot
-    silently reorder back into a document inventory."""
+    silently reorder back into a document inventory, and the h1 must name the
+    whole errand rather than only the first section."""
     page = main_of(read(docs, "for-officials.html"))
+    assert "<h1>The asks, the evidence, and the precedents</h1>" in page
     positions = [page.index(f'id="{anchor}"') for anchor in OFFICIAL_ORDER]
     assert positions == sorted(positions), positions
 
@@ -380,6 +406,11 @@ def test_officials_other_jurisdictions_is_sourced_and_bounded(docs):
     assert "questions for counsel" in text
     assert "three confirmed cities" not in text.lower()
     assert "LD 1916" not in text
+    # research-process notes are not public copy; the sourced section stands
+    # without saying a thread is gathering sources or that a list is awaited
+    for scaffolding in ("separate research thread", "stays empty rather than padded",
+                        "awaiting", "being researched"):
+        assert scaffolding not in text.lower(), scaffolding
 
 
 def test_officials_keeps_documents_under_their_own_names(docs):

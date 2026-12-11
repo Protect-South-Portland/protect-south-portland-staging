@@ -63,7 +63,9 @@ sections:
       - status: new
         text: The section expressly disclaims legal advice and any conclusion about what South Portland may adopt. Home rule, preemption and a future major-substantive-rule vote are left to counsel. Check whether the two-paragraph scope statement is clear without sounding evasive.
       - status: new
-        text: The second-pass comparators are now included with the operator's narrower frame. Massachusetts controls tanks and loading points and requires modeled permit-time risk analysis; New York models maximum offsite concentration; New Jersey requires registration, control and testing on request. None requires a terminal fence-line monitor. The page says "Stricter on control is not stricter on measurement" and calls for an ordinance that does both.
+        text: The second-pass comparators now sit between the city instruments and the adjacent context under "Control and permit-time review in three states". Massachusetts controls tanks and loading points and requires modeled permit-time risk analysis; New York models maximum offsite concentration; New Jersey requires registration, control and testing on request. None requires a terminal fence-line monitor. The page closes with "Maine measures what the other three do not" and calls the two-part ordinance a copy of two things that already exist.
+      - status: new
+        text: Massachusetts source access is recorded here rather than on the page: mass.gov refused automated requests, so the memo read the regulation text through a reader proxy. The page cites the regulation itself. Copyeditor should check that the citation is sufficient for a hearing and that no access-process wording leaked into public copy.
       - status: new
         text: Copyeditor should check every comparator heading and sentence against that scope. The toolkit's existing Massachusetts control-technology and 13-times-stricter benzene-guideline lines were left untouched and were not extended into a monitoring claim.
   - title: Draft status
@@ -74,7 +76,7 @@ sections:
 
 deferred:
   - The named media contact. press.html still uses the volunteer inbox, and the named-spokesperson slot remains open.
-  - LD 163 dating needs one alignment. The persona pages now use the chaptered law's enacted-and-effective date, June 21, 2021; the legacy tank-farms page still says signed June 22, 2021. The legacy copy was not changed in this leg.
+  - LD 163 dating needs one alignment. The chaptered law says effective June 21, 2021, and the persona pages now separate enactment in 2021 from that effective date. They make no signing-day claim. The legacy tank-farms page still says signed June 22, 2021; a copyeditor should settle the signing date rather than the agent.
   - The duplicated four-asks block. The same asks appear by hand on index.html, tank-farms.html and dec-1-workshop.html; the shared-block guard only covers the homepage and tank farms.
   - The neighbors' spoken-story archive and chart-ready dataset. Both remain named on press.html as not published yet.
 

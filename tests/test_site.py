@@ -2556,8 +2556,9 @@ def test_act_now_cta_body_decodes_to_the_blockquote(docs):
     parser.feed(page)
     visible = parser.text()
 
-    assert visible.startswith("Dear Councilors,"), visible[:60]
-    assert visible.endswith("[Your name and street or neighborhood]"), visible[-60:]
+    assert visible.startswith(
+        "Dear Mr. Morelli, Mayor Matthews, and City Councilors:"), visible[:80]
+    assert visible.endswith("[Your street or neighborhood]"), visible[-60:]
     assert decoded == visible
     assert "\n\n" in decoded, "paragraphs must join with a blank line"
     assert "\r" not in decoded
@@ -2577,11 +2578,13 @@ def test_act_now_cta_body_is_populated_in_the_html(docs):
     assert "body=" in href, "the shipped CTA href has no body parameter"
     body = _mailto_param(href, "body")
     assert body, "the body parameter is present but empty"
-    # The letter is 632 decoded characters and encodes to 892, so a populated
-    # body is far past this floor; an empty or truncated one is not.
-    assert len(body) > 600, f"body is only {len(body)} encoded characters"
+    # The seat letter is 441 decoded characters and encodes to 609, so a
+    # populated body clears this floor by half again; an empty or truncated
+    # one does not.
+    assert len(body) > 400, f"body is only {len(body)} encoded characters"
     assert "data-mailto-body" not in page, "the build marker must not ship"
-    assert "Dear%20Councilors%2C" in href, "the greeting is not in the shipped href"
+    assert ("Dear%20Mr.%20Morelli%2C%20Mayor%20Matthews%2C%20and%20City"
+            "%20Councilors%3A") in href, "the greeting is not in the shipped href"
 
 
 def test_mailto_body_refusal_names_the_page(tmp_path, monkeypatch):
@@ -2673,20 +2676,22 @@ def test_row48_odor_report_visual_hierarchy(docs):
 ROW47_COUNCILORS = (
     # (name, seat label as published, mail alias, in the prefilled cc list?)
     ("Carter Scott", "District 1", "cscott", True),
-    # District 2 (2026-12-05 review): Coleman holds the seat through Dec. 6,
-    # and her row says so. Ellen Clancy is seated Dec. 7; the row points at
-    # the general address until the city posts hers. Coleman leaves the
-    # prefilled cc list so the button still reaches the seat after the change.
-    ("Rachael Coleman", "District 2, through Dec. 6", "rcoleman", False),
+    # District 2 (2026-12-10): the Dec. 7 inauguration seated Ellen Clancy and
+    # the city published her address on the council directory, so the handoff
+    # row and its general-address workaround retire. Rachael Coleman is gone
+    # from the roster and from the cc list.
+    ("Ellen Clancy", "District 2", "eclancy", True),
     ("Misha Pride", "District 3", "mpride", True),
     ("Jessica Walker", "District 4", "jwalker", True),
-    ("Elyse Tipton", "Mayor &mdash; District 5", "etipton", True),
-    ("Richard Matthews", "At-Large", "rmatthews", True),
+    # Mayor (2026-12-10): the Dec. 7 inauguration made Richard Matthews mayor
+    # again, as the Press Herald reported that day, and returned Elyse Tipton
+    # to the District 5 seat. The city's council page still carried the 2025
+    # titles when this pin was written, so the paper and the inauguration are
+    # the record here, not that page.
+    ("Elyse Tipton", "District 5", "etipton", True),
+    ("Richard Matthews", "Mayor, At-Large", "rmatthews", True),
     ("Natalie West", "At-Large", "nwest", True),
 )
-# The incoming District 2 councilor: on the page, never with an address
-# until the city publishes one (southportland.gov directory or Clerk).
-INCOMING_DISTRICT_2 = ("Ellen Clancy", "Ellen Clancy is seated Dec. 7")
 
 
 def test_row47_city_council_roster(docs):
@@ -2711,14 +2716,12 @@ def test_row47_city_council_roster(docs):
                 f"{name}: missing {alias} visible address")
         assert "citycouncil@southportland.gov" in page, (
             f"{name}: general council address missing")
-        # incoming District 2: named, transition-dated, never addressed.
-        # The city publishes no Clancy address yet; an alias following the
-        # first-initial convention is an inference and must not ship.
-        incoming, transition = INCOMING_DISTRICT_2
-        assert incoming in page, f"{name}: missing incoming member {incoming}"
-        assert transition in page, f"{name}: missing the {transition} note"
-        assert "eclancy" not in page, (
-            f"{name}: the incoming member carries an unverified address")
+        # the District 2 handoff is over: no transition note, no stale alias.
+        assert "through Dec. 6" not in page, (
+            f"{name}: the Coleman transition note outlived the inauguration")
+        assert "rcoleman" not in page, f"{name}: retired alias rcoleman"
+        assert "Ellen Clancy is seated" not in page, (
+            f"{name}: the inauguration note describes a past handoff")
         assert "Linda Cohen" not in page, f"{name}: retired name Linda Cohen"
         assert "Steven Riley" not in page, f"{name}: retired name Steven Riley"
         mailtos = re.findall(r'href="(mailto:[^"]+)"', page)
@@ -5498,15 +5501,21 @@ def test_act_now_past_tense_and_one_email_action(docs):
     assert "municipal license" not in act
     assert "license the tank farms" not in act
     assert "pressure the DEP to use the existing licensing process" not in act
-    m = re.search(r'href="(mailto:citycouncil@southportland\.gov\?cc=[^"]+subject=[^"]+)"', act)
-    assert m, "act-now.html must carry one prefilled email-the-Council mailto action"
+    m = re.search(
+        r'href="(mailto:citycouncil@southportland\.gov,smorelli@southportland\.gov'
+        r'\?cc=[^"]+subject=[^"]+)"', act)
+    assert m, ("act-now.html must carry one prefilled mailto action addressed to "
+               "the City Council and the City Manager")
     for _, _, alias, in_cc in ROW47_COUNCILORS:
         if in_cc:
             assert f"{alias}%40southportland.gov" in m.group(1), alias
     assert "rcoleman%40southportland.gov" not in m.group(1), (
-        "Coleman left the cc list; the general address reaches the seat after Dec. 7")
-    assert "eclancy%40southportland.gov" not in m.group(1)
-    assert "Dear Councilors," in act
+        "Coleman left the roster and the cc list at the Dec. 7 inauguration")
+    assert "eclancy%40southportland.gov" in m.group(1), (
+        "the District 2 seat carries its published address in the cc list")
+    assert "smorelli@southportland.gov" in m.group(1), (
+        "the Dec. 1 follow-up email goes to the City Manager as well")
+    assert "Dear Mr. Morelli, Mayor Matthews, and City Councilors:" in act
     assert "citycouncil@southportland.gov" in act
 def test_homepage_and_tank_farms_lead_with_the_next_workshop(docs):
     """Retargeted 2026-12-05 (post-Dec 1 cleanup, fb #22/#23).
@@ -5724,7 +5733,7 @@ def test_act_now_lead_is_the_row130_rewrite(docs):
     assert "On Dec. 1, the City Council directed staff to pursue a local air emissions ordinance and to work with the Maine Legislature on stronger state rules. No specific approach was chosen and no vote was taken." in act
     assert "City Council is consider " not in act
     assert "Current ask:" not in act
-    assert "<strong>Email the Council</strong> with four asks" in act
+    assert "<strong>Email the Council</strong> and the City Manager today" in act
     assert "Start with the ready-to-send message above, then send to the addresses below." in act
 
 
@@ -6356,7 +6365,8 @@ def test_act_now_cta_mailto_body_carries_the_example_message(docs):
         f"expected exactly one 'Email the Council' sendable pair on "
         f"act-now.html, found {pairs}")
     pair = pairs[0]
-    assert pair["copy"].startswith("Dear Councilors,"), pair["copy"][:80]
+    assert pair["copy"].startswith(
+        "Dear Mr. Morelli, Mayor Matthews, and City Councilors:"), pair["copy"][:80]
     assert pair["copy_label"].lower().find("message") != -1, (
         f"the displayed copy's label changed: {pair['copy_label']!r}")
     assert pair["payload"], (

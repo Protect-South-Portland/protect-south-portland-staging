@@ -9,5 +9,43 @@
     "after-1440.jpg - act-now at 1440x900, full page, the timed banner in its window"
   ],
   "not_done": "not published; the banner removal in this leg is authored work on the staging fork, and nothing was pushed to upstream main",
-  "git_head_at_capture": "the leg's work tree at the recording commit"
+  "git_head_at_capture": "the leg's work tree at the recording commit",
+  "remeasured_2026_12_10": {
+    "why": "the seat-email hotpatch changed the ask card's label and the example message, moving the built page's bytes",
+    "measured": {
+      "412": [
+        [
+          2,
+          "Manager today"
+        ],
+        [
+          3,
+          "when you come."
+        ],
+        [
+          6,
+          "the public record the Council sees."
+        ]
+      ],
+      "1440": [
+        [
+          8,
+          "Email the Council and the City Manager today"
+        ],
+        [
+          4,
+          "green when you come."
+        ],
+        [
+          3,
+          "the Council sees."
+        ]
+      ]
+    },
+    "page_sha256": "8d3c625df561cbb13d4ac3b939d32b62869a6bc42c6b1c292d3d17c05ee8c2e7",
+    "captures": [
+      "after-412.jpg (retaken from the --today 2026-11-30 build)",
+      "after-1440.jpg (retaken from the --today 2026-11-30 build)"
+    ]
+  }
 }

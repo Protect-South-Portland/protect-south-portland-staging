@@ -2,43 +2,44 @@
   "leg": "Act-now ask-paragraph orphan measurements, re-recorded by the post-Dec 1 cleanup leg (ledger row 151's pin)",
   "recorded": "2026-12-05",
   "method": "headless Chromium over a fresh `tools/build.py --today 2026-11-30` fixture tree (the shared banner-window build the suite uses): for every .callout--ask .ask-step .lede paragraph, per-word Range rects grouped by line-top; last-line word count recorded at the two pinning widths",
-  "page_sha256": "5b2657df3d2f4d6af39d0180af35d9a17be1e892df7a3ed972f9bcaf4f40cf5b",
+  "page_sha256": "8d3c625df561cbb13d4ac3b939d32b62869a6bc42c6b1c292d3d17c05ee8c2e7",
   "pin_contract": "the sha256 must equal the built act-now.html's hash at test time, so any copy change invalidates the pin until a fresh measurement is recorded; every last_line_word_count must be >= 2",
   "widths": {
     "412": [
       {
-        "opening": "Email the Council with f",
-        "last_line": "Email the Council with four asks",
-        "last_line_word_count": 6
+        "last_line_word_count": 2,
+        "last_line": "Manager today",
+        "opening": "Email the Council and th"
       },
       {
-        "opening": "Come to City Council mee",
+        "last_line_word_count": 3,
         "last_line": "when you come.",
-        "last_line_word_count": 3
+        "opening": "Come to City Council mee"
       },
       {
-        "opening": "Report an odor. Every re",
+        "last_line_word_count": 6,
         "last_line": "the public record the Council sees.",
-        "last_line_word_count": 6
+        "opening": "Report an odor. Every re"
       }
     ],
     "1440": [
       {
-        "opening": "Email the Council with f",
-        "last_line": "Email the Council with four asks",
-        "last_line_word_count": 6
+        "last_line_word_count": 8,
+        "last_line": "Email the Council and the City Manager today",
+        "opening": "Email the Council and th"
       },
       {
-        "opening": "Come to City Council mee",
+        "last_line_word_count": 4,
         "last_line": "green when you come.",
-        "last_line_word_count": 4
+        "opening": "Come to City Council mee"
       },
       {
-        "opening": "Report an odor. Every re",
+        "last_line_word_count": 3,
         "last_line": "the Council sees.",
-        "last_line_word_count": 3
+        "opening": "Report an odor. Every re"
       }
     ]
   },
-  "remeasured": "2026-12-06, by the four-asks copy leg and again after the operator's ask-4 reword: the ask ledes are unchanged, so every recorded count is identical; only the page hash moved"
+  "remeasured": "2026-12-06, by the four-asks copy leg and again after the operator's ask-4 reword: the ask ledes are unchanged, so every recorded count is identical; only the page hash moved",
+  "remeasured_after_2026_12_10": "Seat-email hotpatch (operator directive 2026-12-10): the Act now card label and example message changed, so the built page's sha256 moved. Re-measured in headless Chromium at both pinning widths against a fresh `tools/build.py --today 2026-11-30` build, the same fixture the suite uses. Captures beside this recording are retaken from that build."
 }

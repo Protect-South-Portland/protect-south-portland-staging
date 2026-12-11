@@ -9,7 +9,7 @@
 # entry carries a status of fixed, new, or not in this round; issue is the
 # staging-website-feedback number the entry answers, when there is one.
 
-round: The staging round review for December 11, 2026. The three persona pages keep the claims, citations, links, dates and section order from the fact-checked rounds. This round rebuilt the prose after the operator rejected the voice as agent-shaped and named the website-copy-editing skill the house editor: no page-about-page sentences, no signposts, positive statements in place of not-X-but-Y, short sentences, and lines a volunteer can say at a microphone. A read-aloud correction pass then fixed one factual error (the 2023 resolve was called a statute carrying the monitoring duty), unquoted the toolkit's caution for the residents page, corrected the two-city heading to what the ordinances actually banned, cut two self-describing sentences, and reduced the June 21, 2021 effective date to one mention in the LD 163 bullet. Copy is still an agent draft awaiting copyeditor review. Rewritten every round.
+round: The staging round review for December 11, 2026. The three persona pages keep the claims, citations, links, dates and section order from the fact-checked rounds. This round rebuilt the prose after the operator rejected the voice as agent-shaped and named the website-copy-editing skill the house editor: no page-about-page sentences, no signposts, positive statements in place of not-X-but-Y, short sentences, and lines a volunteer can say at a microphone. Read-aloud correction passes then fixed one factual error (the 2023 resolve was called a statute carrying the monitoring duty), corrected the two-city heading to what the ordinances actually banned, unquoted the toolkit's caution and untangled its double negative, deduplicated the June 21, 2021 effective date, and cut the officials lede and two self-describing sentences. Copy is still an agent draft awaiting copyeditor review. Rewritten every round.
 
 sections:
   - title: Homepage audience fork
@@ -33,7 +33,7 @@ sections:
       - status: new
         text: "Safe" no longer opens with "Not by shutting your windows and waiting" and no longer ends on "The collective route is the point." It opens with joining, gives the report-every-time step, and asks for email, councilors and green shirts. Copyeditor should check the close reads as an invitation rather than a command.
       - status: fixed
-        text: Correction pass: the toolkit's caution no longer names an internal document to a stranger. It is the page's own unquoted sentence, "Not being acutely dangerous is not the same as being safe", right after the toxicologist's 1-to-14-day scope.
+        text: Correction pass: the toolkit's caution no longer names an internal document to a stranger. It is the page's own unquoted sentence, "Clearing the acute-danger bar is not the same as being safe", right after the toxicologist's 1-to-14-day scope. A further pass untangled the earlier double negative ("Not being acutely dangerous is not the same as being safe").
   - title: Press
     href: press.html#content
     entries:
@@ -51,7 +51,7 @@ sections:
     href: for-officials.html#content
     entries:
       - status: new
-        text: Voice pass. The lede opens on what the page holds, four asks from residents, the agency record behind each one, and the laws other governments passed to do the same work. Section order, h1, anchors and every citation are unchanged. Grade 8.1, zero audit violations.
+        text: Voice pass. The officials lede is cut by ruling: the h1 carries asks, evidence and precedents, and the page starts directly at "What the community wants". Section order, h1, anchors and every citation are unchanged. Grade 8.1, zero audit violations.
       - status: fixed
         text: Correction pass: the statutes paragraph now says one statute carries the monitoring duty, and Resolve 2023 carried the implementing rule through legislative review, instead of calling both instruments statutes that carry the duty; "do the political work for you" is gone. The June 21, 2021 effective date appears once, in the LD 163 bullet, and the prose says the Legislature passed the statute in 2021.
       - status: fixed

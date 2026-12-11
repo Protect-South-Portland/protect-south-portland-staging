@@ -837,6 +837,140 @@ blockquote {
 .card .card__more { font-weight: 800; text-decoration: none; display: inline-flex;
   align-items: center; min-height: 44px; }
 
+/* ---------- audience invitations (homepage fork, 2026-12-11) ---------- */
+
+/* The homepage fork's three readers. One link per row, one reader per row,
+   and the rows stack at every breakpoint: the section is an editorial list,
+   not a card grid, so each row can speak to one person instead of competing
+   with the other two. The 4px left rule is the component's identity and uses
+   the decorative red-kite step (operator directive 2026-11-25: the bright
+   red is for rules, the dark steps carry text). No shadow, no card fill; a
+   hairline --line divider separates rows. */
+
+.invites {
+  display: flex;
+  flex-direction: column;
+  margin-top: 6px;
+  border-top: 1px solid var(--line);
+}
+
+.invite {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-content: start;
+  row-gap: 4px;
+  min-height: 96px;
+  padding: 22px 6px 22px 24px;
+  border-left: 4px solid var(--red-kite);
+  color: inherit;
+  text-decoration: none;
+  transition: transform 160ms ease, background-color 160ms ease;
+}
+
+.invite + .invite { border-top: 1px solid var(--line); }
+
+.invite:last-child { border-bottom: 1px solid var(--line); }
+
+.invite__for {
+  color: var(--teal-700);
+  font-size: 0.8rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.invite__title {
+  margin: 0;
+  color: var(--ink);
+  font-family: "Bitter", Georgia, serif;
+  font-size: clamp(1.15rem, 2.4vw, 1.4rem);
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+}
+
+.invite__what {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.95rem;
+  line-height: 1.5;
+  max-width: 52ch;
+}
+
+.invite__go {
+  justify-self: start;
+  margin-top: 8px;
+  color: var(--highlight);
+  font-size: 0.95rem;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.invite__arrow {
+  display: inline-block;
+  margin-left: 0.45em;
+  transition: transform 160ms ease;
+}
+
+.invite:hover {
+  background: var(--mist);
+  transform: translateX(2px);
+}
+
+.invite:hover .invite__go {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.invite:hover .invite__arrow { transform: translateX(3px); }
+
+/* The ring sits on the row itself: teal-900 measures 11.57:1 on white, so
+   the focus state is visible before the 2px shift or the mist arrival.
+   Focus and hover are separate rules on purpose: the focus census in
+   tests/test_site.py reads every rule that names :focus-visible, and a
+   :hover part in the same selector list gives it a shape it cannot rank. */
+
+.invite:focus-visible {
+  outline: 3px solid var(--teal-900);
+  outline-offset: 2px;
+  background: var(--mist);
+  transform: translateX(2px);
+}
+
+.invite:focus-visible .invite__go {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.invite:focus-visible .invite__arrow { transform: translateX(3px); }
+
+
+/* Desktop: label column, headline and sentence in the middle, action at the
+   right edge, all vertically centered. Below 900px the four parts stack in
+   reading order with the action last. */
+
+@media (min-width: 900px) {
+  .invite {
+    grid-template-columns: 12rem minmax(0, 1fr) auto;
+    grid-template-areas:
+      "who title go"
+      "who what go";
+    align-content: center;
+    column-gap: 28px;
+    min-height: 112px;
+    padding: 28px 10px 28px 28px;
+  }
+
+  .invite__for { grid-area: who; }
+  .invite__title { grid-area: title; }
+  .invite__what { grid-area: what; }
+  .invite__go { grid-area: go; justify-self: end; margin-top: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .invite,
+  .invite__arrow { transition: none; }
+}
+
 /* ---------- odor-report dual channel (report-an-odor) -------------- */
 
 /* The two reporting mechanisms read as peer actions: one grid, side by side

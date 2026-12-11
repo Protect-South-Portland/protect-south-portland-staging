@@ -86,14 +86,30 @@ def list_items(markup):
 
 # ------------------------------------------------------- the homepage fork
 
+CSS_PATH = os.path.join(ROOT, "site", "styles.css")
+
+
+def css_rule(css, selector):
+    """The declaration block for one selector, or "" when it is absent."""
+    match = re.search(r"(?:^|\n)\s*" + re.escape(selector) + r"\s*\{([^}]*)\}", css)
+    return match.group(1) if match else ""
+
+
+def fork_band(docs):
+    page = main_of(read(docs, "index.html"))
+    band = page[page.index('id="start-here"'):]
+    return band[:band.index("</section>")]
+
+
 def test_the_fork_not_the_nav_carries_the_three_readers(docs):
     """The Dec. 10 ruling: the nav is six items plus the pill, and the fork
-    is homepage content under the hero. The removed menu must not drift back,
-    and each entry names the reader before asking for the click."""
+    is homepage content under the hero. The operator rejected the 2x2 card
+    grid on 2026-12-11 ("those cards aren't good for the personas"), so the
+    fork is three full-width invitation rows in the reader's order, each one
+    link that names its reader before asking for the click."""
     page = main_of(read(docs, "index.html"))
     assert page.index('<section class="hero">') < page.index('id="start-here"')
-    band = page[page.index('id="start-here"'):]
-    band = band[:band.index("</section>")]
+    band = fork_band(docs)
 
     order = ["for-residents.html", "press.html", "for-officials.html"]
     for href in order:
@@ -102,15 +118,96 @@ def test_the_fork_not_the_nav_carries_the_three_readers(docs):
     assert positions == sorted(positions), (
         "persona 07, the impacted resident, comes first")
 
-    for heading, href in (
-        ("Residents living near the tanks", "for-residents.html"),
-        ("Reporters and editors", "press.html"),
-        ("Councilors, legislators and their staff", "for-officials.html"),
-    ):
-        assert heading in band, heading
-        assert band.index(heading) < band.index(f'href="{href}"'), heading
+    rows = re.findall(r'<a class="invite".*?</a>', band, re.S)
+    assert len(rows) == 3, "three invitations, one per reader"
+    for row in rows:
+        assert row.count("<a ") == 1, "one link per row, no nested links"
+        assert "<button" not in row, "no buttons inside a row"
+        assert row.count("<h3") == 1, "one headline per row"
+    # The row's accessible name is its visible text. The brief asked for
+    # aria-labelledby to cut the name down to the headline, but that trips the
+    # suite's axe gate (label-content-name-mismatch, WCAG 2.5.3): the visible
+    # label, sentence and action must all be in the name. The whole-row name
+    # wins; see the PR body for the departure.
+    assert "aria-labelledby" not in band, (
+        "axe's label-in-name rule refuses a name cut down to the headline")
+
+    # the reader is named before the invitation, and the whole row is the
+    # action: label, headline, sentence, action, in that reading order
+    labels = ("If you live near the tanks", "If you&rsquo;re writing the story",
+              "If you write the rules")
+    for row, label in zip(rows, labels):
+        assert label in row, label
+        assert row.index('class="invite__for"') < row.index('class="invite__title"')
+        assert row.index('class="invite__title"') < row.index('class="invite__what"')
+        assert row.index('class="invite__what"') < row.index('class="invite__go"')
+
+    # the card grid the operator rejected is gone from this section only
+    assert 'class="card-grid"' not in band
+    assert 'class="card"' not in band
+    assert "Find the page written for you" not in page
+    assert ">Which one is you?<" in band
 
     assert "start-here" not in nav_of(read(docs, "index.html"))
+
+
+def test_each_invitation_uses_the_readers_own_word(docs):
+    """Three readers, three words that belong to them: tonight for the
+    residents, deadline for the press, hearing for the officials. The
+    invitations stay out of the tells the operator rejected: no triads, no
+    negative definitions, no "learn more", no exclamation marks."""
+    import html as _html
+    band = _html.unescape(fork_band(docs))
+    rows = re.findall(r'<a class="invite".*?</a>', band, re.S)
+    assert len(rows) == 3
+
+    for row, own_word in zip(rows, ("tonight", "deadline", "hearing")):
+        text = text_of(row).lower()
+        assert own_word in text, (own_word, text)
+        assert "learn more" not in text
+        assert "click here" not in text
+        assert "!" not in text
+        assert not re.search(r"\bnot\b[^.;]{0,60}\b(it is|they are|this is)\b", text)
+
+    # one sentence in every supporting line, and it names what they get
+    for row in rows:
+        what = text_of(re.search(r'<p class="invite__what">(.*?)</p>', row, re.S).group(1))
+        assert what.count(".") == 1, what
+        assert len(what.split()) <= 20, what
+
+
+def test_invitation_component_is_a_stack_not_a_card_grid():
+    css = open(CSS_PATH, encoding="utf-8").read()
+    list_rule = css_rule(css, ".invites")
+    row_rule = css_rule(css, ".invite")
+
+    assert "display: flex" in list_rule
+    assert "flex-direction: column" in list_rule
+
+    # the rule is the identity, the row is not a box
+    assert "border-left: 4px solid var(--red-kite)" in row_rule
+    assert "box-shadow" not in row_rule
+    assert "border-radius" not in row_rule
+
+    # the house minimums: 96px on mobile, 112px from the desktop breakpoint
+    assert "min-height: 96px" in row_rule
+    desktop = css[css.index("@media (min-width: 900px)"):]
+    assert "min-height: 112px" in css_rule(desktop, ".invite")
+
+    # the whole row is the link, and the row shows it
+    assert "transform: translateX(2px)" in css
+    assert ".invite:hover .invite__go" in css
+    assert "text-decoration: underline" in css
+    focus_rule = css_rule(css, ".invite:focus-visible")
+    assert "3px solid var(--teal-900)" in focus_rule
+    assert "outline-offset: 2px" in focus_rule
+    assert "@media (prefers-reduced-motion: reduce)" in css
+    reduced = css[css.index("@media (prefers-reduced-motion: reduce)"):]
+    assert "transition: none" in reduced
+
+    # the rest of the site keeps its cards
+    assert ".card-grid {" in css
+    assert ".card {" in css
 
 
 # ------------------------------------------------------------- residents

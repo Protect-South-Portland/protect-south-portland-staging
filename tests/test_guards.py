@@ -79,14 +79,28 @@ def test_real_act_now_row_passes_after_the_term():
 
 
 def test_real_act_now_row_fails_without_its_history_marker(tmp_path):
-    """The 2026-12-07 check stays meaningful: remove the self-dating phrase
-    and the same address is read as the current seat again."""
+    """The 2026-12-07 check stays meaningful: a past seat named without its
+    self-dating phrase is read as the current seat again.
+
+    2026-12-10: the live roster no longer carries the Coleman row, so the
+    copied tree is given that row first and the marker is then removed. The
+    guard's subject is the marker, not the page's current copy, and pinning
+    it to a seat the site has retired would fail on the day the seat turned
+    over for reasons that have nothing to do with the rule.
+    """
     tree = tmp_path / "docs"
     shutil.copytree(os.path.join(ROOT, "docs"), tree)
     act_now = tree / "act-now.html"
     text = act_now.read_text(encoding="utf-8")
-    changed = text.replace("(District 2, through Dec. 6)", "(District 2)", 1)
-    assert changed != text
+    historical = text.replace(
+        '<li>Ellen Clancy (District 2): <a href="mailto:eclancy@southportland.gov">eclancy@southportland.gov</a></li>',
+        '<li>Rachael Coleman (District 2, through Dec. 6): <a href="mailto:rcoleman@southportland.gov">rcoleman@southportland.gov</a></li>', 1)
+    assert historical != text
+    act_now.write_text(historical, encoding="utf-8")
+    assert run_guard(tree, "2026-12-07", data=REAL_DATA).returncode == 0, (
+        "the historical row still fails before the marker is removed")
+    changed = historical.replace("(District 2, through Dec. 6)", "(District 2)", 1)
+    assert changed != historical
     act_now.write_text(changed, encoding="utf-8")
     result = run_guard(tree, "2026-12-07", data=REAL_DATA)
     body = output(result)

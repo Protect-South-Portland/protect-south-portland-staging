@@ -268,7 +268,8 @@ def test_residents_page_is_honest_about_what_monitoring_cannot_say(docs):
     assert "four and a half times" in worried
     assert "state toxicologist" in worried
     assert "1-to-14-day window" in worried
-    assert "not being acutely dangerous" in worried.lower()
+    assert "not being acutely dangerous" not in worried.lower()
+    assert "clearing the acute-danger bar is not the same as being safe" in worried.lower()
     assert "toolkit" not in worried.lower()
     assert not any(x in worried for x in ("DEP has said short-term",
                                           "not its concern here",))
@@ -430,6 +431,9 @@ def test_officials_carries_the_three_sections_in_the_operators_order(docs):
     whole errand rather than only the first section."""
     page = main_of(read(docs, "for-officials.html"))
     assert "<h1>The asks, the evidence, and the precedents</h1>" in page
+    # the lede is cut by ruling: the h1 carries the errand, the page starts
+    # at the first section, and no "Below are" signpost may return
+    assert '<p class="lede">' not in page
     positions = [page.index(f'id="{anchor}"') for anchor in OFFICIAL_ORDER]
     assert positions == sorted(positions), positions
 
@@ -571,7 +575,8 @@ def test_persona_pages_carry_no_voice_tells(docs):
                      "nothing here", "we would rather", "the useful claim",
                      "the drafting point", "strongest independent",
                      "it is not a novel", "\u2014", "\u2013",
-                     "easy to open and hard to survive"):
+                     "easy to open and hard to survive",
+                     "below are"):
             assert tell not in text, (name, tell)
 
 

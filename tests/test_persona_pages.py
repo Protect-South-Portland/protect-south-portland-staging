@@ -399,8 +399,15 @@ def test_officials_other_jurisdictions_is_sourced_and_bounded(docs):
     # the operator's stronger argument, explicitly not a ranking of states
     assert "Stricter on control is not stricter on measurement." in text
     assert "The ordinance should do both." in text
+    assert "Maine measures what the other three do not." in text
+    assert "An ordinance that does both is not a novel ask, it is a copy of two things that already exist." in text
     assert "stricter than maine" not in text.lower()
-    assert "Three states: control and modeling, not fence-line sampling" in text
+    assert "Control and permit-time review in three states" in text
+    # the comparators sit between the city instruments and adjacent context
+    city = section.index("Two city instruments: land use, not monitoring")
+    comparators = section.index("Control and permit-time review in three states")
+    adjacent = section.index("Adjacent context: refineries and community programs")
+    assert city < comparators < adjacent
     # scope limits: no home-rule conclusion, no invented third city
     assert "not legal advice" in text
     assert "questions for counsel" in text
@@ -447,6 +454,16 @@ def test_the_serving_pages_carry_their_cross_links(docs):
         assert 'href="for-residents.html"' in read(docs, name), name
     coverage = tf[tf.index('id="media-coverage"'):]
     assert 'href="press.html"' in coverage
+
+
+def test_ld163_date_separates_enactment_year_from_effective_day(docs):
+    """The chaptered law's own line is "Effective June 21, 2021". The statute
+    was enacted in 2021; no signing-day claim belongs on the persona pages."""
+    for name in ("for-officials.html", "press.html"):
+        text = text_of(read(docs, name))
+        assert "enacted and effective" not in text, name
+        assert "signed June 21, 2021" not in text, name
+        assert "took effect June 21, 2021" in text, name
 
 
 def test_no_uncleared_document_or_bill_is_named(docs):

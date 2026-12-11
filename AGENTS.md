@@ -107,6 +107,16 @@ The operator's directive, verbatim (2026-11-24):
 
 **Voice alignment with the comms doc (2026-11-25).** The PSP Comms Team doc's Content Guidelines tab opens with the tone line "Respectful, trustworthy, collaborative, optimistic" — the same register the paragraphs above pin for site copy, so the two documents agree rather than compete. The comms doc's mobilization toolkits tell speakers to "remind the city council of our demands"; that wording is channel register, not a content conflict: a toolkit addresses internal mobilization, while the site extends a public invitation ("write", "attend", "wear green"). No site copy leg imports "demands" wording from comms drafts. The doc's accessibility guidance ("Use plain language, high contrast colors, and easy-to-read fonts") is already binding here through the suite's contrast floor and the typography pins; the visual-brand experiment's token changes (section above) were measured against those floors, not beside them.
 
+## The toolkit is authoritative for site copy (operator directive, 2026-12-10)
+
+The 2026 South Portland Tanks Toolkit (the Google Doc linked from the site's `toolkit.html`) is the single authoritative source for what the site says about the tank farms. When site copy and the toolkit disagree, the toolkit wins. Site copy may condense for the web; it MUST NOT [RFC 2119] contradict the toolkit. Before writing or editing tank-farms copy, read the toolkit. The agent MUST NOT [RFC 2119] edit the toolkit. If it appears wrong, incomplete, or out of date, flag it to the operator and wait; do not silently diverge from it, and do not patch it.
+
+The operator's line, verbatim:
+
+> the toolkit is ALWAYS authoritative, it is the most carefully-vetted and edited piece of writing that PSP produces
+
+The durable record is `docs/decisions/DR-0002-toolkit-authority.md` in the PSP project workspace. The umbrella workspace's `AGENTS.md` carries the same rule; this section makes it true for site legs.
+
 ## Design input discipline: annotations, not mockups (operator directive, 2026-11-25)
 
 **Screenshots and sketches are annotations of intent, never pixel-exact specs.** Any image routed to a leg as design input — the operator's, a child's, a filer's — answers "what should exist" and "roughly where", and nothing more. Legs MUST NOT [RFC 2119] sample an annotation's colors, geometry, or proportions as design tokens; implementation builds in the site's real design system (existing tokens, spacing, the suite's contrast floor). Written on the operator's line, verbatim:

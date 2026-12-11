@@ -33,12 +33,6 @@
     },
     {
       "selector": ".card-grid",
-      "pages": ["index.html"],
-      "widths": [768],
-      "reason": "The homepage audience fork is three peer entries (residents, press, officials) and the auto-fit grid offers two tracks at 768px. The entries keep the same 260px reading-width floor as every other card grid, so the third lands alone on a second row; a fourth entry would be invented to square it, and three is the ruling."
-    },
-    {
-      "selector": ".card-grid",
       "pages": ["our-campaigns.html"],
       "widths": [1024, 1100, 1440],
       "reason": "The page carries two campaign cards and the auto-fit grid offers three tracks at these widths. The cards keep two readable columns; the unused third track stays empty rather than stretching two cards wide."

@@ -17,8 +17,9 @@ pinned here as acceptance criteria rather than as layout checks:
   exact location. Campaign material is labeled as campaign material.
 - for-officials.html: what the community wants, how to back it up in public
   and politically, what other places have done. Three sections in that order.
-  No jurisdiction appears without a citation to its own instrument, so the
-  third section stays empty until a sourced list arrives.
+  The third section carries only the confirmed instruments from the 2026-12-11
+  precedents memo, with their own citations, and keeps refinery rules marked
+  as adjacent rather than presenting them as terminal mandates.
 - for-residents.html: am I alone, how worried should I be, how do I keep my
   family safe. The report path stays above those questions, the health
   caveat appears once, and the page ends on collective action rather than on
@@ -330,17 +331,44 @@ def test_officials_defense_section_is_agency_dated_and_documented(docs):
     assert "LD 163" in body and "LD 71" in body and "LD 1915" in body
 
 
-def test_officials_other_jurisdictions_waits_for_sourcing(docs):
-    """No jurisdiction may appear without its own instrument. A placeholder
-    is honest; an invented comparison is not."""
-    section = section_after(main_of(read(docs, "for-officials.html")),
-                            "other-jurisdictions", stop="<p>For anything")
-    assert "<ul>" not in section, "precedents must not ship as an unsourced list"
+def test_officials_other_jurisdictions_is_sourced_and_bounded(docs):
+    """The third section is the sourced precedents memo, not an inventory of
+    plausible comparisons. Every instrument is named with its own citation,
+    refinery rules are labeled adjacent, and the unsupplied Massachusetts,
+    New York and New Jersey material stays out."""
+    page = main_of(read(docs, "for-officials.html"))
+    section = section_after(page, "other-jurisdictions", stop="<p>For anything")
     text = text_of(section)
-    assert "citation" in text
-    for invented in ("Everett", "Providence", "Massachusetts", "Vermont",
-                     "New York", "Rhode Island", "New Hampshire", "LD 1916"):
-        assert invented not in text, f"unverified precedent named: {invented}"
+    for citation in (
+        "P.L. 2021, c. 294 (LD 163)", "38 M.R.S.", "590(1)(A)(7)",
+        "06-096 C.M.R. ch. 171", "Resolve 2023, c. 10 (LD 71)",
+        "Resolve 2020, c. 128 (LD 1915)", "Baltimore Ordinance 18-110",
+        "South Portland Ordinance #1-14/15", "South Coast AQMD Rule 1180",
+        "California AB 617",
+    ):
+        assert citation in text, citation
+    for host in (
+        "lldc.mainelegislature.org/Open/Laws/2021/2021_PL_c294.pdf",
+        "maine.gov/sos/sites/maine.gov.sos/files/content/assets/096c171.docx",
+        "baltimore.legistar.com/LegislationDetail.aspx",
+        "codes.baltimorecity.gov/",
+        "southportland.gov/DocumentCenter/View/1181/",
+        "aqmd.gov/docs/default-source/rule-book/reg-xi/r1180.pdf",
+        "ww2.arb.ca.gov/our-work/programs/community-air-protection-program",
+    ):
+        assert host in section, host
+    # the load-bearing drafting point, with its exact locations
+    assert "The Department does not recommend fenceline monitoring at this time." in text
+    assert "page 98" in text
+    assert "14-day sampling period" in text
+    assert "quarterly reports within 45 days" in text
+    assert "50 percent" in text
+    # scope limits: no home-rule conclusion, no unsupplied comparators
+    assert "not legal advice" in text
+    assert "questions for counsel" in text
+    assert "three confirmed cities" not in text.lower()
+    for unsupplied in ("Massachusetts", "New York", "New Jersey", "LD 1916"):
+        assert unsupplied not in text, unsupplied
 
 
 def test_officials_keeps_documents_under_their_own_names(docs):

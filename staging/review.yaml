@@ -15,30 +15,30 @@ sections:
   - title: Homepage audience fork
     href: index.html#start-here
     entries:
-      - status: not in this round
-        text: The homepage fork is untouched this round; another branch owns it. The entries below describe last round's state.
+      - status: new
+        text: The homepage fork is in staging. Three full-width invitation rows sit under the heading "Which one is you?", the whole row one link, the red rule down each row's left edge: a resident who smells it tonight, a reporter on deadline, an official weighing the ordinance.
       - status: fixed
         text: The top nav is back to six items plus the Act now pill. The three reader entries live on the homepage, with the reader named first and a reason to click.
   - title: Residents
     href: for-residents.html#content
     entries:
       - status: new
-        text: Voice pass. The page opens on the smell and the night, gives one reporting instruction with both channels, then answers the three operator questions in order and ends on joining. Grade 6.6, zero audit violations.
+        text: Voice pass. The page opens on the smell and the night, gives one reporting instruction with both channels, then answers the three operator questions in order and ends on joining. Grade 6.4, zero audit violations.
       - status: fixed
         text: The two reporting channels keep their links, and the city-to-DEP sharing claim stays attached to the city's own form text in both places it appears. "One report is a complaint. A season of reports is a record" replaces the double instruction chain.
       - status: new
         text: The medical limits are one plain sentence set where they matter: doctor, Poison Center at 1-800-222-1222, and the city form's own no-immediate-danger line plus its verbatim 911 line. The old "This page is not health advice" announcement is gone; the advice stays.
       - status: new
-        text: The worried answer keeps the agency numbers, the toxicologist's 1-to-14-day scope, and the toolkit's "not acutely dangerous" is not the same as "safe" caution in the same breath. What the monitors cannot say is stated positively, about your child tonight and one address.
+        text: The worried answer keeps the agency numbers and the toxicologist's 1-to-14-day scope, then the page's own caution, "Clearing the acute-danger bar is not the same as being safe." What the monitors cannot say is stated plainly, about your child tonight and one address.
       - status: new
-        text: "Safe" no longer opens with "Not by shutting your windows and waiting" and no longer ends on "The collective route is the point." It opens with joining, gives the report-every-time step, and asks for email, councilors and green shirts. Copyeditor should check the close reads as an invitation rather than a command.
+        text: "Safe" no longer opens with "Not by shutting your windows and waiting" and no longer ends on "The collective route is the point." It opens with joining, gives the report-every-time step, and asks for email, for a call to your councilors, and for coming to the next Council meeting in green. Copyeditor should check the close reads as an invitation rather than a command.
       - status: fixed
         text: Correction pass: the toolkit's caution no longer names an internal document to a stranger. It is the page's own unquoted sentence, "Clearing the acute-danger bar is not the same as being safe", right after the toxicologist's 1-to-14-day scope. A further pass untangled the earlier double negative ("Not being acutely dangerous is not the same as being safe").
   - title: Press
     href: press.html#content
     entries:
       - status: new
-        text: Voice pass. The lede no longer describes the page's method or honesty; it says the story builds from public records and each entry points inside its document. The narrative leads with what each document found. Grade 7.8, zero audit violations.
+        text: Voice pass. The lede says the story builds from public records without taking the campaign's word for anything, and stops there. The narrative leads with what each document found. Grade 7.8, zero audit violations.
       - status: fixed
         text: Every checking-list entry keeps its issuer, date, finding, link and pinpoint, including the page 94, 590(1)(A)(7), Chapter 171 and 1:34:25 locators. The "Look inside:" labels stay; copyeditor should verify each pinpoint against the primary document.
       - status: new
@@ -51,13 +51,13 @@ sections:
     href: for-officials.html#content
     entries:
       - status: new
-        text: Voice pass. The officials lede is cut by ruling: the h1 carries asks, evidence and precedents, and the page starts directly at "What the community wants". Section order, h1, anchors and every citation are unchanged. Grade 8.1, zero audit violations.
+        text: Voice pass. The officials lede is cut by ruling: the h1 carries asks, evidence and precedents, and the page starts directly at "What the community wants". Section order, h1, anchors and every citation are unchanged. Grade 8.2, zero audit violations.
       - status: fixed
         text: Correction pass: the statutes paragraph now says one statute carries the monitoring duty, and Resolve 2023 carried the implementing rule through legislative review, instead of calling both instruments statutes that carry the duty; "do the political work for you" is gone. The June 21, 2021 effective date appears once, in the LD 163 bullet, and the prose says the Legislature passed the statute in 2021.
       - status: fixed
         text: The asks stay four, with the pinned ask names; the fourth is now "A seat at the table" so the bold line stays a phrase, not a sentence. The community section keeps Perkins, Byun, the odor form, Smell My City, the Oct. 15 meeting and the coalition of 12.
       - status: new
-        text: The hearing sentence is the quotable DEP line, ending its paragraph so it can be read whole. The evidence list and the two Maine statutes keep their dates and links; LD 163 is enacted in 2021 and took effect June 21, 2021.
+        text: The quotable sentence in the evidence section is the DEP's page-98 line, and it ends its paragraph so it can be read whole. The evidence list, the Maine statute that carries the monitoring duty, and the 2023 resolve that carried its rule through review keep their dates and links; LD 163 is enacted in 2021 and took effect June 21, 2021.
       - status: new
         text: Section three keeps Maine's duty and rule, then "Two cities banned crude oil uses in zoning" (Baltimore 18-110 and the Clear Skies ordinance; both banned listed uses in their zoning codes, and neither requires a monitor), then the three-state control and permit-review block, then refinery context. The close is now "Maine measures the fence line. Massachusetts and New Jersey control the tanks. The ordinance should do both. The city can copy both pieces." No stricter-than-Maine ranking appears anywhere.
       - status: new
@@ -68,7 +68,7 @@ sections:
     href: press.html#content
     entries:
       - status: new
-        text: All three persona pages are agent-drafted copy that has now passed a full voice rewrite under the website-copy-editing skill: audit-clean, grade 8.1 or lower per page, with the old voice patterns pinned out by a guard test. Staging is for editing them. They do not ship to production without a copyeditor pass and a release gate.
+        text: All three persona pages are agent-drafted copy that has now passed a full voice rewrite under the website-copy-editing skill: audit-clean, grade 8.2 or lower per page, with the old voice patterns pinned out by a guard test. Staging is for editing them. They do not ship to production without a copyeditor pass and a release gate.
 
 deferred:
   - The named media contact. press.html still uses the volunteer inbox, and the named-spokesperson slot remains open.

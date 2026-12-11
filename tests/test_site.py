@@ -116,6 +116,14 @@ EXTERNAL_ALLOWLIST = (
     "codes.baltimorecity.gov",
     "aqmd.gov",
     "arb.ca.gov",
+    # 2026-12-11 (second comparator pass): the three state programs' own
+    # records, plus the named mirrors the memo used where state text refused
+    # automated access. The mirrors are identified on the page, not presented
+    # as the official compilation.
+    "mass.gov",
+    "dec.ny.gov",
+    "law.cornell.edu",
+    "dep.nj.gov",
     "legiscan.com",
     "bostonglobe.com",
     "dropbox.com",

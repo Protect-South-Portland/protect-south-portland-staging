@@ -60,8 +60,10 @@ sections:
         text: The two city precedents are Baltimore's 2018 crude-terminal zoning ban and South Portland's 2014 Clear Skies bulk-loading ban. Neither is presented as a monitoring rule. South Coast AQMD Rule 1180 and California AB 617 are labeled adjacent or general context, not stand-alone terminal mandates.
       - status: new
         text: The section expressly disclaims legal advice and any conclusion about what South Portland may adopt. Home rule, preemption and a future major-substantive-rule vote are left to counsel. Check whether the two-paragraph scope statement is clear without sounding evasive.
-      - status: not in this round
-        text: Massachusetts, New York and New Jersey remain off the page as instructed. The memo now contains a second-pass section for those states, but the operator said a result would follow separately, so this build did not use it.
+      - status: new
+        text: The second-pass comparators are now included with the operator's narrower frame. Massachusetts controls tanks and loading points and requires modeled permit-time risk analysis; New York models maximum offsite concentration; New Jersey requires registration, control and testing on request. None requires a terminal fence-line monitor. The page says "Stricter on control is not stricter on measurement" and calls for an ordinance that does both.
+      - status: new
+        text: Copyeditor should check every comparator heading and sentence against that scope. The toolkit's existing Massachusetts control-technology and 13-times-stricter benzene-guideline lines were left untouched and were not extended into a monitoring claim.
   - title: Draft status
     href: press.html#content
     entries:
@@ -70,7 +72,6 @@ sections:
 
 deferred:
   - The named media contact. press.html still uses the volunteer inbox, and the named-spokesperson slot remains open.
-  - The three comparator states remain off the officials page as instructed. The memo now has second-pass entries for Massachusetts, New York and New Jersey, but this build did not use them; the operator's separate result is the release point.
   - The operator's brief names LD 1916, but the site's record contains LD 1915, LD 163 and LD 71, not LD 1916. No claim about LD 1916 is made anywhere on the site pending confirmation.
   - LD 163 dating needs one alignment. The persona pages now use the chaptered law's enacted-and-effective date, June 21, 2021; the legacy tank-farms page still says signed June 22, 2021. The legacy copy was not changed in this leg.
   - The duplicated four-asks block. The same asks appear by hand on index.html, tank-farms.html and dec-1-workshop.html; the shared-block guard only covers the homepage and tank farms.

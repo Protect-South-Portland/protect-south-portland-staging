@@ -100,6 +100,11 @@ EXTERNAL_ALLOWLIST = (
     "wgme.com",
     "mainepublic.org",
     "justice.gov",
+    # 2026-12-10 (persona rebuild): the residents page links the Northern New
+    # England Poison Center by name, the authority persona 07 names for a
+    # poisoning question or a symptom after an exposure. The number is also
+    # carried as a tel: link.
+    "nnepc.org",
     "cdc.gov",
     "maine.gov",
     "mainelegislature.org",
@@ -1034,11 +1039,11 @@ class _TopNavLinks(HTMLParser):
 
 def test_header_nav_pins_the_items(docs):
     """The header nav: six items plus the Act now pill, in this order —
-    Home, Our work, About, Share your story, Contact, For... .
+    Home, Our work, About, Share your story, Contact.
 
-    This pin has been rewritten twice, and it carries all four rulings, in
-    the order they were made, because the third reverses the first and the
-    fourth extends the fifth item into a menu:
+    This pin has been rewritten three times, and it carries all five rulings,
+    in the order they were made, because the third reverses the first, the
+    fourth adds an item, and the fifth removes it again:
 
     1. 2026-11-23 (`9474c5e`): the header was cut to five items because Act
        now, Get involved and Donate all read as the same call to action. That
@@ -1054,10 +1059,19 @@ def test_header_nav_pins_the_items(docs):
        instruction. The count held at five, so this was a swap of one item
        for another rather than a sixth entry.
     4. 2026-12-08 (operator ruling, relayed by lane thr_tf8zuywpur): a
-       persona-named "For..." entry joins the header, USM "Info For..." style,
+       persona-named "For..." entry joined the header, USM "Info For..." style,
        landing on for-residents.html, the campaign's most important reader;
-       the dropdown carries the three confirmed readers. The item is a real
-       sixth entry, not a swap, and the count moves to six.
+       the dropdown carried the three confirmed readers. The item was a real
+       sixth entry, not a swap, and the count moved to six.
+    5. 2026-12-10 (operator ruling after the staging review): the "For..."
+       entry came out. The operator's words were "the 'For..' is a lousy nav
+       menu item, and there's no narrative craft on the pages themselves."
+       The label stopped mid-phrase and its three children each repeated the
+       same preposition, so the menu read "For... / For residents / For press
+       / For officials." The audience fork is page content under the homepage
+       hero now, and the three pages stay reachable through it and through
+       their one-line cross-links. The count returns to six items plus the
+       pill, and this pin holds it so the removed item cannot drift back.
 
     The assertion stays exact on purpose: not a count, not a subset, not a
     membership test. A quiet seventh item, a reordering, or a renamed target
@@ -1069,10 +1083,12 @@ def test_header_nav_pins_the_items(docs):
     collector.feed(nav)
     assert collector.hrefs == [
         "index.html", "our-campaigns.html", "about.html",
-        "share-your-story.html", "contact.html", "for-residents.html",
-        "act-now.html",
+        "share-your-story.html", "contact.html", "act-now.html",
     ], collector.hrefs
     assert nav.count('class="nav-cta"') == 1, "one pill, the Act now link"
+    assert "for-residents.html" not in nav, (
+        "the persona fork is homepage content, not a nav item")
+    assert "press.html" not in nav and "for-officials.html" not in nav
     assert "toolkit.html" not in nav, "the toolkit page is not a nav item"
     assert "newsletter.html" not in nav, (
         "Newsletter left the header; the signup lives on its own page")
@@ -1401,10 +1417,12 @@ def test_row79_stamp_leaves_the_nav_alone(tmp_path, docs):
     after = open(os.path.join(tree, "index.html"), encoding="utf-8").read()
     assert nav_block(after) == nav_block(before), "the stamp must not touch the nav"
     header = header_block(after)
-    # 2026-12-08: the For... persona menu joined the header, so the count is
-    # seven top-level items (six links + the Act now pill) and ten submenu items
-    assert header.count("<li") == header_block(before).count("<li") == 18, (
-        "seven top-level items (six links + the Act now pill) and ten submenu items")
+    # 2026-12-10: the For... persona menu left the header, so the count is
+    # fourteen: six top-level items (Home, Our work, About, Share your story,
+    # Contact, the Act now pill) plus the eight submenu items under Our work.
+    assert header.count("<li") == header_block(before).count("<li") == 14, (
+        "six top-level items (five links + the Act now pill) and eight submenu "
+        "items")
     inner = header.index('<div class="masthead__inner">')
     stamp = header.index(f'class="{publish.STAMP_MARKER}"')
     assert stamp < inner, "the label sits above the logo/nav row, in the masthead"

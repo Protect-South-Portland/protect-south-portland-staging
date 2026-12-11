@@ -186,9 +186,12 @@ def test_prepare_renders_the_round_review_page(tmp_path):
     assert "staging-manifest.json" not in page
     # the round line is the page's first statement of what it is
     assert "rewritten every round" in page
-    # every section links the live staging URL, not a local path
-    assert ("https://staging.protectsouthportland.org/index.html#tank-farms"
-            in page)
+    # every section links the live staging URL, not a local path. The href is
+    # read from the round source, so a rewritten round cannot leave this
+    # assertion pointing at a page the round no longer names.
+    data = staging_serve.load_review_source(staging_serve.REVIEW_SOURCE)
+    first = data["sections"][0]["href"]
+    assert f"https://staging.protectsouthportland.org/{first}" in page
     assert 'class="status status--fixed"' in page
     assert 'class="status status--new"' in page
     assert "Not in this round" in page
@@ -220,7 +223,12 @@ def test_review_source_fails_loud_on_an_unknown_status(tmp_path):
 # Protect-South-Portland/staging-website-feedback on 2026-12-05. The suite
 # never calls the network: this constant is the round's claim, and the YAML
 # must cover every number in it.
-ROUND_CLAIMED_OPEN_ISSUES = frozenset({18, 19, 21, 22, 23, 25, 26, 28})
+#
+# 2026-12-11: this round answers the operator's staging-review rejection of
+# the December 8 persona round, which was given in thread and carried no
+# feedback issue number. The claim is therefore empty, and the second half of
+# the test still bites: the YAML may not name an issue outside it.
+ROUND_CLAIMED_OPEN_ISSUES = frozenset()
 
 
 @pytest.fixture(scope="module")

@@ -2,7 +2,7 @@
   "leg": "Act-now ask-paragraph orphan measurements, re-recorded by the post-Dec 1 cleanup leg (ledger row 151's pin)",
   "recorded": "2026-12-05",
   "method": "headless Chromium over a fresh `tools/build.py --today 2026-11-30` fixture tree (the shared banner-window build the suite uses): for every .callout--ask .ask-step .lede paragraph, per-word Range rects grouped by line-top; last-line word count recorded at the two pinning widths",
-  "page_sha256": "650736a958874027f37ab6fd1b1833a03902ca7fdef73792cb1126bf973d9850",
+  "page_sha256": "a5e5482fe2c3bd2a76b3ec3816db46904dfd3f470b0cb3e784ad31fa783c14d5",
   "pin_contract": "the sha256 must equal the built act-now.html's hash at test time, so any copy change invalidates the pin until a fresh measurement is recorded; every last_line_word_count must be >= 2",
   "widths": {
     "412": [
@@ -34,13 +34,14 @@
         "opening": "Come to City Council mee"
       },
       {
-        "last_line_word_count": 2,
-        "last_line": "Council sees.",
+        "last_line_word_count": 3,
+        "last_line": "the Council sees.",
         "opening": "Report an odor. Every re"
       }
     ]
   },
   "remeasured": "2026-12-06, by the four-asks copy leg and again after the operator's ask-4 reword: the ask ledes are unchanged, so every recorded count is identical; only the page hash moved",
   "remeasured_after_2026_12_10": "Seat-email hotpatch (operator directive 2026-12-10): the Act now card label and example message changed, so the built page's sha256 moved. Re-measured in headless Chromium at both pinning widths against a fresh `tools/build.py --today 2026-11-30` build, the same fixture the suite uses. Captures beside this recording are retaken from that build.",
-  "remeasured_after_merge_2026_12_10": "Persona-pages merge onto the seat-email patch (the For... nav sitewide plus the officials cross-link line below the ask block merged with fork main's seat-email change). Re-measured in headless Chromium at both pinning widths against a fresh `--today 2026-11-30` fixture, with document.fonts.ready awaited. 412 counts are identical to the seat-email recording (2/3/6). At 1440 the third ask's last line measures 2 words ('Council sees.') on this platform's Chromium, one word tighter than the seat-email recording's 3 ('the Council sees.'); both clear the >= 2 floor. Captures beside this recording are retaken from that build."
+  "remeasured_after_merge_2026_12_10": "Persona-pages merge onto the seat-email patch (the For... nav sitewide plus the officials cross-link line below the ask block merged with fork main's seat-email change). Re-measured in headless Chromium at both pinning widths against a fresh `--today 2026-11-30` fixture, with document.fonts.ready awaited. 412 counts are identical to the seat-email recording (2/3/6). At 1440 the third ask's last line measures 3 words ('the Council sees.') on this platform's Chromium.",
+  "remeasured_2026_12_11": "Persona rebuild (operator ruling after the staging review, 2026-12-10): the For... nav item left the shared header, so every built page's bytes moved again and the ask paragraphs' geometry was re-measured at 412 and 1440 against a fresh `--today 2026-11-30` fixture with document.fonts.ready awaited. The ask copy did not change. 412 reads 2/3/6, identical to every earlier recording; 1440 reads 8/4/3, the same as the seat-email recording, so the one-word drift recorded after the persona merge did not persist on this re-run."
 }

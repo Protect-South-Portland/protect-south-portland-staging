@@ -9,125 +9,68 @@
 # entry carries a status of fixed, new, or not in this round; issue is the
 # staging-website-feedback number the entry answers, when there is one.
 
-round: The staging round review for December 6, 2026, extended on December 8 with the persona pages and the For... menu. Rewritten every round.
+round: The staging round review for December 11, 2026. The three persona pages are rebuilt as prose after the operator rejected the December 8 round, and the audience fork moved from the nav to the homepage. The copy is agent-drafted and awaiting copyeditor review. Rewritten every round.
 
 sections:
-  - title: Act now
-    href: act-now.html#content
+  - title: Homepage audience fork
+    href: index.html#start-here
     entries:
       - status: fixed
-        text: The four asks are now the campaign's four, as spoken at the Dec. 1 workshop. Stop the emissions, communicate the risks, account for the harm, give us a seat at the table.
-      - status: fixed
-        text: The four Dec. 1 process steps sit inside the first two asks instead of standing in for all four.
-      - status: fixed
-        issue: 22
-        text: The ask is the campaign's four, and the ready-to-send message carries the same four, paragraph by paragraph.
-      - status: fixed
-        issue: 25
-        text: The Council list says Coleman serves through Dec. 6 and Clancy is seated Dec. 7, with the general address until hers is posted.
+        text: The "For..." item left the top nav, which is back to six items plus the Act now pill. The label stopped mid-phrase and its children repeated the same preposition, so the menu read as a fragment.
       - status: new
-        issue: 26
-        text: Report an odor is a step in the ask, with its own button.
+        text: A three-way fork now sits under the hero as page content. The reader it serves is someone who arrived with no context and does not yet know which of the three they are. The success criterion is that the heading names them and the line under it gives them a reason to click, so nobody has to guess.
       - status: new
-        issue: 28
-        text: A Watch the meetings card opens the new videos page.
-  - title: Homepage
-    href: index.html#tank-farms
-    entries:
-      - status: fixed
-        issue: 18
-        text: The Dec. 1 banner names the outcome and a Details link, then hides itself after its end date.
-      - status: fixed
-        issue: 22
-        text: The callout sub-list carries the same four asks, word for word.
-      - status: fixed
-        issue: 23
-        text: The benzene line says six South Portland terminals in a statewide eleven, with the 4.5x reading named.
-      - status: new
-        issue: 26
-        text: A Report an odor button sits beside Act now in the hero.
-  - title: Tank farms
-    href: tank-farms.html#where-things-stand
-    entries:
-      - status: fixed
-        issue: 22
-        text: Where things stand is dated December 2026 and leads with the ordinance direction. The action band carries the same four asks, word for word.
-      - status: fixed
-        issue: 23
-        text: The benzene line names six South Portland terminals and the 4.5x local reading.
-      - status: fixed
-        issue: 21
-        text: Media coverage runs to Dec. 5 and splits campaign coverage from the record of the issue.
-      - status: fixed
-        text: The page says no next workshop has been announced and asks for the four asks, not the four next steps.
-  - title: Dec. 1 outcome page
-    href: dec-1-workshop.html#the-record
-    entries:
-      - status: fixed
-        issue: 19
-        text: The page reads as an outcome, with what Council directed, what it left open, and who spoke.
-      - status: fixed
-        issue: 19
-        text: What we ask for now carries the same four asks, word for word, and says neighbors brought them to the workshop.
-      - status: fixed
-        issue: 19
-        text: The recording is linked, with public comment at 1:34:25.
-      - status: fixed
-        issue: 19
-        text: The monitoring commitments and the state's next move are named.
-  - title: Videos
-    href: videos.html
-    entries:
-      - status: new
-        issue: 28
-        text: A new page lists recent Council and workshop recordings newest first.
-      - status: new
-        issue: 28
-        text: The Dec. 1 meeting embeds, with a jump to the tank farms public comment.
-  - title: Share your story
-    href: share-your-story.html
-    entries:
-      - status: fixed
-        text: The Dec. 1 ask is past tense and the archive invitation stays open.
-      - status: fixed
-        text: The page says the recordings will be shared with decision-makers and the public.
-      - status: not in this round
-        text: The collected recordings themselves are not published yet.
-
+        text: Editorial eye wanted on the three card headings and their one-line reasons. Check that "Residents living near the tanks", "Reporters and editors" and "Councilors, legislators and their staff" are the plainest self-selection labels we have, and that "Start with tonight", "Open the press package" and "Go to the record" say what the next page gives them.
   - title: For residents
     href: for-residents.html#content
     entries:
       - status: new
-        text: A new residents page joins under the For... menu, in the persona-07 order: the acknowledgment sentence, then the report-it action, then the fence-line findings, then a person.
+        text: This page serves persona 07, the reader who is smelling it tonight, probably on a phone at 9pm. The success criterion is that they reach the report path without scrolling past anything, and that they leave knowing whether this is a form or a 911 call.
+      - status: fixed
+        text: The order is now acknowledgment, then the action, then the caveat once, then the depth behind links. The four cards are gone. The report path is written out on the page, with both tools linked directly, and the findings links sit below the caveat.
       - status: new
-        text: It links the existing report-an-odor, tank-farms, dec-1-workshop and contact pages. It invents no health guidance and carries the city's own call-911 threshold from its odor form.
+        text: Editorial eye wanted on the acknowledgment sentence, "It smells, it has smelled for years, and you are not imagining it." It is one sentence on purpose, and it should stay one. Check that the caveat reads as one paragraph, not a block, and that the city's 911 wording still matches its own form.
       - status: new
-        text: Report an odor and Share your story each gain a one-line pointer to the residents page, so a reader in it today reaches it from the tools they already use.
-  - title: For press
+        text: Editorial eye also wanted on "One report is a complaint; a season of reports is a record, and the record is what the city and the state can look at." It is the sentence that argues for reporting every time. Does it promise more than the city does?
+      - status: new
+        text: The page carries only report paths and agency links, per the outside-sources ruling. It names no outside document, and it asks the reader for nothing. Keep it that way.
+  - title: Press package
     href: press.html#content
     entries:
       - status: new
-        text: press.html stops redirecting to Act now and becomes the press persona page, which answers ledger #20's press-kit ask.
+        text: This page serves persona 04, a reporter or editor on deadline. The success criterion is that they leave with a number, a source and a quote, and never email for the basics.
+      - status: fixed
+        text: The page is a package now, not an index. Five figures sit on the page with their sources named in the same item, each linking the document behind it. A blockquote paragraph is written to be lifted whole. The media contact, the honest gap list and the link to the coverage list are below it.
       - status: new
-        text: The media contact is the volunteer inbox, protectsouthportland@gmail.com. The named-spokesperson slot is still open and the page says so instead of inventing a name.
+        text: Editorial eye wanted on every figure. Each one must read as the campaign's own claim, already on the campaign page or the Dec. 1 record, with no new arithmetic and no rounded-up claim. Check the attributions, especially "Maine CDC treats an increase of 10 cancers per million people as the acceptable cancer risk", which the site states but does not link to a Maine CDC page.
       - status: new
-        text: The page names what is not published yet, the neighbors' spoken archive and a chart-ready dataset, rather than implying either exists.
+        text: Hardest editorial call on the round is the quote's opening sentence, "The numbers are no longer in dispute." It is the campaign speaking, and it is the line a hostile reader will test first. Say if it overclaims, and say what it should be instead.
       - status: new
-        text: Tank farms gains one line in its media coverage area pointing deadline writers at the press page.
-  - title: For officials
+        text: Check "What is not published yet" for tone. It has to read as candor to a reporter, not as an apology or a promise.
+  - title: Officials record
     href: for-officials.html#content
     entries:
       - status: new
-        text: A new page gathers the record under its own name for councilors, legislators and their staff, in persona 03's two-click spirit.
+        text: This page serves persona 03, a councilor, legislator or staffer hunting one specific document. The success criterion is two clicks to the document, with no campaign argument in front of it.
+      - status: fixed
+        text: The card index is gone. The page opens with three plain sentences, then groups the record by what the reader is looking for, under the documents' own names: DEP findings and monitoring, the campaign's submission, community comments, the EPA action and the 2019 court case, the Dec. 1 direction, and the toolkit chapters. Every link opens a document, a city page, or a section that exists.
       - status: new
-        text: Act now and the campaign page each gain a one-line pointer to it.
+        text: Editorial eye wanted on the three-sentence frame and on the group headings. Do they name what a staffer would search for? Is any document title ambiguous enough that they would open the wrong one?
       - status: new
-        text: The For... menu joins the nav sitewide, listing For residents, For press and For officials. The anti-persona (industry) stays uncourted and the internal editor persona stays out of the menu.
+        text: Check the attributions on the court records. The consent decree is the 2019 Global Partners case and the complaint is the Sprague matter; nothing on this page may imply a company chain the DEP license records do not show.
+      - status: not in this round
+        text: A chart-ready dataset and the neighbors' spoken-story archive are still not published. The press page names both as gaps rather than implying either exists, and this round did not create them.
+  - title: Draft status
+    href: press.html#content
+    entries:
+      - status: new
+        text: The copy on all three persona pages and the homepage fork is an agent draft awaiting copyeditor review. It is on staging to be edited, not approved. Nothing here should be read as signed-off campaign voice, and the pages ship to production only after a copyeditor has passed them and the release gate has run.
 
 deferred:
-  - The named media contact. press.html now answers the press-kit ask with the volunteer inbox; the named-spokesperson slot is still open.
-  - The duplicated action block. The same four asks are hand-copied on four pages, and the guard holds the homepage and tank farms copies together.
+  - The named media contact. press.html still answers the press-kit ask with the volunteer inbox; the named-spokesperson slot is still open.
+  - The duplicated action block. The same four asks are hand-copied on the homepage, tank farms and the Dec. 1 record, and the guard holds only the homepage and tank farms copies together.
+  - The neighbors' spoken-story archive and a chart-ready dataset. Both are named on the press page as not published yet.
 
 how_to_reply:
-  - Reply once in chat with ship it, or name the page and what is wrong.
+  - Reply once in chat with ship it, or name the page and the sentence that is wrong.
   - No issue or PR needs opening or reading.

@@ -18,11 +18,15 @@ The ruling that replaced it:
 - each persona page is prose with a spine, written to its own success
   criterion from docs/personas/website/ (04 press, 03 officials, 07
   residents). Those criteria are these tests' acceptance targets:
-  - press: the reader leaves with a number, a source and a quote;
+  - press: the reader leaves with a number, a source and a quote, and never
+    emails for the basics. The page opens with the story; the figures sit
+    inside it and in a checking list below, not in front of it;
   - officials: the specific item in one or two clicks, with no campaign
-    rhetoric in front of the permit;
+    rhetoric in front of the permit. Every section says what the document
+    establishes before it links the document;
   - residents: the report path first, acknowledgment as one sentence, the
-    caveat once, the depth behind links.
+    caveat once, the depth behind links, and no length added for a resident
+    who is reading it at 9pm.
 
 The four serving pages keep their one-line cross-links. They matter more now
 that the nav no longer carries the pages.
@@ -175,10 +179,27 @@ def figures_of(page):
     return re.findall(r"<li>(.*?)</li>", page[list_start:list_end], re.S)
 
 
+def test_press_page_opens_with_the_story(docs):
+    """Persona 04's worry is being wrong on the first call, or being handed
+    something that needs a second one. A fact sheet under a heading does not
+    answer that; the story does. At least 150 words of prose run before any
+    list, so a reporter reads what happened before meeting an inventory."""
+    page = main_of(read(docs, "press.html"))
+    before_list = page.split("<ul", 1)[0].split("<ol", 1)[0]
+    words = text_of(before_list).split()
+    assert len(words) >= 150, (
+        f"{len(words)} words of prose before the first list; the story must "
+        "come first")
+    body = text_of(page)
+    for beat in ("has lived beside these tanks", "The readings are the story",
+                 "The record behind that data", "asking the Council"):
+        assert beat in body, beat
+
+
 def test_press_page_carries_sourced_figures(docs):
-    """Persona 04: they leave with a number, a source and a quote. Four to
-    six figures, each with a source named in the item and a link to it. No
-    bare number without a source, and no padding to a round six."""
+    """The checking reference under the story. Four to six figures, and each
+    one sits inside a sentence that names its source and links the document,
+    so a reporter can verify a number without emailing for it."""
     page = main_of(read(docs, "press.html"))
     figures = figures_of(page)
     assert 4 <= len(figures) <= 6, f"{len(figures)} figures"
@@ -189,9 +210,17 @@ def test_press_page_carries_sourced_figures(docs):
     for figure in figures:
         text = text_of(figure)
         assert number_word.search(text), f"figure carries no number: {text}"
-        assert any(source in text for source in sources), (
-            f"figure names no source: {text}")
         assert "<a href=" in figure, f"figure links no document: {text}"
+        # the number and its source share a sentence, or the source is the
+        # sentence immediately after it: either way, the source is named where
+        # the figure is stated, not floating in a caption
+        sentences = re.split(r"(?<=[.!?]) ", text)
+        sourced = any(
+            number_word.search(sentence)
+            and any(source in " ".join(sentences[i:i + 2])
+                    for source in sources)
+            for i, sentence in enumerate(sentences))
+        assert sourced, f"figure names no source with its number: {text}"
 
 
 def test_press_page_figures_match_the_site_record(docs):
@@ -200,7 +229,9 @@ def test_press_page_figures_match_the_site_record(docs):
     claim, and a press page may not carry one."""
     record = text_of(read(docs, "tank-farms.html") + read(docs, "dec-1-workshop.html"))
     record = record.lower().replace("\u2019", "'")
-    for claim in ("ten of maine's eleven petroleum terminals",
+    for claim in ("120 large petroleum tanks", "six major oil companies",
+                  "at least 7 years",
+                  "ten of maine's eleven petroleum terminals",
                   "four and a half times",
                   "$40,000",
                   "$150,000",
@@ -254,6 +285,11 @@ def test_officials_page_leads_with_the_document_not_rhetoric(docs):
 
 
 def test_officials_page_carries_the_six_record_groups(docs):
+    """Each group states what the document establishes before it links the
+    document. An inventory answers "the document exists" and nothing else;
+    persona 03 is judging whether this group has its facts assembled, so the
+    prose has to carry the finding, and it has to carry it as a finding
+    rather than an argument."""
     page = main_of(read(docs, "for-officials.html"))
     for anchor, label in (
         ("dep-findings", "DEP findings and monitoring"),
@@ -265,10 +301,16 @@ def test_officials_page_carries_the_six_record_groups(docs):
     ):
         assert f'id="{anchor}"' in page, anchor
         assert label in page, label
-        # each group is a list of links, not a description of a list
         start = page.index(f'id="{anchor}"')
         end = page.index("<h2", start + 1) if "<h2" in page[start + 1:] else len(page)
         grp = page[start:end]
+        # the list comes second: a paragraph of substance sits before it
+        assert "<p>" in grp, f"{anchor} opens with a list and no finding"
+        preface = grp[grp.index("<p>"):grp.index("</p>")]
+        assert len(text_of(preface).split()) >= 25, (
+            f"{anchor}: the frame is a label, not a finding")
+        assert grp.index("</p>") < grp.index("<ul>"), (
+            f"{anchor}: the paragraph must come before the list")
         assert grp.count("<a href=") >= 1, f"{anchor} carries no document link"
 
 

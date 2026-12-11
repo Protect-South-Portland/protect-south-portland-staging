@@ -27,22 +27,26 @@ sections:
       - status: new
         text: This page serves persona 07, the reader who is smelling it tonight, probably on a phone at 9pm. The success criterion is that they reach the report path without scrolling past anything, and that they leave knowing whether this is a form or a 911 call.
       - status: fixed
-        text: The order is now acknowledgment, then the action, then the caveat once, then the depth behind links. The four cards are gone. The report path is written out on the page, with both tools linked directly, and the findings links sit below the caveat.
+        text: The order is acknowledgment, then the action, then the caveat once, then the depth behind links. The four cards are gone. The report path is written out on the page, with both tools linked directly, and the findings links sit below the caveat.
       - status: new
         text: Editorial eye wanted on the acknowledgment sentence, "It smells, it has smelled for years, and you are not imagining it." It is one sentence on purpose, and it should stay one. Check that the caveat reads as one paragraph, not a block, and that the city's 911 wording still matches its own form.
       - status: new
-        text: Editorial eye also wanted on "One report is a complaint; a season of reports is a record, and the record is what the city and the state can look at." It is the sentence that argues for reporting every time. Does it promise more than the city does?
+        text: Editorial eye also wanted on "You may have stopped reporting because nothing seemed to change. Report anyway." It names the reader's own reason for giving up before it asks for anything, and it is the sentence the rest of the page depends on.
+      - status: new
+        text: The tail is one section now, "If you want more", with the record, the agency guidance and the inbox reading as continuous prose instead of three stacked blocks. Check that it still reads as one piece of writing and that it did not get longer.
       - status: new
         text: The page carries only report paths and agency links, per the outside-sources ruling. It names no outside document, and it asks the reader for nothing. Keep it that way.
   - title: Press package
     href: press.html#content
     entries:
       - status: new
-        text: This page serves persona 04, a reporter or editor on deadline. The success criterion is that they leave with a number, a source and a quote, and never email for the basics.
+        text: This page serves persona 04, a reporter or editor on deadline whose worry is being wrong on the first call or being handed something that needs a second one. The success criterion is that the story answers their question in one read, every number in it is checkable on the page, and nothing requires an email to verify.
       - status: fixed
-        text: The page is a package now, not an index. Five figures sit on the page with their sources named in the same item, each linking the document behind it. A blockquote paragraph is written to be lifted whole. The media contact, the honest gap list and the link to the coverage list are below it.
+        text: The page opens with the story, four paragraphs and about 330 words: what the tanks are, what the state's own monitors found, how the city got here, and what the campaign asks for and why. The five figures now live inside those sentences. The sourced list follows the story as the checking reference, then the quotable paragraph, the media contact and the honest gap list.
       - status: new
-        text: Editorial eye wanted on every figure. Each one must read as the campaign's own claim, already on the campaign page or the Dec. 1 record, with no new arithmetic and no rounded-up claim. Check the attributions, especially "Maine CDC treats an increase of 10 cancers per million people as the acceptable cancer risk", which the site states but does not link to a Maine CDC page.
+        text: Editorial eye wanted on the four narrative paragraphs as a single piece of writing, especially the turn from the monitors to the Council. The test is whether a reporter who reads only those four paragraphs could file a correct short story without opening another tab.
+      - status: new
+        text: Editorial eye wanted on every figure again, now that the figures are load-bearing sentences rather than list items. Each must read as the campaign's own claim, already on the campaign page or the Dec. 1 record, with no new arithmetic and no rounded-up claim.
       - status: new
         text: Hardest editorial call on the round is the quote's opening sentence, "The numbers are no longer in dispute." It is the campaign speaking, and it is the line a hostile reader will test first. Say if it overclaims, and say what it should be instead.
       - status: new
@@ -51,11 +55,11 @@ sections:
     href: for-officials.html#content
     entries:
       - status: new
-        text: This page serves persona 03, a councilor, legislator or staffer hunting one specific document. The success criterion is two clicks to the document, with no campaign argument in front of it.
+        text: This page serves persona 03, a councilor, legislator or staffer hunting one specific document under time pressure. The success criterion is two clicks to the document, with no campaign argument in front of it, and enough plain fact to show that this group has its record assembled.
       - status: fixed
-        text: The card index is gone. The page opens with three plain sentences, then groups the record by what the reader is looking for, under the documents' own names: DEP findings and monitoring, the campaign's submission, community comments, the EPA action and the 2019 court case, the Dec. 1 direction, and the toolkit chapters. Every link opens a document, a city page, or a section that exists.
+        text: The card index is gone. The page opens with a short frame, then six groups under the documents' own names: DEP findings and monitoring, the campaign's submission, community comments, the EPA action and the 2019 court case, the Dec. 1 direction, and the toolkit chapters. Each group states what the material establishes in two or three sentences, then lists the documents. Every link opens a document, a city page, or a section that exists.
       - status: new
-        text: Editorial eye wanted on the three-sentence frame and on the group headings. Do they name what a staffer would search for? Is any document title ambiguous enough that they would open the wrong one?
+        text: Editorial eye wanted on the framing sentences in each group. They must state findings, not argue them. Read them as a staffer who will repeat one of these sentences to a councilor and be asked for the source.
       - status: new
         text: Check the attributions on the court records. The consent decree is the 2019 Global Partners case and the complaint is the Sprague matter; nothing on this page may imply a company chain the DEP license records do not show.
       - status: not in this round

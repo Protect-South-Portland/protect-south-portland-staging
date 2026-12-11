@@ -9,7 +9,7 @@
 # entry carries a status of fixed, new, or not in this round; issue is the
 # staging-website-feedback number the entry answers, when there is one.
 
-round: The staging round review for December 11, 2026. The three persona pages keep the claims, citations, links, dates and section order from the fact-checked rounds. This round rebuilt the prose after the operator rejected the voice as agent-shaped and named the website-copy-editing skill the house editor: no page-about-page sentences, no signposts, positive statements in place of not-X-but-Y, short sentences, and lines a volunteer can say at a microphone. Copy is still an agent draft awaiting copyeditor review. Rewritten every round.
+round: The staging round review for December 11, 2026. The three persona pages keep the claims, citations, links, dates and section order from the fact-checked rounds. This round rebuilt the prose after the operator rejected the voice as agent-shaped and named the website-copy-editing skill the house editor: no page-about-page sentences, no signposts, positive statements in place of not-X-but-Y, short sentences, and lines a volunteer can say at a microphone. A read-aloud correction pass then fixed one factual error (the 2023 resolve was called a statute carrying the monitoring duty), unquoted the toolkit's caution for the residents page, corrected the two-city heading to what the ordinances actually banned, cut two self-describing sentences, and reduced the June 21, 2021 effective date to one mention in the LD 163 bullet. Copy is still an agent draft awaiting copyeditor review. Rewritten every round.
 
 sections:
   - title: Homepage audience fork
@@ -32,6 +32,8 @@ sections:
         text: The worried answer keeps the agency numbers, the toxicologist's 1-to-14-day scope, and the toolkit's "not acutely dangerous" is not the same as "safe" caution in the same breath. What the monitors cannot say is stated positively, about your child tonight and one address.
       - status: new
         text: "Safe" no longer opens with "Not by shutting your windows and waiting" and no longer ends on "The collective route is the point." It opens with joining, gives the report-every-time step, and asks for email, councilors and green shirts. Copyeditor should check the close reads as an invitation rather than a command.
+      - status: fixed
+        text: Correction pass: the toolkit's caution no longer names an internal document to a stranger. It is the page's own unquoted sentence, "Not being acutely dangerous is not the same as being safe", right after the toxicologist's 1-to-14-day scope.
   - title: Press
     href: press.html#content
     entries:
@@ -43,17 +45,21 @@ sections:
         text: The quotable paragraph keeps the approved opener "The state has now measured the air, and the measurement is public." and replaces "the strongest controls the city can legally set" with the strictest limits the city's lawyers can defend. Copyeditor should read it aloud as a microphone check.
       - status: new
         text: The HEM-3 entry remains the one campaign-material label. The contact, gaps and coverage sections state the volunteer inbox, the named-spokesperson vacancy and the unpublished spoken-story archive plainly, with the "we would rather say so" postures removed.
+      - status: fixed
+        text: Correction pass: the lede ends at "without taking the campaign's word for anything." The second sentence, "Each entry below names its document and points inside it," described the list, and the list does that work on its own.
   - title: Officials
     href: for-officials.html#content
     entries:
       - status: new
-        text: Voice pass. The lede opens on the hearing follow-up question instead of telling readers what they came for. Section order, h1, anchors and every citation are unchanged. Grade 8.1, zero audit violations.
+        text: Voice pass. The lede opens on what the page holds, four asks from residents, the agency record behind each one, and the laws other governments passed to do the same work. Section order, h1, anchors and every citation are unchanged. Grade 8.1, zero audit violations.
+      - status: fixed
+        text: Correction pass: the statutes paragraph now says one statute carries the monitoring duty, and Resolve 2023 carried the implementing rule through legislative review, instead of calling both instruments statutes that carry the duty; "do the political work for you" is gone. The June 21, 2021 effective date appears once, in the LD 163 bullet, and the prose says the Legislature passed the statute in 2021.
       - status: fixed
         text: The asks stay four, with the pinned ask names; the fourth is now "A seat at the table" so the bold line stays a phrase, not a sentence. The community section keeps Perkins, Byun, the odor form, Smell My City, the Oct. 15 meeting and the coalition of 12.
       - status: new
         text: The hearing sentence is the quotable DEP line, ending its paragraph so it can be read whole. The evidence list and the two Maine statutes keep their dates and links; LD 163 is enacted in 2021 and took effect June 21, 2021.
       - status: new
-        text: Section three keeps Maine's duty and rule, then "Two cities banned land use" (Baltimore 18-110 and the Clear Skies ordinance, neither requires a monitor), then the three-state control and permit-review block, then refinery context. The close is now "Maine measures the fence line. Massachusetts and New Jersey control the tanks. The ordinance should do both. The city can copy both pieces." No stricter-than-Maine ranking appears anywhere.
+        text: Section three keeps Maine's duty and rule, then "Two cities banned crude oil uses in zoning" (Baltimore 18-110 and the Clear Skies ordinance; both banned listed uses in their zoning codes, and neither requires a monitor), then the three-state control and permit-review block, then refinery context. The close is now "Maine measures the fence line. Massachusetts and New Jersey control the tanks. The ordinance should do both. The city can copy both pieces." No stricter-than-Maine ranking appears anywhere.
       - status: new
         text: The legal boundary is three sentences at the end, not a running disclaimer: the counsel questions, drafting references not legal advice, and settle the wording with the city attorney. The signposts ("the sequence matters", "the drafting point is concrete") and the page's self-descriptions are gone; the quoted page-98 DEP line and the statute-to-rule difference carry that paragraph now.
       - status: new

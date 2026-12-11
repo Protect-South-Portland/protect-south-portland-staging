@@ -268,9 +268,10 @@ def test_residents_page_is_honest_about_what_monitoring_cannot_say(docs):
     assert "four and a half times" in worried
     assert "state toxicologist" in worried
     assert "1-to-14-day window" in worried
-    assert "not acutely dangerous" in worried
+    assert "not being acutely dangerous" in worried.lower()
+    assert "toolkit" not in worried.lower()
     assert not any(x in worried for x in ("DEP has said short-term",
-                                          "not its concern here"))
+                                          "not its concern here",))
     assert "your doctor" in worried
     assert "1-800-222-1222" in worried
     assert "call 911" in worried
@@ -459,6 +460,11 @@ def test_officials_defense_section_is_agency_dated_and_documented(docs):
     body = text_of(section)
     assert "Oct. 6, 2026" in body
     assert "LD 163" in body and "LD 71" in body and "LD 1915" in body
+    # one statute carries the duty; the resolve carried its rule through review
+    assert "One Maine statute carries the monitoring duty" in body
+    for gone in ("Two Maine statutes", "do the political work",
+                 "took effect June 21, 2021", "enacted in 2021 and"):
+        assert gone not in body, gone
 
 
 def test_officials_other_jurisdictions_is_sourced_and_bounded(docs):
@@ -508,10 +514,13 @@ def test_officials_other_jurisdictions_is_sourced_and_bounded(docs):
     assert "stricter than maine" not in text.lower()
     assert "Control and permit-time review in three states" in text
     # the comparators sit between the city instruments and adjacent context
-    city = section.index("Two cities banned land use")
+    city = section.index("Two cities banned crude oil uses in zoning")
     comparators = section.index("Control and permit-time review in three states")
     adjacent = section.index("Refinery rules and community programs")
     assert city < comparators < adjacent
+    # neither city banned "land use"; both banned listed uses in zoning
+    assert "banned land use" not in text
+    assert "land-use prohibitions" not in text
     # scope limits: no home-rule conclusion, no invented third city
     assert "not legal advice" in text
     assert "questions for counsel" in text
@@ -561,7 +570,8 @@ def test_persona_pages_carry_no_voice_tells(docs):
                      "the sequence matters", "you came for three things",
                      "nothing here", "we would rather", "the useful claim",
                      "the drafting point", "strongest independent",
-                     "it is not a novel", "\u2014", "\u2013"):
+                     "it is not a novel", "\u2014", "\u2013",
+                     "easy to open and hard to survive"):
             assert tell not in text, (name, tell)
 
 

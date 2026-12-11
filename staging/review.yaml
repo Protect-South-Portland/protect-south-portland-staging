@@ -52,8 +52,16 @@ sections:
         text: What the community wants covers the four asks and who asked for what: public comment on Dec. 1 naming Lucy Perkins and Chelsea Byun, the city odor form and Smell My City record, Oct. 15 meeting questions, and campaign-reported testimony near Global. The ENR submission and Falatko and Mikulka comments stay under their names. Check that campaign-reported testimony is not presented as an agency record.
       - status: new
         text: Backing it up names each finding, issuer and date: DEP Oct. 6, 2026, DEP Sept. 2026, the city's Dec. 1 direction, DOJ 2019 and Sprague 2020, and DEP's Jan. 2021 LD 1915 report. The state history proceeds through LD 163 (June 22, 2021) and LD 71 (May 2023). The section includes one sentence a councilor can quote and the exact documents behind it.
+      - status: new
+        text: What other places have done is now the sourced third section, not an empty placeholder. It distinguishes direct terminal instruments from adjacent refinery and community programs, and puts the citation to each instrument on the page.
+      - status: new
+        text: The Maine sequence is explicit: DEP's January 2021 LD 1915 report says on page 98 "The Department does not recommend fenceline monitoring at this time"; the Legislature enacted the monitoring statute on June 21, 2021; Chapter 171 then turned "continuous emission monitoring" into 14-day passive sampling reported quarterly. Copyeditor should check that this reads as the drafting lesson it is, not as an attack on DEP.
+      - status: new
+        text: The two city precedents are Baltimore's 2018 crude-terminal zoning ban and South Portland's 2014 Clear Skies bulk-loading ban. Neither is presented as a monitoring rule. South Coast AQMD Rule 1180 and California AB 617 are labeled adjacent or general context, not stand-alone terminal mandates.
+      - status: new
+        text: The section expressly disclaims legal advice and any conclusion about what South Portland may adopt. Home rule, preemption and a future major-substantive-rule vote are left to counsel. Check whether the two-paragraph scope statement is clear without sounding evasive.
       - status: not in this round
-        text: The other-jurisdictions section is deliberately empty. A parallel research thread will supply instrument, date and citation. No jurisdiction or instrument appears without its own citation, and no invented comparisons were added to fill the space.
+        text: Massachusetts, New York and New Jersey remain off the page as instructed. The memo now contains a second-pass section for those states, but the operator said a result would follow separately, so this build did not use it.
   - title: Draft status
     href: press.html#content
     entries:
@@ -62,8 +70,9 @@ sections:
 
 deferred:
   - The named media contact. press.html still uses the volunteer inbox, and the named-spokesperson slot remains open.
-  - The other-jurisdictions research. No legislative precedent joins for-officials.html until a sourced list carries jurisdiction, instrument, date and citation.
+  - The three comparator states remain off the officials page as instructed. The memo now has second-pass entries for Massachusetts, New York and New Jersey, but this build did not use them; the operator's separate result is the release point.
   - The operator's brief names LD 1916, but the site's record contains LD 1915, LD 163 and LD 71, not LD 1916. No claim about LD 1916 is made anywhere on the site pending confirmation.
+  - LD 163 dating needs one alignment. The persona pages now use the chaptered law's enacted-and-effective date, June 21, 2021; the legacy tank-farms page still says signed June 22, 2021. The legacy copy was not changed in this leg.
   - The duplicated four-asks block. The same asks appear by hand on index.html, tank-farms.html and dec-1-workshop.html; the shared-block guard only covers the homepage and tank farms.
   - The neighbors' spoken-story archive and chart-ready dataset. Both remain named on press.html as not published yet.
 

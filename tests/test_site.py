@@ -108,6 +108,14 @@ EXTERNAL_ALLOWLIST = (
     "cdc.gov",
     "maine.gov",
     "mainelegislature.org",
+    # 2026-12-11 (officials precedents): the chaptered Maine law, the
+    # Secretary of State rule text, Baltimore's council and code records, the
+    # South Coast district rulebook and CARB's AB 617 program page. These are
+    # the primary instruments behind the third officials section.
+    "legistar.com",
+    "codes.baltimorecity.gov",
+    "aqmd.gov",
+    "arb.ca.gov",
     "legiscan.com",
     "bostonglobe.com",
     "dropbox.com",

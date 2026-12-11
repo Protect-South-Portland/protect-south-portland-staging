@@ -9,76 +9,67 @@
 # entry carries a status of fixed, new, or not in this round; issue is the
 # staging-website-feedback number the entry answers, when there is one.
 
-round: The staging round review for December 11, 2026. The three persona pages are rebuilt around the operator's own questions: reporting every odor, then "Am I alone in being worried?", "How worried should I be?", and "How do I keep myself and my family safe?"; a public-record reading guide for press; and "What the community wants? How can I back it up in public and politically? What other legislative examples exist?" for officials. The copy is an agent draft awaiting copyeditor review. Rewritten every round.
+round: The staging round review for December 11, 2026. The three persona pages keep the claims, citations, links, dates and section order from the fact-checked rounds. This round rebuilt the prose after the operator rejected the voice as agent-shaped and named the website-copy-editing skill the house editor: no page-about-page sentences, no signposts, positive statements in place of not-X-but-Y, short sentences, and lines a volunteer can say at a microphone. Copy is still an agent draft awaiting copyeditor review. Rewritten every round.
 
 sections:
   - title: Homepage audience fork
     href: index.html#start-here
     entries:
+      - status: not in this round
+        text: The homepage fork is untouched this round; another branch owns it. The entries below describe last round's state.
       - status: fixed
         text: The top nav is back to six items plus the Act now pill. The three reader entries live on the homepage, with the reader named first and a reason to click.
-      - status: new
-        text: Editorial eye wanted on labels and link lines for a reader arriving with no context. Each entry names its reader first and gives one reason to click.
   - title: Residents
     href: for-residents.html#content
     entries:
       - status: new
-        text: Reader: someone smelling the tanks tonight, likely on a phone at 9pm. The page now answers three operator questions, in order: "Am I alone in being worried about this?", "How worried should I be?", and "How do I keep myself and my family safe?"
+        text: Voice pass. The page opens on the smell and the night, gives one reporting instruction with both channels, then answers the three operator questions in order and ends on joining. Grade 6.6, zero audit violations.
       - status: fixed
-        text: The report path comes before the three questions. The two channels are written out and linked: the city's odor form and Smell My City. The why is report every time, not only the worst time.
+        text: The two reporting channels keep their links, and the city-to-DEP sharing claim stays attached to the city's own form text in both places it appears. "One report is a complaint. A season of reports is a record" replaces the double instruction chain.
       - status: new
-        text: "Alone" is answered with evidence, not comfort: the city's publicly shared reports, Smell My City's real-time peer reports, and the Maine DEP's Oct. 6, 2026 monitoring summary. Check that "state's own monitors confirmed" accurately connects the records rather than implying the monitors prove who smelled it on a given night.
+        text: The medical limits are one plain sentence set where they matter: doctor, Poison Center at 1-800-222-1222, and the city form's own no-immediate-danger line plus its verbatim 911 line. The old "This page is not health advice" announcement is gone; the advice stays.
       - status: new
-        text: "How worried" gives the agency number, 4.5 times the long-term guideline at South Portland Terminal, and says what monitoring does not settle for a specific family or address. The short-term line is now the state toxicologist's scope: officials are not concerned about short-term exposures in the 1-to-14-day window, followed in the same breath by "not acutely dangerous" is not the same as "safe". The health caveat appears once, with doctor, Poison Center and the city's own 911 threshold.
+        text: The worried answer keeps the agency numbers, the toxicologist's 1-to-14-day scope, and the toolkit's "not acutely dangerous" is not the same as "safe" caution in the same breath. What the monitors cannot say is stated positively, about your child tonight and one address.
       - status: new
-        text: "Safe" opens with "Not by shutting your windows and waiting." It ends on collective action: report every time, email a volunteer, contact councilors, wear green to meetings. No stay-indoors advice remains. Copyeditor should decide whether "Not by shutting your windows and waiting" is too glib beside the medical caveat.
+        text: "Safe" no longer opens with "Not by shutting your windows and waiting" and no longer ends on "The collective route is the point." It opens with joining, gives the report-every-time step, and asks for email, councilors and green shirts. Copyeditor should check the close reads as an invitation rather than a command.
   - title: Press
     href: press.html#content
     entries:
       - status: new
-        text: Reader: a reporter answering "Can I write a story from sources that aren't from this group, without digging through thousands of pages?" The narrative follows story order and each beat names the public document behind it.
+        text: Voice pass. The lede no longer describes the page's method or honesty; it says the story builds from public records and each entry points inside its document. The narrative leads with what each document found. Grade 7.8, zero audit violations.
+      - status: fixed
+        text: Every checking-list entry keeps its issuer, date, finding, link and pinpoint, including the page 94, 590(1)(A)(7), Chapter 171 and 1:34:25 locators. The "Look inside:" labels stay; copyeditor should verify each pinpoint against the primary document.
       - status: new
-        text: The checking list now gives every source a locator, not just the LD 1915 report and recording. DEP entries carry search terms, the consent decree points to 40,000 and 150,000, the Sprague complaint to South Portland and Searsport, LD 163 to 38 M.R.S. section 590(1)(A)(7), LD 71 to the Chapter 171 record and disposition, and the Dec. 1 agenda to the air-emissions item plus the recording at 1:34:25. Copyeditor should verify each pinpoint against the primary document.
+        text: The quotable paragraph keeps the approved opener "The state has now measured the air, and the measurement is public." and replaces "the strongest controls the city can legally set" with the strictest limits the city's lawyers can defend. Copyeditor should read it aloud as a microphone check.
       - status: new
-        text: Campaign material is labeled as such: the 120-tank inventory is the campaign's, and the HEM-3 risk model and 18-page summary are not agency records. "not dated here" says so rather than inventing a publication date. Every campaign inference is separated from DEP, DOJ, city or legislative fact.
-      - status: new
-        text: The quotable paragraph now opens with the record rather than a claim operators can dispute: "The state has now measured the air, and the measurement is public." The rest of the paragraph is unchanged. Copyeditor should check that the opener carries the campaign's invitation without asserting that no one contests the numbers.
+        text: The HEM-3 entry remains the one campaign-material label. The contact, gaps and coverage sections state the volunteer inbox, the named-spokesperson vacancy and the unpublished spoken-story archive plainly, with the "we would rather say so" postures removed.
   - title: Officials
     href: for-officials.html#content
     entries:
+      - status: new
+        text: Voice pass. The lede opens on the hearing follow-up question instead of telling readers what they came for. Section order, h1, anchors and every citation are unchanged. Grade 8.1, zero audit violations.
       - status: fixed
-        text: The h1 now names the whole errand, "The asks, the evidence, and the precedents", rather than only the first section. No research-process scaffolding appears on the public page.
+        text: The asks stay four, with the pinned ask names; the fourth is now "A seat at the table" so the bold line stays a phrase, not a sentence. The community section keeps Perkins, Byun, the odor form, Smell My City, the Oct. 15 meeting and the coalition of 12.
       - status: new
-        text: Reader: a councilor, legislator or staffer. The page now follows the operator's three questions: what the community wants, how to back it up in public and politically, and what other legislative examples exist. Copyeditor should check whether it answers the questions in that order rather than returning to a document index.
+        text: The hearing sentence is the quotable DEP line, ending its paragraph so it can be read whole. The evidence list and the two Maine statutes keep their dates and links; LD 163 is enacted in 2021 and took effect June 21, 2021.
       - status: new
-        text: What the community wants covers the four asks and who asked for what: public comment on Dec. 1 naming Lucy Perkins and Chelsea Byun, the city odor form and Smell My City record, Oct. 15 meeting questions, and campaign-reported testimony near Global. The ENR submission and Falatko and Mikulka comments stay under their names. Check that campaign-reported testimony is not presented as an agency record.
+        text: Section three keeps Maine's duty and rule, then "Two cities banned land use" (Baltimore 18-110 and the Clear Skies ordinance, neither requires a monitor), then the three-state control and permit-review block, then refinery context. The close is now "Maine measures the fence line. Massachusetts and New Jersey control the tanks. The ordinance should do both. The city can copy both pieces." No stricter-than-Maine ranking appears anywhere.
       - status: new
-        text: Backing it up names each finding, issuer and date: DEP Oct. 6, 2026, DEP Sept. 2026, the city's Dec. 1 direction, DOJ 2019 and Sprague 2020, and DEP's Jan. 2021 LD 1915 report. The state history proceeds through LD 163 (June 22, 2021) and LD 71 (May 2023). The section includes one sentence a councilor can quote and the exact documents behind it.
+        text: The legal boundary is three sentences at the end, not a running disclaimer: the counsel questions, drafting references not legal advice, and settle the wording with the city attorney. The signposts ("the sequence matters", "the drafting point is concrete") and the page's self-descriptions are gone; the quoted page-98 DEP line and the statute-to-rule difference carry that paragraph now.
       - status: new
-        text: What other places have done is now the sourced third section, not an empty placeholder. It distinguishes direct terminal instruments from adjacent refinery and community programs, and puts the citation to each instrument on the page.
-      - status: new
-        text: The Maine sequence is explicit: DEP's January 2021 LD 1915 report says on page 98 "The Department does not recommend fenceline monitoring at this time"; the Legislature enacted the monitoring statute on June 21, 2021; Chapter 171 then turned "continuous emission monitoring" into 14-day passive sampling reported quarterly. Copyeditor should check that this reads as the drafting lesson it is, not as an attack on DEP.
-      - status: new
-        text: The two city precedents are Baltimore's 2018 crude-terminal zoning ban and South Portland's 2014 Clear Skies bulk-loading ban. Neither is presented as a monitoring rule. South Coast AQMD Rule 1180 and California AB 617 are labeled adjacent or general context, not stand-alone terminal mandates.
-      - status: new
-        text: The section expressly disclaims legal advice and any conclusion about what South Portland may adopt. Home rule, preemption and a future major-substantive-rule vote are left to counsel. Check whether the two-paragraph scope statement is clear without sounding evasive.
-      - status: new
-        text: The second-pass comparators now sit between the city instruments and the adjacent context under "Control and permit-time review in three states". Massachusetts controls tanks and loading points and requires modeled permit-time risk analysis; New York models maximum offsite concentration; New Jersey requires registration, control and testing on request. None requires a terminal fence-line monitor. The page closes with "Maine measures what the other three do not" and calls the two-part ordinance a copy of two things that already exist.
-      - status: new
-        text: Massachusetts source access is recorded here rather than on the page: mass.gov refused automated requests, so the memo read the regulation text through a reader proxy. The page cites the regulation itself. Copyeditor should check that the citation is sufficient for a hearing and that no access-process wording leaked into public copy.
-      - status: new
-        text: Copyeditor should check every comparator heading and sentence against that scope. The toolkit's existing Massachusetts control-technology and 13-times-stricter benzene-guideline lines were left untouched and were not extended into a monitoring claim.
+        text: Massachusetts source access is recorded here rather than on the page: mass.gov refused automated requests, so the memo read the regulation text through a reader proxy. The page cites the regulation itself. Copyeditor should check that the citation is sufficient for a hearing. The toolkit's Massachusetts control-technology and 13-times-stricter benzene-guideline lines were left untouched and were not extended into a monitoring claim.
   - title: Draft status
     href: press.html#content
     entries:
       - status: new
-        text: All three persona pages and the homepage fork are agent-drafted copy awaiting copyeditor review, not approved language. Staging is for editing them. They do not ship to production without a copyeditor pass and a release gate.
+        text: All three persona pages are agent-drafted copy that has now passed a full voice rewrite under the website-copy-editing skill: audit-clean, grade 8.1 or lower per page, with the old voice patterns pinned out by a guard test. Staging is for editing them. They do not ship to production without a copyeditor pass and a release gate.
 
 deferred:
   - The named media contact. press.html still uses the volunteer inbox, and the named-spokesperson slot remains open.
-  - LD 163 dating needs one alignment. The chaptered law says effective June 21, 2021, and the persona pages now separate enactment in 2021 from that effective date. They make no signing-day claim. The legacy tank-farms page still says signed June 22, 2021; a copyeditor should settle the signing date rather than the agent.
+  - LD 163 dating needs one alignment. The chaptered law says effective June 21, 2021, and the persona pages separate enactment in 2021 from that effective date. They make no signing-day claim. The legacy tank-farms page still says signed June 22, 2021; a copyeditor should settle the signing date rather than the agent.
   - The duplicated four-asks block. The same asks appear by hand on index.html, tank-farms.html and dec-1-workshop.html; the shared-block guard only covers the homepage and tank farms.
   - The neighbors' spoken-story archive and chart-ready dataset. Both remain named on press.html as not published yet.
+  - The title chrome on the persona pages keeps the em dash in "Page — Protect South Portland" browser titles. The prose ban covers body copy; a copyeditor should decide whether titles follow the site-wide chrome or drop the dash.
 
 how_to_reply:
   - Reply once in chat with ship it, or name the page and sentence that is wrong.

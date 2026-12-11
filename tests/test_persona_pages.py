@@ -27,6 +27,12 @@ pinned here as acceptance criteria rather than as layout checks:
 
 The four serving pages keep their one-line cross-links. They matter more now
 that the nav no longer carries the pages.
+
+On 2026-12-11 the operator rejected the prose itself: the claims and citations
+stood, but the voice read like an agent describing its homework, so the pages
+went through a full voice rewrite under the website-copy-editing skill. The
+pins below hold the rewritten voice in place, and the tells test keeps the
+old patterns from coming back.
 """
 
 import os
@@ -227,7 +233,7 @@ def test_residents_page_order_is_report_then_the_three_questions(docs):
 
     lede = re.search(r'<p class="lede">(.*?)</p>', page, re.S).group(1)
     assert text_of(lede).count(".") == 1, lede
-    assert "Report every time, not only the worst time." in page
+    assert "Use both forms, every time." in page
 
 
 def test_residents_page_answers_alone_with_public_evidence(docs):
@@ -263,10 +269,10 @@ def test_residents_page_is_honest_about_what_monitoring_cannot_say(docs):
     assert "state toxicologist" in worried
     assert "1-to-14-day window" in worried
     assert "not acutely dangerous" in worried
-    assert "DEP has said short-term" not in worried
-    assert "not its concern here" not in worried
-    assert "not health advice" in worried
+    assert not any(x in worried for x in ("DEP has said short-term",
+                                          "not its concern here"))
     assert "your doctor" in worried
+    assert "1-800-222-1222" in worried
     assert "call 911" in worried
     assert "no immediate danger" in worried
     for settled_claim in ("this level is safe", "you are safe",
@@ -284,9 +290,9 @@ def test_residents_page_ends_on_collective_action_not_stay_indoors(docs):
     for banned in ("stay indoors", "shut your windows and wait",
                    "close your windows and wait", "staying indoors"):
         assert banned not in safe.lower(), banned
-    assert "Not by shutting your windows and waiting" in safe
+    assert "Join the people" in safe
+    assert "act with your neighbors" in safe
     assert "report every time" in safe.lower()
-    assert "other people" in safe
     assert "protectsouthportland@gmail.com" in safe
 
 
@@ -332,7 +338,8 @@ def test_press_page_opens_with_the_story_from_public_records(docs):
     assert "South Portland Terminal" in body
     # and the boundary between agency record and campaign material is explicit
     assert "not an agency document" in text_of(page)
-    assert "not independent" in body
+    body = body.replace("\u2019", "'")
+    assert "the campaign's own" in body
 
 
 def test_press_checking_list_names_issuer_date_finding_and_place(docs):
@@ -493,17 +500,17 @@ def test_officials_other_jurisdictions_is_sourced_and_bounded(docs):
     assert "14-day sampling period" in text
     assert "quarterly reports within 45 days" in text
     assert "50 percent" in text
-    # the operator's stronger argument, explicitly not a ranking of states
-    assert "Stricter on control is not stricter on measurement." in text
+    # the operator's stronger argument, in the positive
+    assert "Maine measures the fence line." in text
+    assert "Massachusetts and New Jersey control the tanks." in text
     assert "The ordinance should do both." in text
-    assert "Maine measures what the other three do not." in text
-    assert "An ordinance that does both is not a novel ask, it is a copy of two things that already exist." in text
+    assert "The city can copy both pieces." in text
     assert "stricter than maine" not in text.lower()
     assert "Control and permit-time review in three states" in text
     # the comparators sit between the city instruments and adjacent context
-    city = section.index("Two city instruments: land use, not monitoring")
+    city = section.index("Two cities banned land use")
     comparators = section.index("Control and permit-time review in three states")
-    adjacent = section.index("Adjacent context: refineries and community programs")
+    adjacent = section.index("Refinery rules and community programs")
     assert city < comparators < adjacent
     # scope limits: no home-rule conclusion, no invented third city
     assert "not legal advice" in text
@@ -538,6 +545,24 @@ def test_officials_page_has_no_campaign_controls_or_rhetoric(docs):
     assert 'class="btn' not in page
     assert "Act now" not in text_of(page)
     assert "demand" not in text_of(page).lower()
+
+
+def test_persona_pages_carry_no_voice_tells(docs):
+    """The operator rejected the first prose pass as agent-shaped, and the
+    website-copy-editing skill is the house editor for site copy. These are
+    the tells it bans; they stay out of all three pages. The mechanical
+    audit script lives outside this repository, so its key rules are
+    mirrored here: no em or en dashes (including entities), no talking
+    about the page, no negative-definition close, no signpost-to-sentence."""
+    for name in ("for-residents.html", "press.html", "for-officials.html"):
+        raw = main_of(read(docs, name))
+        text = text_of(raw).lower()
+        for tell in ("this page", "here is where", "not a novel ask",
+                     "the sequence matters", "you came for three things",
+                     "nothing here", "we would rather", "the useful claim",
+                     "the drafting point", "strongest independent",
+                     "it is not a novel", "\u2014", "\u2013"):
+            assert tell not in text, (name, tell)
 
 
 # ------------ the pages that serve a reader, and the un-cleared names

@@ -55,10 +55,13 @@ def test_sweep_pages_covers_the_real_built_pages():
     assert ps.sweep_pages() == [
         "404.html", "about.html", "act-now.html", "clear-skies.html",
         "coastal-flooding.html", "contact.html", "dec-1-workshop.html",
-        "donate.html", "fertilizer-ban.html", "index.html",
+        "donate.html", "fertilizer-ban.html", "for-officials.html",
+        "for-residents.html",
+        "index.html",
         "map/embed.html", "map/map.html",
         "newsletter.html", "our-campaigns.html", "past-work.html",
-        "pesticides.html", "report-an-odor.html", "share-your-story.html",
+        "pesticides.html", "press.html", "report-an-odor.html",
+        "share-your-story.html",
         "tank-farms.html", "toolkit.html", "videos.html",
         "yard-south-proposal.html",
     ]

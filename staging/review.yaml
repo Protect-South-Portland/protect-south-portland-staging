@@ -9,7 +9,7 @@
 # entry carries a status of fixed, new, or not in this round; issue is the
 # staging-website-feedback number the entry answers, when there is one.
 
-round: The staging round review for December 6, 2026. This round fixes the four asks you flagged on Act now. Rewritten every round.
+round: The staging round review for December 6, 2026, extended on December 8 with the persona pages and the For... menu. Rewritten every round.
 
 sections:
   - title: Act now
@@ -94,8 +94,38 @@ sections:
       - status: not in this round
         text: The collected recordings themselves are not published yet.
 
+  - title: For residents
+    href: for-residents.html#content
+    entries:
+      - status: new
+        text: A new residents page joins under the For... menu, in the persona-07 order: the acknowledgment sentence, then the report-it action, then the fence-line findings, then a person.
+      - status: new
+        text: It links the existing report-an-odor, tank-farms, dec-1-workshop and contact pages. It invents no health guidance and carries the city's own call-911 threshold from its odor form.
+      - status: new
+        text: Report an odor and Share your story each gain a one-line pointer to the residents page, so a reader in it today reaches it from the tools they already use.
+  - title: For press
+    href: press.html#content
+    entries:
+      - status: new
+        text: press.html stops redirecting to Act now and becomes the press persona page, which answers ledger #20's press-kit ask.
+      - status: new
+        text: The media contact is the volunteer inbox, protectsouthportland@gmail.com. The named-spokesperson slot is still open and the page says so instead of inventing a name.
+      - status: new
+        text: The page names what is not published yet, the neighbors' spoken archive and a chart-ready dataset, rather than implying either exists.
+      - status: new
+        text: Tank farms gains one line in its media coverage area pointing deadline writers at the press page.
+  - title: For officials
+    href: for-officials.html#content
+    entries:
+      - status: new
+        text: A new page gathers the record under its own name for councilors, legislators and their staff, in persona 03's two-click spirit.
+      - status: new
+        text: Act now and the campaign page each gain a one-line pointer to it.
+      - status: new
+        text: The For... menu joins the nav sitewide, listing For residents, For press and For officials. The anti-persona (industry) stays uncourted and the internal editor persona stays out of the menu.
+
 deferred:
-  - The press page. press.html still redirects to Act now, and there is no media contact.
+  - The named media contact. press.html now answers the press-kit ask with the volunteer inbox; the named-spokesperson slot is still open.
   - The duplicated action block. The same four asks are hand-copied on four pages, and the guard holds the homepage and tank farms copies together.
 
 how_to_reply:

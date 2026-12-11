@@ -238,6 +238,9 @@ def test_expected_pages_built(docs):
         "404.html", "past-work.html", "tank-farms.html", "share-your-story.html",
         # 2026-11-24 ruling (one reference page, durable chapters only)
         "toolkit.html",
+        # 2026-12-08 operator ruling (lane thr_tf8zuywpur): the three persona
+        # landing pages join the sanctioned set
+        "for-residents.html", "for-officials.html", "press.html",
     ):
         assert expected in names, expected
     assert "styles.css" in os.listdir(docs)
@@ -1398,8 +1401,10 @@ def test_row79_stamp_leaves_the_nav_alone(tmp_path, docs):
     after = open(os.path.join(tree, "index.html"), encoding="utf-8").read()
     assert nav_block(after) == nav_block(before), "the stamp must not touch the nav"
     header = header_block(after)
-    assert header.count("<li") == header_block(before).count("<li") == 14, (
-        "six top-level items (five links + the Act now pill) and eight submenu items")
+    # 2026-12-08: the For... persona menu joined the header, so the count is
+    # seven top-level items (six links + the Act now pill) and ten submenu items
+    assert header.count("<li") == header_block(before).count("<li") == 18, (
+        "seven top-level items (six links + the Act now pill) and ten submenu items")
     inner = header.index('<div class="masthead__inner">')
     stamp = header.index(f'class="{publish.STAMP_MARKER}"')
     assert stamp < inner, "the label sits above the logo/nav row, in the masthead"
@@ -7089,7 +7094,7 @@ def test_tank_farms_media_coverage_carries_issue_9_verbatim(docs):
     fenceline report dated to its own Oct. 8 publication.
     """
     page = read(docs, "tank-farms.html")
-    start = page.index("<h2>Media coverage</h2>")
+    start = page.index('<h2 id="media-coverage">Media coverage</h2>')
     section = page[start:page.index('<p class="callout">The rally video', start)]
     campaign = section[section.index("<h3>Coverage of the campaign</h3>"):
                        section.index("<h3>The record of the issue</h3>")]
@@ -7131,7 +7136,7 @@ def test_tank_farms_media_coverage_issue_9_followup_entries(docs):
     and the issue-#9 URL-resolution pin still guards the ones that remain.
     """
     page = read(docs, "tank-farms.html")
-    start = page.index("<h2>Media coverage</h2>")
+    start = page.index('<h2 id="media-coverage">Media coverage</h2>')
     section = page[start:page.index('<p class="callout">The rally video', start)]
     record = section[section.index("<h3>The record of the issue</h3>"):]
     expected = [

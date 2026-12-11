@@ -36,7 +36,6 @@ REDIRECTS = {
     # the site; their URLs redirect so no inbound link or bookmark breaks.
     "tank-farms-history.html": "tank-farms.html#how-we-got-here",
     "library.html": "tank-farms.html#reference-documents",
-    "press.html": "act-now.html",
     # 2026-11-24 (operator copy-doc revision): the doc's action section is now
     # "Act Now" and delegates its two children, Donate and Report an Odor, to
     # pages of their own, so the doc no longer describes a Get involved page.
@@ -44,6 +43,10 @@ REDIRECTS = {
     # report-an-odor.html; the old URL redirects to the action page.
     "get-involved.html": "act-now.html",
 }
+# press.html left this table on 2026-12-08 (operator ruling, relayed by lane
+# thr_tf8zuywpur): the URL stops redirecting and becomes the press persona's
+# real page, which also answers ledger #20's press-kit ask. library.html's
+# redirect stays, so a bookmark for the retired library page keeps working.
 
 META_RE = re.compile(r'<!--\s*meta:\s*title="(?P<title>[^"]*)"\s*\|\s*desc="(?P<desc>[^"]*)"\s*-->\s*\n?')
 
@@ -58,10 +61,17 @@ NAV_BODY = """
     <label class="nav-toggle-label" for="nav-toggle" aria-label="Toggle navigation">MENU</label>
     <nav class="main-nav" aria-label="Main">
       <!-- Header items, in order: Home, Our work, About, Share your story,
-           Contact, then the Act now pill. Home returned here after the
-           2026-11-23 header pass dropped it on the reasoning that the seal
-           already links home; Newsletter left the header for the signup on
-           its own page, which the footer still links. -->
+           Contact, the For... persona menu, then the Act now pill. Home returned
+           here after the 2026-11-23 header pass dropped it on the reasoning that
+           the seal already links home; Newsletter left the header for the signup
+           on its own page, which the footer still links. The For... item joined
+           on 2026-12-08 by operator ruling, which confirmed the reader list as
+           impacted residents, press, and councilors or legislators, so the site
+           carries a persona-named entry like the USM "Info For..." reference.
+           The item lands on the residents page, the campaign's most important
+           reader; the anti-persona and the internal editor are deliberately
+           absent. This comment ships inside the built pages, so it names no
+           internal identifiers. -->
       <ul>
         <li><a href="index.html">Home</a></li>
         <li class="has-sub">
@@ -84,6 +94,14 @@ NAV_BODY = """
         <li><a href="about.html">About</a></li>
         <li><a href="share-your-story.html">Share your story</a></li>
         <li><a href="contact.html">Contact</a></li>
+        <li class="has-sub">
+          <a href="for-residents.html" aria-haspopup="true" aria-expanded="false">For&hellip;</a>
+          <ul class="submenu">
+            <li><a href="for-residents.html">For residents</a></li>
+            <li><a href="press.html">For press</a></li>
+            <li><a href="for-officials.html">For officials</a></li>
+          </ul>
+        </li>
         <li class="nav-cta"><a href="act-now.html">Act now</a></li>
       </ul>
     </nav>

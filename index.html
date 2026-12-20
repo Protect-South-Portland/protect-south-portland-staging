@@ -253,10 +253,107 @@
         <li><strong>Email the Council.</strong> The addresses are on the act now page and at <a href="https://southportland.gov/411/City-Council">southportland.gov/411/City-Council</a>.</li>
         <li>Email <a href="mailto:protectsouthportland@gmail.com">protectsouthportland@gmail.com</a> to get plugged into local tank farm efforts.</li>
       </ul>
+      <div class="next-up next-up--compact" data-events-widget="compact">
+      <p class="next-up__label">Next up</p>
+      <div class="next-up__event" data-event data-event-id="air-quality-legislation-subcommittee-2026-12-22" data-event-start="2026-12-22T09:00:00-05:00" data-event-end="2026-12-22T11:00:00-05:00">
+      <p class="next-up__line"><time datetime="2026-12-22T09:00:00-05:00">Tuesday, Dec. 22, 2026, 9 a.m. to 11 a.m.</time></p>
+      <h4 class="next-up__name">Air Quality Legislation Subcommittee</h4>
+      <p class="next-up__meta">City Hall Council Chambers, 25 Cottage Rd, South Portland (also on Google Meet). <span class="event-level__label">Come in person</span></p>
+      <p class="next-up__wear">Wear green when you come.</p>
+      <p class="next-up__links"><a href="calendar.html">Full calendar</a> <a href="act-now.html">Act now</a></p>
+    </div>
+      <div class="next-up__event" hidden data-event data-event-id="city-council-meeting-2027-01-05" data-event-start="2027-01-05T18:30:00-05:00" data-event-end="2027-01-05T21:00:00-05:00">
+      <p class="next-up__line"><time datetime="2027-01-05T18:30:00-05:00">Tuesday, Jan. 5, 2027, 6:30 p.m. to 9 p.m.</time></p>
+      <h4 class="next-up__name">City Council Meeting</h4>
+      <p class="next-up__meta">City Hall Council Chambers, 25 Cottage Rd, South Portland. <span class="event-level__label">Come in person</span></p>
+      <p class="next-up__wear">Wear green when you come.</p>
+      <p class="next-up__links"><a href="calendar.html">Full calendar</a> <a href="act-now.html">Act now</a></p>
+    </div>
+      <div class="next-up__event" hidden data-event data-event-id="maine-legislature-bill-request-2027-01-07" data-event-start="2027-01-07T16:00:00-05:00" data-event-end="2027-01-07T16:00:00-05:00">
+      <p class="next-up__line"><time datetime="2027-01-07T16:00:00-05:00">Thursday, Jan. 7, 2027, 4 p.m.</time></p>
+      <h4 class="next-up__name">Maine Legislature bill request deadline</h4>
+      <p class="next-up__meta">Maine State Legislature, Augusta. <span class="event-level__label">Write in by the date</span></p>
+      <p class="next-up__links"><a href="calendar.html">Full calendar</a> <a href="act-now.html">Act now</a></p>
+    </div>
+      <div class="next-up__empty" data-events-empty hidden><p>No next tank farms workshop has been announced. When one is set, we will post the date here. Wear green when you come.</p>
+      <p class="next-up__links"><a href="calendar.html">Full calendar</a> <a href="act-now.html">Act now</a></p></div>
+    </div>
       <p class="cta-row"><a class="btn btn--cta" href="act-now.html">Act now</a><a class="btn btn--ghost" href="https://southportland.gov/411/City-Council">City Council emails</a></p>
     </div>
   </div>
 </section>
+<script>
+(function () {
+  var now = new Date();
+  var items = document.querySelectorAll('[data-event]');
+  for (var i = 0; i < items.length; i++) {
+    var end = items[i].getAttribute('data-event-end');
+    if (end && new Date(end) < now) items[i].hidden = true;
+  }
+  var widgets = document.querySelectorAll('[data-events-widget]');
+  for (var w = 0; w < widgets.length; w++) {
+    var widget = widgets[w];
+    var kind = widget.getAttribute('data-events-widget');
+    var widgetItems = widget.querySelectorAll('[data-event]');
+    if (kind === 'next' || kind === 'compact') {
+      var shown = null;
+      for (var j = 0; j < widgetItems.length; j++) {
+        var candidate = widgetItems[j];
+        var candidateEnd = candidate.getAttribute('data-event-end');
+        var expired = candidateEnd && new Date(candidateEnd) < now;
+        if (!shown && !expired) {
+          shown = candidate;
+          candidate.hidden = false;
+        } else {
+          candidate.hidden = true;
+        }
+      }
+      var empty = widget.querySelector('[data-events-empty]');
+      if (empty) empty.hidden = shown !== null;
+    } else if (kind === 'calendar') {
+      var anyAlive = false;
+      for (var k = 0; k < widgetItems.length; k++) {
+        if (!widgetItems[k].hidden) anyAlive = true;
+      }
+      var calEmpty = widget.querySelector('[data-events-empty]');
+      if (calEmpty) calEmpty.hidden = anyAlive;
+    }
+  }
+  var pops = document.querySelectorAll('.cal-add');
+  if (!pops.length) return;
+  document.addEventListener('click', function (event) {
+    for (var p = 0; p < pops.length; p++) {
+      if (pops[p].open && !pops[p].contains(event.target)) pops[p].open = false;
+    }
+  });
+  document.addEventListener('keydown', function (event) {
+    if (event.key !== 'Escape') return;
+    for (var p = 0; p < pops.length; p++) {
+      if (pops[p].open) {
+        pops[p].open = false;
+        var summary = pops[p].querySelector('summary');
+        if (summary) summary.focus();
+      }
+    }
+  });
+  for (var q = 0; q < pops.length; q++) {
+    (function (pop) {
+      pop.addEventListener('toggle', function () {
+        if (!pop.open) return;
+        for (var r = 0; r < pops.length; r++) {
+          if (pops[r] !== pop) pops[r].open = false;
+        }
+      });
+      var closeButton = pop.querySelector('.cal-add__close');
+      if (closeButton) closeButton.addEventListener('click', function () {
+        pop.open = false;
+        var summary = pop.querySelector('summary');
+        if (summary) summary.focus();
+      });
+    })(pops[q]);
+  }
+})();
+</script>
 </main>
 
 <footer class="footer">

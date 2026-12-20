@@ -1,0 +1,36 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Protect South Portland//Event Calendar//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VTIMEZONE
+TZID:America/New_York
+BEGIN:STANDARD
+DTSTART:19701101T020000
+RRULE:FREQ=YEARLY;BYMONTH=11;BYDAY=1SU
+TZOFFSETFROM:-0400
+TZOFFSETTO:-0500
+TZNAME:EST
+END:STANDARD
+BEGIN:DAYLIGHT
+DTSTART:19700308T020000
+RRULE:FREQ=YEARLY;BYMONTH=3;BYDAY=2SU
+TZOFFSETFROM:-0500
+TZOFFSETTO:-0400
+TZNAME:EDT
+END:DAYLIGHT
+END:VTIMEZONE
+BEGIN:VEVENT
+UID:maine-legislature-bill-request-2027-01-07@protectsouthportland.org
+DTSTAMP:20270107T210000Z
+DTSTART;TZID=America/New_York:20270107T160000
+DURATION:PT0S
+SUMMARY:Maine Legislature bill request deadline
+LOCATION:Maine State Legislature\, Augusta
+DESCRIPTION:State legislators must submit bill requests to the Revisor of S
+ tatutes by 4 p.m.\nContact your state legislators and share your idea by t
+ he date.\nJoint Rule 202 deadline: https://legislature.maine.gov/senate/ca
+ lendar/cal.htm
+URL:https://legislature.maine.gov/senate/calendar/cal.htm
+END:VEVENT
+END:VCALENDAR

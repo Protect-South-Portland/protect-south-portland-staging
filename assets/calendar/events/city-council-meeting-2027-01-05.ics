@@ -1,0 +1,35 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Protect South Portland//Event Calendar//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VTIMEZONE
+TZID:America/New_York
+BEGIN:STANDARD
+DTSTART:19701101T020000
+RRULE:FREQ=YEARLY;BYMONTH=11;BYDAY=1SU
+TZOFFSETFROM:-0400
+TZOFFSETTO:-0500
+TZNAME:EST
+END:STANDARD
+BEGIN:DAYLIGHT
+DTSTART:19700308T020000
+RRULE:FREQ=YEARLY;BYMONTH=3;BYDAY=2SU
+TZOFFSETFROM:-0500
+TZOFFSETTO:-0400
+TZNAME:EDT
+END:DAYLIGHT
+END:VTIMEZONE
+BEGIN:VEVENT
+UID:city-council-meeting-2027-01-05@protectsouthportland.org
+DTSTAMP:20270105T233000Z
+DTSTART;TZID=America/New_York:20270105T183000
+DTEND;TZID=America/New_York:20270105T210000
+SUMMARY:City Council Meeting
+LOCATION:City Hall Council Chambers\, 25 Cottage Rd\, South Portland
+DESCRIPTION:The full City Council meets in person at City Hall.\nCome in pe
+ rson and speak up if you feel comfortable.\nWear green when you come.\nCit
+ y calendar listing: https://www.southportland.gov/Calendar.aspx?EID=885
+URL:https://www.southportland.gov/Calendar.aspx?EID=885
+END:VEVENT
+END:VCALENDAR

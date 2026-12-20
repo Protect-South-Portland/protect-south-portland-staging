@@ -1666,3 +1666,115 @@ blockquote {
 @media (min-width: 1200px) {
   .hero__inner { padding: 170px 20px 170px; align-items: center; justify-content: center; }
 }
+
+/* ---------- event calendar (site/data/events.json) ---------- */
+
+.next-up { margin: 14px 0 4px; }
+
+.next-up__label {
+  margin: 0 0 8px;
+  font-size: 0.78rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--teal-600);
+}
+
+.next-up__event { border-top: 1px solid var(--line); padding-top: 12px; }
+
+.next-up__event[hidden],
+.next-up__empty[hidden],
+.calendar-event[hidden] { display: none; }
+
+.next-up__title { margin: 0 0 4px; font-size: 1.05rem; line-height: 1.3; }
+
+.next-up__event .event-when { margin: 0 0 4px; font-weight: 700; }
+
+.event-kind {
+  margin: 0 0 4px;
+  font-size: 0.82rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--teal-600);
+}
+
+.event-where, .event-description { margin: 0 0 8px; }
+
+.event-level { margin: 10px 0 6px; }
+
+.event-level__label {
+  display: inline-block;
+  background: var(--teal-100);
+  color: var(--teal-900);
+  border: 1px solid var(--teal-700);
+  border-radius: 999px;
+  padding: 2px 10px;
+  font-size: 0.8rem;
+  font-weight: 800;
+  line-height: 1.5;
+}
+
+.event-action { display: inline; font-weight: 700; }
+
+.event-wear { margin: 0 0 8px; font-weight: 800; }
+
+.event-details { margin: 0 0 10px; font-size: 0.95rem; }
+
+.next-up__actions, .event-actions { margin-top: 10px; }
+
+.next-up__more { margin: 12px 0 0; font-weight: 700; }
+
+.next-up__links { margin: 8px 0 0; font-weight: 700; }
+
+.next-up__empty p { margin: 0; }
+
+/* The Act now panel is a dark teal surface: the widget's text stays white,
+   its links use the cyan-soft dark-band token, and the calendar popup keeps
+   its own ink on its white panel. */
+.callout--ask .next-up { color: #fff; }
+.callout--ask .next-up__event { border-top-color: rgba(255, 255, 255, 0.35); }
+.callout--ask .next-up__label,
+.callout--ask .next-up .event-kind { color: var(--cyan-soft); }
+.callout--ask .next-up a { color: var(--cyan-soft); }
+.callout--ask .next-up a:hover { color: #fff; }
+.callout--ask .next-up .cal-add__menu a { color: var(--teal-900); }
+.callout--ask .next-up .cal-add__menu a:hover { color: var(--teal-900); }
+.callout--ask .next-up p:last-child { display: block; margin-bottom: 0; }
+
+/* The homepage compact line sits inside the light action callout as a white
+   card using the site's border and shadow tokens. */
+.next-up--compact {
+  margin: 14px 0 6px;
+  padding: 12px 16px;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+}
+.next-up--compact .next-up__label { margin-bottom: 4px; }
+.next-up--compact .next-up__event { border-top: 0; padding-top: 0; }
+.next-up--compact .next-up__line { margin: 0 0 2px; font-weight: 700; color: var(--teal-900); }
+.next-up--compact .next-up__name { margin: 0 0 2px; font-size: 1.05rem; color: var(--teal-900); }
+.next-up--compact .next-up__meta { margin: 0; }
+.next-up--compact .next-up__wear { margin: 4px 0 0; font-weight: 800; color: var(--teal-900); }
+.next-up--compact .next-up__links { display: flex; flex-wrap: wrap; gap: 6px 18px; }
+.next-up--compact .next-up__links a { display: inline-flex; align-items: center; min-height: 44px; }
+
+/* Calendar page list: chronological cards, one per event, with the same
+   fields and add-to-calendar control as the Next up widget. */
+.calendar-list { margin: 22px 0 0; }
+.calendar-subscribe { margin: -4px 0 16px; font-weight: 700; }
+.calendar-list__items { list-style: none; margin: 0; padding: 0; display: grid; gap: 18px; }
+
+.calendar-event {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 18px 20px 16px;
+  box-shadow: var(--shadow);
+}
+
+.calendar-event .event-when { margin: 0 0 4px; font-weight: 700; color: var(--teal-900); }
+.calendar-event__title { margin: 0 0 4px; font-size: 1.15rem; color: var(--teal-900); }
+.calendar-event .event-description { color: var(--muted); }
+.calendar-event .cal-add__menu { left: 0; transform: none; }

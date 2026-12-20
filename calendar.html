@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><!-- staging-gate:injected -->
+<meta name="robots" content="noindex, nofollow">
+<style>
+.staging-gate body{visibility:hidden!important}
+.staging-gate .staging-bar{visibility:visible!important;position:relative;z-index:2147483647}
+.staging-gate-overlay{position:fixed;inset:0;z-index:2147483646;display:flex;align-items:center;justify-content:center;background:#122a2c;color:#e6f1f1;font:16px/1.5 'Segoe UI',system-ui,sans-serif}
+.staging-gate-card{background:#fff;color:#26383a;padding:22px 26px;border-radius:14px;max-width:22rem;box-shadow:0 2px 14px rgba(0,0,0,.35)}
+.staging-gate-title{margin:0 0 10px;font-weight:800;color:#1d3e40}
+.staging-gate-label{display:block;margin-bottom:6px;font-size:.85rem;color:#5c6b6d}
+.staging-gate-input{box-sizing:border-box;width:100%;padding:9px 10px;border:1px solid #dde8e8;border-radius:8px;font:inherit}
+.staging-gate-submit{margin-top:10px;padding:9px 16px;border:0;border-radius:999px;background:#b8401a;color:#fff;font-weight:800;cursor:pointer}
+.staging-gate-wrong{margin:8px 0 0;color:#b8401a;font-size:.85rem}
+</style>
+<script>
+(function () {
+  /* Staging review gate (row 42): deterrence-grade, staging mirror only. */
+  var REQUIRED = "fc951e44474a1600c1deb43d775c49a01da0064f29ced85c967cfa6d65a833b7";
+  var COOKIE = "psp_staging";
+  var docEl = document.documentElement;
+  docEl.className += " staging-gate";
+  function cookieValue() {
+    var parts = document.cookie.split(/;\s*/);
+    for (var i = 0; i < parts.length; i++) {
+      var pair = parts[i].split("=");
+      if (pair[0] === COOKIE) return pair[1];
+    }
+    return null;
+  }
+  function reveal() {
+    docEl.className = docEl.className.replace(" staging-gate", "");
+    var overlay = document.querySelector(".staging-gate-overlay");
+    if (overlay && overlay.parentElement) overlay.parentElement.removeChild(overlay);
+  }
+  function hex(buffer) {
+    var out = [], bytes = new Uint8Array(buffer);
+    for (var i = 0; i < bytes.length; i++) out.push(("0" + bytes[i].toString(16)).slice(-2));
+    return out.join("");
+  }
+  function boot() {
+    if (cookieValue() === REQUIRED) { reveal(); return; }
+    if (!window.crypto || !crypto.subtle) {
+      // fail closed with a plain message: no digest API, no check, no page
+      // (real staging serves over TLS or 127.0.0.1, where subtle exists)
+      card = document.createElement("div");
+      card.className = "staging-gate-card";
+      card.textContent = "This browser cannot verify the access phrase.";
+      var shell = document.createElement("div");
+      shell.className = "staging-gate-overlay";
+      shell.appendChild(card);
+      docEl.appendChild(shell);
+      return;
+    }
+    var overlay = document.createElement("div");
+    overlay.className = "staging-gate-overlay";
+    var card = document.createElement("div");
+    card.className = "staging-gate-card";
+    card.innerHTML = '<p class="staging-gate-title">Staging review</p>' +
+      '<form><label class="staging-gate-label" for="staging-gate-phrase">Enter access phrase</label>' +
+      '<input class="staging-gate-input" id="staging-gate-phrase" type="password" autocomplete="off">' +
+      '<button class="staging-gate-submit" type="submit">Enter</button>' +
+      '<p class="staging-gate-wrong" hidden>Access phrase not recognized.</p></form>';
+    overlay.appendChild(card);
+    docEl.appendChild(overlay);
+    var input = card.querySelector(".staging-gate-input");
+    card.querySelector("form").addEventListener("submit", function (event) {
+      event.preventDefault();
+      crypto.subtle.digest("SHA-256", new TextEncoder().encode(input.value))
+        .then(function (digest) {
+          if (hex(digest) === REQUIRED) {
+            document.cookie = COOKIE + "=" + REQUIRED +
+              "; Path=/; Secure; SameSite=Lax; Max-Age=2592000";
+            reveal();
+          } else {
+            card.querySelector(".staging-gate-wrong").hidden = false;
+            input.value = "";
+            input.focus();
+          }
+        });
+    });
+    input.focus();
+    window.addEventListener("load", function () {
+      /* the embedded map iframe can take focus as it loads; take it back */
+      if (document.querySelector(".staging-gate-overlay")) input.focus();
+    });
+    /* Row 128 delta fix (thr_cip6wf9r3h), capture-proven: the iframe's own
+       load can complete AFTER the window's, and the steal was seen live
+       (focus on the field at load, on the iframe 300ms later), defeating
+       the window-load refocus. Reclaim from every iframe's load too —
+       while the gate is locked the phrase field is the only interactive
+       element. */
+    Array.prototype.forEach.call(document.querySelectorAll("iframe"), function (frame) {
+      frame.addEventListener("load", function () {
+        if (document.querySelector(".staging-gate-overlay")) input.focus();
+      });
+    });
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot);
+  else boot();
+})();
+</script>
+<!-- /staging-gate:injected -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Event calendar: Protect South Portland</title>
+<meta name="description" content="Find the next Protect South Portland event and see how to take part: come in person, write in by the date, or follow along. Wear green at in-person Council meetings.">
+<link rel="icon" type="image/png" href="assets/psp-favicon.png">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<a class="skip-link" href="#content">Skip to content</a>
+<header class="masthead">
+  <div class="masthead__inner">
+    <a class="logo-link" href="index.html">
+      <img src="assets/psp-logo.png" alt="Protect South Portland">
+    </a>
+    <input type="checkbox" id="nav-toggle" class="nav-toggle">
+    <label class="nav-toggle-label" for="nav-toggle" aria-label="Toggle navigation">MENU</label>
+    <nav class="main-nav" aria-label="Main">
+      <!-- Header items, in order: Home, Our work, About, Share your story,
+           Contact, then the Act now pill. Home returned here after the
+           2026-11-23 header pass dropped it on the reasoning that the seal
+           already links home; Newsletter left the header for the signup on its
+           own page, which the footer still links. A persona-named "For..."
+           menu joined on 2026-12-08 and left on 2026-12-10 by operator ruling:
+           the label stopped mid-phrase and its children all repeated the same
+           preposition, so the menu read as a fragment. The audience fork is
+           page content on the homepage now, under the hero, and each persona
+           page is reachable from there and from the cross-links on the pages
+           that already serve that reader. The anti-persona and the internal
+           editor are deliberately absent everywhere. This comment ships inside
+           the built pages, so it names no internal identifiers. -->
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li class="has-sub">
+          <a href="our-campaigns.html" aria-haspopup="true" aria-expanded="false">Our work</a>
+          <ul class="submenu">
+            <li><a href="tank-farms.html">South Portland Tank Farms</a></li>
+            <li><a href="coastal-flooding.html">Coastal Flooding</a></li>
+            <li class="has-sub has-flyout">
+              <a href="past-work.html" aria-haspopup="true" aria-expanded="false">Past work</a>
+              <ul class="submenu flyout">
+                <li><a href="past-work.html">All past work</a></li>
+                <li><a href="yard-south-proposal.html">Yard South Proposal</a></li>
+                <li><a href="clear-skies.html">Clear Skies</a></li>
+                <li><a href="fertilizer-ban.html">Fertilizer Ban</a></li>
+                <li><a href="pesticides.html">Pesticides</a></li>
+              </ul>
+            </li>
+          </ul>
+        </li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="share-your-story.html">Share your story</a></li>
+        <li><a href="contact.html">Contact</a></li>
+        <li class="nav-cta"><a href="act-now.html">Act now</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<script src="assets/js/staging-bar.js" defer></script>
+<main id="content">
+<section class="section page-head">
+  <div class="wrap">
+    <span class="kicker">What&rsquo;s next</span>
+    <h1>Event calendar</h1>
+    <p class="lede">Wear green at in-person Council meetings. See what is coming up and how you can take part.</p>
+    <div class="calendar-list" data-events-widget="calendar">
+    <h2>Upcoming events</h2>
+    <p class="calendar-subscribe"><a href="assets/calendar/psp-events.ics">Download all upcoming events (.ics)</a></p>
+    <ol class="calendar-list__items" data-events-list>
+<li class="calendar-event" data-event data-event-id="air-quality-legislation-subcommittee-2026-12-22" data-event-start="2026-12-22T09:00:00-05:00" data-event-end="2026-12-22T11:00:00-05:00">
+      <p class="event-when"><time datetime="2026-12-22T09:00:00-05:00">Tuesday, Dec. 22, 2026, 9 a.m. to 11 a.m.</time></p>
+      <h3 class="calendar-event__title">Air Quality Legislation Subcommittee</h3>
+      <p class="event-kind">Council subcommittee meeting</p>
+      <p class="event-where">City Hall Council Chambers, 25 Cottage Rd, South Portland (also on Google Meet)</p>
+      <p class="event-description">The subcommittee reviews draft air quality legislation and takes public comment before it goes to the full City Council.</p>
+      <p class="event-level"><span class="event-level__label">Come in person</span> <span class="event-action">Come in person and speak up if you feel comfortable.</span></p>
+      <p class="event-wear">Wear green when you come.</p>
+      <p class="event-details"><a href="https://southportland-gov.community.diligentoneplatform.com/Portal/MeetingInformation.aspx?Id=2661" target="_blank" rel="noopener">Agenda and meeting details</a></p>
+      <div class="event-actions"><details class="cal-add">
+  <summary class="btn btn--light">Add to Calendar</summary>
+  <div class="cal-add__menu">
+    <button class="cal-add__close" type="button" aria-label="Close calendar">&times;</button>
+    <a href="https://calendar.google.com/render?action=TEMPLATE&amp;text=Air%20Quality%20Legislation%20Subcommittee&amp;dates=20261222T140000Z%2F20261222T160000Z&amp;location=City%20Hall%20Council%20Chambers%2C%2025%20Cottage%20Rd%2C%20South%20Portland%20%28also%20on%20Google%20Meet%29&amp;details=The%20subcommittee%20reviews%20draft%20air%20quality%20legislation%20and%20takes%20public%20comment%20before%20it%20goes%20to%20the%20full%20City%20Council.%0ACome%20in%20person%20and%20speak%20up%20if%20you%20feel%20comfortable.%0AWear%20green%20when%20you%20come.%0AAgenda%20and%20meeting%20details%3A%20https%3A%2F%2Fsouthportland-gov.community.diligentoneplatform.com%2FPortal%2FMeetingInformation.aspx%3FId%3D2661" target="_blank" rel="noopener">Google Calendar</a>
+    <a href="assets/calendar/events/air-quality-legislation-subcommittee-2026-12-22.ics" download="air-quality-legislation-subcommittee-2026-12-22.ics">Apple / download .ics</a>
+    <div class="cal-add__other">
+      <span>Other: copy link</span>
+      <span class="cal-add__hint">Copy this link into your calendar app.</span>
+      <code>https://www.protectsouthportland.org/assets/calendar/events/air-quality-legislation-subcommittee-2026-12-22.ics</code>
+    </div>
+  </div>
+</details></div>
+    </li>
+<li class="calendar-event" data-event data-event-id="city-council-meeting-2027-01-05" data-event-start="2027-01-05T18:30:00-05:00" data-event-end="2027-01-05T21:00:00-05:00">
+      <p class="event-when"><time datetime="2027-01-05T18:30:00-05:00">Tuesday, Jan. 5, 2027, 6:30 p.m. to 9 p.m.</time></p>
+      <h3 class="calendar-event__title">City Council Meeting</h3>
+      <p class="event-kind">Council meeting</p>
+      <p class="event-where">City Hall Council Chambers, 25 Cottage Rd, South Portland</p>
+      <p class="event-description">The full City Council meets in person at City Hall.</p>
+      <p class="event-level"><span class="event-level__label">Come in person</span> <span class="event-action">Come in person and speak up if you feel comfortable.</span></p>
+      <p class="event-wear">Wear green when you come.</p>
+      <p class="event-details"><a href="https://www.southportland.gov/Calendar.aspx?EID=885" target="_blank" rel="noopener">City calendar listing</a></p>
+      <div class="event-actions"><details class="cal-add">
+  <summary class="btn btn--light">Add to Calendar</summary>
+  <div class="cal-add__menu">
+    <button class="cal-add__close" type="button" aria-label="Close calendar">&times;</button>
+    <a href="https://calendar.google.com/render?action=TEMPLATE&amp;text=City%20Council%20Meeting&amp;dates=20270105T233000Z%2F20270106T020000Z&amp;location=City%20Hall%20Council%20Chambers%2C%2025%20Cottage%20Rd%2C%20South%20Portland&amp;details=The%20full%20City%20Council%20meets%20in%20person%20at%20City%20Hall.%0ACome%20in%20person%20and%20speak%20up%20if%20you%20feel%20comfortable.%0AWear%20green%20when%20you%20come.%0ACity%20calendar%20listing%3A%20https%3A%2F%2Fwww.southportland.gov%2FCalendar.aspx%3FEID%3D885" target="_blank" rel="noopener">Google Calendar</a>
+    <a href="assets/calendar/events/city-council-meeting-2027-01-05.ics" download="city-council-meeting-2027-01-05.ics">Apple / download .ics</a>
+    <div class="cal-add__other">
+      <span>Other: copy link</span>
+      <span class="cal-add__hint">Copy this link into your calendar app.</span>
+      <code>https://www.protectsouthportland.org/assets/calendar/events/city-council-meeting-2027-01-05.ics</code>
+    </div>
+  </div>
+</details></div>
+    </li>
+<li class="calendar-event" data-event data-event-id="maine-legislature-bill-request-2027-01-07" data-event-start="2027-01-07T16:00:00-05:00" data-event-end="2027-01-07T16:00:00-05:00">
+      <p class="event-when"><time datetime="2027-01-07T16:00:00-05:00">Thursday, Jan. 7, 2027, 4 p.m.</time></p>
+      <h3 class="calendar-event__title">Maine Legislature bill request deadline</h3>
+      <p class="event-kind">Legislative deadline</p>
+      <p class="event-where">Maine State Legislature, Augusta</p>
+      <p class="event-description">State legislators must submit bill requests to the Revisor of Statutes by 4 p.m.</p>
+      <p class="event-level"><span class="event-level__label">Write in by the date</span> <span class="event-action">Contact your state legislators and share your idea by the date.</span></p>
+      <p class="event-details"><a href="https://legislature.maine.gov/senate/calendar/cal.htm" target="_blank" rel="noopener">Joint Rule 202 deadline</a></p>
+      <div class="event-actions"><details class="cal-add">
+  <summary class="btn btn--light">Add to Calendar</summary>
+  <div class="cal-add__menu">
+    <button class="cal-add__close" type="button" aria-label="Close calendar">&times;</button>
+    <a href="https://calendar.google.com/render?action=TEMPLATE&amp;text=Maine%20Legislature%20bill%20request%20deadline&amp;dates=20270107T210000Z%2F20270107T210000Z&amp;location=Maine%20State%20Legislature%2C%20Augusta&amp;details=State%20legislators%20must%20submit%20bill%20requests%20to%20the%20Revisor%20of%20Statutes%20by%204%20p.m.%0AContact%20your%20state%20legislators%20and%20share%20your%20idea%20by%20the%20date.%0AJoint%20Rule%20202%20deadline%3A%20https%3A%2F%2Flegislature.maine.gov%2Fsenate%2Fcalendar%2Fcal.htm" target="_blank" rel="noopener">Google Calendar</a>
+    <a href="assets/calendar/events/maine-legislature-bill-request-2027-01-07.ics" download="maine-legislature-bill-request-2027-01-07.ics">Apple / download .ics</a>
+    <div class="cal-add__other">
+      <span>Other: copy link</span>
+      <span class="cal-add__hint">Copy this link into your calendar app.</span>
+      <code>https://www.protectsouthportland.org/assets/calendar/events/maine-legislature-bill-request-2027-01-07.ics</code>
+    </div>
+  </div>
+</details></div>
+    </li>
+</ol>
+    <div class="next-up__empty" data-events-empty hidden><p>No next tank farms workshop has been announced. When one is set, we will post the date here. Wear green when you come.</p></div>
+  </div>
+  </div>
+</section>
+<script>
+(function () {
+  var now = new Date();
+  var items = document.querySelectorAll('[data-event]');
+  for (var i = 0; i < items.length; i++) {
+    var end = items[i].getAttribute('data-event-end');
+    if (end && new Date(end) < now) items[i].hidden = true;
+  }
+  var widgets = document.querySelectorAll('[data-events-widget]');
+  for (var w = 0; w < widgets.length; w++) {
+    var widget = widgets[w];
+    var kind = widget.getAttribute('data-events-widget');
+    var widgetItems = widget.querySelectorAll('[data-event]');
+    if (kind === 'next' || kind === 'compact') {
+      var shown = null;
+      for (var j = 0; j < widgetItems.length; j++) {
+        var candidate = widgetItems[j];
+        var candidateEnd = candidate.getAttribute('data-event-end');
+        var expired = candidateEnd && new Date(candidateEnd) < now;
+        if (!shown && !expired) {
+          shown = candidate;
+          candidate.hidden = false;
+        } else {
+          candidate.hidden = true;
+        }
+      }
+      var empty = widget.querySelector('[data-events-empty]');
+      if (empty) empty.hidden = shown !== null;
+    } else if (kind === 'calendar') {
+      var anyAlive = false;
+      for (var k = 0; k < widgetItems.length; k++) {
+        if (!widgetItems[k].hidden) anyAlive = true;
+      }
+      var calEmpty = widget.querySelector('[data-events-empty]');
+      if (calEmpty) calEmpty.hidden = anyAlive;
+    }
+  }
+  var pops = document.querySelectorAll('.cal-add');
+  if (!pops.length) return;
+  document.addEventListener('click', function (event) {
+    for (var p = 0; p < pops.length; p++) {
+      if (pops[p].open && !pops[p].contains(event.target)) pops[p].open = false;
+    }
+  });
+  document.addEventListener('keydown', function (event) {
+    if (event.key !== 'Escape') return;
+    for (var p = 0; p < pops.length; p++) {
+      if (pops[p].open) {
+        pops[p].open = false;
+        var summary = pops[p].querySelector('summary');
+        if (summary) summary.focus();
+      }
+    }
+  });
+  for (var q = 0; q < pops.length; q++) {
+    (function (pop) {
+      pop.addEventListener('toggle', function () {
+        if (!pop.open) return;
+        for (var r = 0; r < pops.length; r++) {
+          if (pops[r] !== pop) pops[r].open = false;
+        }
+      });
+      var closeButton = pop.querySelector('.cal-add__close');
+      if (closeButton) closeButton.addEventListener('click', function () {
+        pop.open = false;
+        var summary = pop.querySelector('summary');
+        if (summary) summary.focus();
+      });
+    })(pops[q]);
+  }
+})();
+</script>
+</main>
+
+<footer class="footer">
+  <div class="wrap footer__grid">
+    <div>
+      <img src="assets/psp-logo.png" alt="Protect South Portland logo">
+    </div>
+    <div class="footer__links">
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="our-campaigns.html">Our work</a></li>
+        <li><a href="tank-farms.html">Tank farms</a></li>
+        <li><a href="toolkit.html">Tank farms toolkit</a></li>
+        <li><a href="fertilizer-ban.html">Fertilizer ban</a></li>
+        <li><a href="coastal-flooding.html">Coastal flooding</a></li>
+        <li><a href="past-work.html">Past work</a></li>
+        <li><a href="yard-south-proposal.html">Yard South proposal</a></li>
+        <li><a href="clear-skies.html">Clear Skies</a></li>
+        <li><a href="pesticides.html">Pesticides</a></li>
+        <li><a href="newsletter.html">Newsletter</a></li>
+        <li><a href="act-now.html">Act now</a></li>
+        <li><a href="report-an-odor.html">Report an odor</a></li>
+        <li><a href="donate.html">Donate</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </div>
+    <div class="footer__donate">
+      <p>Help defend our <strong>COMMUNITY</strong>. Please donate to Protect South Portland.</p>
+      <a class="btn btn--cta" href="donate.html">Donate</a>
+    </div>
+  </div>
+  <div class="wrap footer__base">
+    <div class="social">
+      <a href="https://x.com/ProtectSoPo" rel="noopener">X</a>
+      <a href="https://www.facebook.com/protectsouthportland/" rel="noopener">Facebook</a>
+    </div>
+    <p class="credit">A special thank you goes out to Dan Woods and Karen Silverman for their photography donations.</p>
+  </div>
+</footer>
+<script>
+/* Dropdown a11y (2026-10-15), progressive enhancement only. The menus already
+   open and close in CSS (:hover and :focus-within; blur closes) with no
+   JavaScript at all; this script adds Escape-to-close (drop focus, the
+   :focus-within release closes the panel) and keeps aria-expanded truthful
+   on the two parent links, including the mobile static list where the
+   children are always visible at <=1120px. */
+(function () {
+  var nav = document.querySelector(".main-nav");
+  if (!nav) return;
+  var parents = nav.querySelectorAll(".has-sub > a");
+  var MOBILE = window.matchMedia("(max-width: 1120px)");
+  function sync() {
+    parents.forEach(function (a) {
+      var li = a.parentElement;
+      var open = MOBILE.matches || li.matches(":hover") || li.matches(":focus-within");
+      a.setAttribute("aria-expanded", String(open));
+    });
+  }
+  parents.forEach(function (a) {
+    ["focusin", "focusout", "mouseenter", "mouseleave"].forEach(function (type) {
+      a.addEventListener(type, function () { setTimeout(sync, 0); });
+    });
+  });
+  nav.addEventListener("keydown", function (e) {
+    if (e.key !== "Escape" || !e.target.closest(".has-sub")) return;
+    e.preventDefault();
+    if (document.activeElement) document.activeElement.blur();
+    sync();
+  });
+  if (typeof MOBILE.addEventListener === "function") MOBILE.addEventListener("change", sync);
+  sync();
+})();
+</script>
+
+</body>
+</html>

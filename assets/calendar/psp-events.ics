@@ -1,0 +1,66 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Protect South Portland//Event Calendar//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Protect South Portland events
+BEGIN:VTIMEZONE
+TZID:America/New_York
+BEGIN:STANDARD
+DTSTART:19701101T020000
+RRULE:FREQ=YEARLY;BYMONTH=11;BYDAY=1SU
+TZOFFSETFROM:-0400
+TZOFFSETTO:-0500
+TZNAME:EST
+END:STANDARD
+BEGIN:DAYLIGHT
+DTSTART:19700308T020000
+RRULE:FREQ=YEARLY;BYMONTH=3;BYDAY=2SU
+TZOFFSETFROM:-0500
+TZOFFSETTO:-0400
+TZNAME:EDT
+END:DAYLIGHT
+END:VTIMEZONE
+BEGIN:VEVENT
+UID:air-quality-legislation-subcommittee-2026-12-22@protectsouthportland.or
+ g
+DTSTAMP:20261222T140000Z
+DTSTART;TZID=America/New_York:20261222T090000
+DTEND;TZID=America/New_York:20261222T110000
+SUMMARY:Air Quality Legislation Subcommittee
+LOCATION:City Hall Council Chambers\, 25 Cottage Rd\, South Portland (also 
+ on Google Meet)
+DESCRIPTION:The subcommittee reviews draft air quality legislation and take
+ s public comment before it goes to the full City Council.\nCome in person 
+ and speak up if you feel comfortable.\nWear green when you come.\nAgenda a
+ nd meeting details: https://southportland-gov.community.diligentoneplatfor
+ m.com/Portal/MeetingInformation.aspx?Id=2661
+URL:https://southportland-gov.community.diligentoneplatform.com/Portal/Meet
+ ingInformation.aspx?Id=2661
+END:VEVENT
+BEGIN:VEVENT
+UID:city-council-meeting-2027-01-05@protectsouthportland.org
+DTSTAMP:20270105T233000Z
+DTSTART;TZID=America/New_York:20270105T183000
+DTEND;TZID=America/New_York:20270105T210000
+SUMMARY:City Council Meeting
+LOCATION:City Hall Council Chambers\, 25 Cottage Rd\, South Portland
+DESCRIPTION:The full City Council meets in person at City Hall.\nCome in pe
+ rson and speak up if you feel comfortable.\nWear green when you come.\nCit
+ y calendar listing: https://www.southportland.gov/Calendar.aspx?EID=885
+URL:https://www.southportland.gov/Calendar.aspx?EID=885
+END:VEVENT
+BEGIN:VEVENT
+UID:maine-legislature-bill-request-2027-01-07@protectsouthportland.org
+DTSTAMP:20270107T210000Z
+DTSTART;TZID=America/New_York:20270107T160000
+DURATION:PT0S
+SUMMARY:Maine Legislature bill request deadline
+LOCATION:Maine State Legislature\, Augusta
+DESCRIPTION:State legislators must submit bill requests to the Revisor of S
+ tatutes by 4 p.m.\nContact your state legislators and share your idea by t
+ he date.\nJoint Rule 202 deadline: https://legislature.maine.gov/senate/ca
+ lendar/cal.htm
+URL:https://legislature.maine.gov/senate/calendar/cal.htm
+END:VEVENT
+END:VCALENDAR

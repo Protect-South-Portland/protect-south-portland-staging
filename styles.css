@@ -1896,6 +1896,29 @@ blockquote {
 
 .letter-head .cta-row { justify-content: flex-start; }
 
+/* Quiet backwalk to the campaign page (operator follow-up, 2026-12-22): the
+   letter can be a reader's first stop, so a secondary link sits at the top
+   of the left stack before the kicker. It uses --muted text (5.29:1 on
+   --mist) with a light underline so the headline enters first, keeps a 44px
+   target and the same 3px --teal-900 focus ring as the rest of the page. No
+   new colour or card. */
+
+.letter-back { margin: 0 0 10px; }
+
+.letter-back a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--muted);
+  font-size: 0.95rem;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+
+.letter-back a:hover { color: var(--teal-900); }
+
+.letter-back a:focus-visible { outline: 3px solid var(--teal-900); outline-offset: 2px; }
+
 /* ---------- open letter share disclosure (operator request, 2026-12-22) ----------
 
    One collapsed secondary control beside the red PDF action, reusing the

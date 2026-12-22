@@ -782,6 +782,99 @@ blockquote {
 
 .action-band .btn { margin-bottom: 0; }
 
+/* ---------- tank-farms campaign page (design review 2026-12-22) -------- */
+
+/* The campaign page opens with one real photograph under the headline, then
+   a compact status callout and the red ask; the long fence-line briefing
+   moves to a mist band below the ask with a readable measure. Every rule is
+   scoped to the campaign page's own classes so no other page's prose or
+   callout geometry moves. No new colour enters the palette: the hero uses
+   the site's --line, --paper and --muted tokens, the callout its existing
+   --cyan-soft fill and --teal-700 heading, and the briefing the --mist field. */
+
+.campaign-head h1 {
+  font-size: clamp(2rem, 4.8vw, 3rem);
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+}
+
+.campaign-hero { margin: 24px 0 40px; }
+
+/* The photograph is cropped to a wide opening band that keeps the tanks, the
+   ship and the working waterfront in view and drops most of the foreground
+   cemetery; 21:9 at the 1060px column is about 454px, still over a third of
+   a 1200px viewport (brief rule 1). Nearly square corners set the photo apart
+   from the callout's 14px rounding and the pills. */
+
+.campaign-hero img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 21 / 9;
+  object-fit: cover;
+  object-position: 50% 30%;
+  border-radius: 4px;
+  border: 1px solid var(--line);
+}
+
+.campaign-hero figcaption {
+  font-size: 0.8rem;
+  color: var(--muted);
+  margin-top: 8px;
+}
+
+/* The callout shrinks to its text island (about 575px inner measure, 55-75
+   characters in Lato) so the cyan tint no longer stretches across an empty
+   right half; white space beside it frames the block. */
+
+.campaign-status {
+  width: min(100%, 34.5rem);
+  margin: 0;
+  padding: 20px 24px;
+}
+
+.campaign-status h2 {
+  font-size: 1.15rem;
+  margin: 0 0 0.45em;
+}
+
+.campaign-status p {
+  font-size: 1.05rem;
+  line-height: 1.55;
+  margin-bottom: 0;
+}
+
+/* The ask row shares the callout's left edge instead of centering under it:
+   the page's reading path stays one left-aligned column (brief rule 5). */
+
+.campaign-status + .cta-row { justify-content: flex-start; margin: 28px 0 28px; }
+
+.campaign-asks { margin-top: 0; padding-top: 1.2em; }
+
+.campaign-asks ul { max-width: 32rem; }
+
+.campaign-briefing { padding: 64px 0; }
+
+/* Body copy keeps the full left-aligned column while its measure caps at 32rem
+   (about 70-75 characters in Lato at the 18px root), so paragraphs stop
+   reading as slabs; the map note keeps its own centered width. */
+
+.tank-prose > p,
+.tank-prose > ul,
+.tank-prose > ol {
+  max-width: 32rem;
+}
+
+.tank-prose > p.map-note { max-width: 60rem; }
+
+@media (max-width: 700px) {
+  .campaign-head h1 { font-size: 2rem; }
+  .campaign-hero { margin: 16px 0 28px; }
+  .campaign-hero img { aspect-ratio: 16 / 9; object-position: 50% 35%; }
+  .campaign-status { padding: 18px 18px; }
+  .campaign-briefing { padding: 48px 0; }
+}
+
 /* ---------- tank-farms map section --------------------------------- */
 
 .map-frame {

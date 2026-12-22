@@ -1803,6 +1803,115 @@ blockquote {
 
 .letter-head .cta-row { justify-content: flex-start; }
 
+/* ---------- open letter share disclosure (operator request, 2026-12-22) ----------
+
+   One collapsed secondary control beside the red PDF action, reusing the
+   .cal-add grammar: native details/summary, a white menu card with the 2px
+   --teal-900 border, 14px radius and --shadow. The menu anchors to its own
+   left edge so it cannot overflow the 800px wrap or a 412px viewport. No
+   new colour enters the palette: --teal-900 on --paper is 11.57:1, --muted
+   on --paper is 5.56:1, and hover --teal-100 keeps --teal-900 at 10.00:1.
+   Summary and menu targets are at least 44px tall. */
+
+.share-letter { position: relative; display: inline-block; margin: 0.4rem 0; }
+
+.share-letter summary { list-style: none; margin: 0; }
+
+.share-letter summary::-webkit-details-marker { display: none; }
+
+.share-letter__menu {
+  display: none;
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 0;
+  z-index: 30;
+  min-width: 260px;
+  max-width: calc(100vw - 48px);
+  background: var(--paper);
+  color: var(--ink);
+  border: 2px solid var(--teal-900);
+  border-radius: 14px;
+  padding: 8px 10px;
+  box-shadow: var(--shadow);
+}
+
+.share-letter[open] .share-letter__menu { display: block; }
+
+.share-letter__menu a,
+.share-letter__copy {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  min-height: 44px;
+  padding: 8px 10px;
+  background: transparent;
+  border: 0;
+  border-radius: 6px;
+  color: var(--teal-900);
+  font: inherit;
+  font-weight: 700;
+  text-align: left;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.share-letter__menu a:hover,
+.share-letter__copy:hover { background: var(--teal-100); }
+
+.share-letter__menu a:first-of-type { padding-right: 54px; }
+
+.share-letter__menu a:focus-visible,
+.share-letter__copy:focus-visible,
+.share-letter__close:focus-visible { outline: 3px solid var(--teal-900); outline-offset: 2px; }
+
+.share-letter__close {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  background: var(--paper);
+  border: 2px solid var(--teal-900);
+  border-radius: 4px;
+  color: var(--ink);
+  font: inherit;
+  font-size: 1rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.share-letter__close:hover { background: var(--teal-100); }
+
+.share-letter__status {
+  margin: 6px 10px 2px;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.share-letter__status:empty { display: none; }
+
+.share-letter__url {
+  margin: 6px 10px 2px;
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+.share-letter__url code {
+  display: block;
+  margin-top: 4px;
+  padding: 6px 8px;
+  background: var(--mist);
+  border-radius: 8px;
+  color: var(--teal-900);
+  font-size: 0.78rem;
+  word-break: break-all;
+  user-select: all;
+}
+
 .letter-body { padding: 0 0 60px; }
 
 .letter-sheet {

@@ -168,7 +168,22 @@
     <span class="kicker">December 2026</span>
     <h1>Open letter to Governor-elect Pingree</h1>
     <p class="lede">Protect South Portland sent this letter to Governor-elect Hannah Pingree on December 22, 2026. It asks the state to act on tank farm emissions and to include fenceline residents in the work.</p>
-    <p class="cta-row"><a class="btn btn--cta" href="assets/files/open-letter-pingree-2026-12-22.pdf" download="Protect-South-Portland-Letter-to-Governor-Elect-Pingree-2026-12-22.pdf">Download the letter (PDF)</a></p>
+    <div class="cta-row">
+      <a class="btn btn--cta" href="assets/files/open-letter-pingree-2026-12-22.pdf" download="Protect-South-Portland-Letter-to-Governor-Elect-Pingree-2026-12-22.pdf">Download the letter (PDF)</a>
+      <details class="share-letter" data-share-url="https://www.protectsouthportland.org/open-letter-pingree.html">
+        <summary class="btn btn--ghost">Share the letter</summary>
+        <div class="share-letter__menu">
+          <button class="share-letter__close" type="button" aria-label="Close share menu">&times;</button>
+          <a href="https://x.com/intent/post?text=Open%20letter%20to%20Governor-elect%20Pingree&amp;url=https%3A%2F%2Fwww.protectsouthportland.org%2Fopen-letter-pingree.html" target="_blank" rel="noopener">X</a>
+          <a href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fwww.protectsouthportland.org%2Fopen-letter-pingree.html" target="_blank" rel="noopener">Facebook</a>
+          <a href="mailto:?subject=Open%20letter%20to%20Governor-elect%20Pingree&amp;body=https%3A%2F%2Fwww.protectsouthportland.org%2Fopen-letter-pingree.html">Email</a>
+          <button class="share-letter__copy" type="button">Copy link</button>
+          <p class="share-letter__status" role="status" aria-live="polite"></p>
+          <p class="share-letter__url" hidden><span class="share-letter__hint">Copy this link:</span> <code>https://www.protectsouthportland.org/open-letter-pingree.html</code></p>
+          <noscript><p class="share-letter__url"><span class="share-letter__hint">Copy this link:</span> <code>https://www.protectsouthportland.org/open-letter-pingree.html</code></p></noscript>
+        </div>
+      </details>
+    </div>
   </div>
 </section>
 
@@ -217,6 +232,59 @@
   </div>
 </section>
 </div>
+<script>
+(function () {
+  var box = document.querySelector('.share-letter');
+  if (!box) return;
+  var summary = box.querySelector('summary');
+  var close = box.querySelector('.share-letter__close');
+  var copy = box.querySelector('.share-letter__copy');
+  var status = box.querySelector('.share-letter__status');
+  var fallback = box.querySelector('.share-letter__url');
+  var url = box.getAttribute('data-share-url') || '';
+  if (!summary || !copy || !status || !fallback || !url) return;
+  var shareLinks = box.querySelectorAll('.share-letter__menu a');
+  function reset() {
+    status.textContent = '';
+    fallback.hidden = true;
+  }
+  function showFallback() {
+    status.textContent = 'Copying is not available in this browser. Copy the link below.';
+    fallback.hidden = false;
+  }
+  function copyLink() {
+    reset();
+    if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+      navigator.clipboard.writeText(url).then(function () {
+        status.textContent = 'Link copied.';
+      }, showFallback);
+    } else {
+      showFallback();
+    }
+  }
+  copy.addEventListener('click', copyLink);
+  if (close) close.addEventListener('click', function () {
+    box.open = false;
+    summary.focus();
+  });
+  for (var i = 0; i < shareLinks.length; i++) {
+    shareLinks[i].addEventListener('click', function () {
+      box.open = false;
+    });
+  }
+  box.addEventListener('toggle', function () {
+    if (box.open) reset();
+  });
+  document.addEventListener('click', function (event) {
+    if (box.open && !box.contains(event.target)) box.open = false;
+  });
+  document.addEventListener('keydown', function (event) {
+    if (event.key !== 'Escape' || !box.open) return;
+    box.open = false;
+    summary.focus();
+  });
+})();
+</script>
 </main>
 
 <footer class="footer">

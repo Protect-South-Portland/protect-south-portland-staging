@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><!-- staging-gate:injected -->
+<meta name="robots" content="noindex, nofollow">
+<style>
+.staging-gate body{visibility:hidden!important}
+.staging-gate .staging-bar{visibility:visible!important;position:relative;z-index:2147483647}
+.staging-gate-overlay{position:fixed;inset:0;z-index:2147483646;display:flex;align-items:center;justify-content:center;background:#122a2c;color:#e6f1f1;font:16px/1.5 'Segoe UI',system-ui,sans-serif}
+.staging-gate-card{background:#fff;color:#26383a;padding:22px 26px;border-radius:14px;max-width:22rem;box-shadow:0 2px 14px rgba(0,0,0,.35)}
+.staging-gate-title{margin:0 0 10px;font-weight:800;color:#1d3e40}
+.staging-gate-label{display:block;margin-bottom:6px;font-size:.85rem;color:#5c6b6d}
+.staging-gate-input{box-sizing:border-box;width:100%;padding:9px 10px;border:1px solid #dde8e8;border-radius:8px;font:inherit}
+.staging-gate-submit{margin-top:10px;padding:9px 16px;border:0;border-radius:999px;background:#b8401a;color:#fff;font-weight:800;cursor:pointer}
+.staging-gate-wrong{margin:8px 0 0;color:#b8401a;font-size:.85rem}
+</style>
+<script>
+(function () {
+  /* Staging review gate (row 42): deterrence-grade, staging mirror only. */
+  var REQUIRED = "fc951e44474a1600c1deb43d775c49a01da0064f29ced85c967cfa6d65a833b7";
+  var COOKIE = "psp_staging";
+  var docEl = document.documentElement;
+  docEl.className += " staging-gate";
+  function cookieValue() {
+    var parts = document.cookie.split(/;\s*/);
+    for (var i = 0; i < parts.length; i++) {
+      var pair = parts[i].split("=");
+      if (pair[0] === COOKIE) return pair[1];
+    }
+    return null;
+  }
+  function reveal() {
+    docEl.className = docEl.className.replace(" staging-gate", "");
+    var overlay = document.querySelector(".staging-gate-overlay");
+    if (overlay && overlay.parentElement) overlay.parentElement.removeChild(overlay);
+  }
+  function hex(buffer) {
+    var out = [], bytes = new Uint8Array(buffer);
+    for (var i = 0; i < bytes.length; i++) out.push(("0" + bytes[i].toString(16)).slice(-2));
+    return out.join("");
+  }
+  function boot() {
+    if (cookieValue() === REQUIRED) { reveal(); return; }
+    if (!window.crypto || !crypto.subtle) {
+      // fail closed with a plain message: no digest API, no check, no page
+      // (real staging serves over TLS or 127.0.0.1, where subtle exists)
+      card = document.createElement("div");
+      card.className = "staging-gate-card";
+      card.textContent = "This browser cannot verify the access phrase.";
+      var shell = document.createElement("div");
+      shell.className = "staging-gate-overlay";
+      shell.appendChild(card);
+      docEl.appendChild(shell);
+      return;
+    }
+    var overlay = document.createElement("div");
+    overlay.className = "staging-gate-overlay";
+    var card = document.createElement("div");
+    card.className = "staging-gate-card";
+    card.innerHTML = '<p class="staging-gate-title">Staging review</p>' +
+      '<form><label class="staging-gate-label" for="staging-gate-phrase">Enter access phrase</label>' +
+      '<input class="staging-gate-input" id="staging-gate-phrase" type="password" autocomplete="off">' +
+      '<button class="staging-gate-submit" type="submit">Enter</button>' +
+      '<p class="staging-gate-wrong" hidden>Access phrase not recognized.</p></form>';
+    overlay.appendChild(card);
+    docEl.appendChild(overlay);
+    var input = card.querySelector(".staging-gate-input");
+    card.querySelector("form").addEventListener("submit", function (event) {
+      event.preventDefault();
+      crypto.subtle.digest("SHA-256", new TextEncoder().encode(input.value))
+        .then(function (digest) {
+          if (hex(digest) === REQUIRED) {
+            document.cookie = COOKIE + "=" + REQUIRED +
+              "; Path=/; Secure; SameSite=Lax; Max-Age=2592000";
+            reveal();
+          } else {
+            card.querySelector(".staging-gate-wrong").hidden = false;
+            input.value = "";
+            input.focus();
+          }
+        });
+    });
+    input.focus();
+    window.addEventListener("load", function () {
+      /* the embedded map iframe can take focus as it loads; take it back */
+      if (document.querySelector(".staging-gate-overlay")) input.focus();
+    });
+    /* Row 128 delta fix (thr_cip6wf9r3h), capture-proven: the iframe's own
+       load can complete AFTER the window's, and the steal was seen live
+       (focus on the field at load, on the iframe 300ms later), defeating
+       the window-load refocus. Reclaim from every iframe's load too —
+       while the gate is locked the phrase field is the only interactive
+       element. */
+    Array.prototype.forEach.call(document.querySelectorAll("iframe"), function (frame) {
+      frame.addEventListener("load", function () {
+        if (document.querySelector(".staging-gate-overlay")) input.focus();
+      });
+    });
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot);
+  else boot();
+})();
+</script>
+<!-- /staging-gate:injected -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Open letter to Governor-elect Pingree | Protect South Portland</title>
+<meta name="description" content="Protect South Portland sent this open letter to Governor-elect Hannah Pingree on December 22, 2026. Read the full letter and download the PDF.">
+<link rel="icon" type="image/png" href="assets/psp-favicon.png">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<a class="skip-link" href="#content">Skip to content</a>
+<header class="masthead">
+  <div class="masthead__inner">
+    <a class="logo-link" href="index.html">
+      <img src="assets/psp-logo.png" alt="Protect South Portland">
+    </a>
+    <input type="checkbox" id="nav-toggle" class="nav-toggle">
+    <label class="nav-toggle-label" for="nav-toggle" aria-label="Toggle navigation">MENU</label>
+    <nav class="main-nav" aria-label="Main">
+      <!-- Header items, in order: Home, Our work, About, Share your story,
+           Contact, then the Act now pill. Home returned here after the
+           2026-11-23 header pass dropped it on the reasoning that the seal
+           already links home; Newsletter left the header for the signup on its
+           own page, which the footer still links. A persona-named "For..."
+           menu joined on 2026-12-08 and left on 2026-12-10 by operator ruling:
+           the label stopped mid-phrase and its children all repeated the same
+           preposition, so the menu read as a fragment. The audience fork is
+           page content on the homepage now, under the hero, and each persona
+           page is reachable from there and from the cross-links on the pages
+           that already serve that reader. The anti-persona and the internal
+           editor are deliberately absent everywhere. This comment ships inside
+           the built pages, so it names no internal identifiers. -->
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li class="has-sub">
+          <a href="our-campaigns.html" aria-haspopup="true" aria-expanded="false">Our work</a>
+          <ul class="submenu">
+            <li><a href="tank-farms.html">South Portland Tank Farms</a></li>
+            <li><a href="coastal-flooding.html">Coastal Flooding</a></li>
+            <li class="has-sub has-flyout">
+              <a href="past-work.html" aria-haspopup="true" aria-expanded="false">Past work</a>
+              <ul class="submenu flyout">
+                <li><a href="past-work.html">All past work</a></li>
+                <li><a href="yard-south-proposal.html">Yard South Proposal</a></li>
+                <li><a href="clear-skies.html">Clear Skies</a></li>
+                <li><a href="fertilizer-ban.html">Fertilizer Ban</a></li>
+                <li><a href="pesticides.html">Pesticides</a></li>
+              </ul>
+            </li>
+          </ul>
+        </li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="share-your-story.html">Share your story</a></li>
+        <li><a href="contact.html">Contact</a></li>
+        <li class="nav-cta"><a href="act-now.html">Act now</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<script src="assets/js/staging-bar.js" defer></script>
+<main id="content">
+<section class="section page-head">
+  <div class="wrap">
+    <span class="kicker">December 2026</span>
+    <h1>Open letter to Governor-elect Pingree</h1>
+    <p class="lede">Protect South Portland sent this letter to Governor-elect Hannah Pingree on December 22, 2026. It asks the state to act on tank farm emissions and to include fenceline residents in the work.</p>
+    <p class="cta-row"><a class="btn btn--cta" href="assets/files/open-letter-pingree-2026-12-22.pdf" download="Protect-South-Portland-Letter-to-Governor-Elect-Pingree-2026-12-22.pdf">Download the letter (PDF)</a></p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <div class="prose">
+      <article class="letter" aria-label="Open letter to Governor-elect Hannah Pingree, December 22, 2026">
+        <p>December 22, 2026</p>
+        <p>The Honorable Hannah Pingree<br>P.O. Box 79<br>Augusta, ME 04332</p>
+        <p>Dear Governor-elect Pingree,</p>
+        <p>On behalf of Protect South Portland, an all-volunteer organization committed to the health and wellbeing of our community, congratulations on your successful campaign and the early momentum you and your team have gathered in the first weeks of the transition process. As you finalize your legislative agenda for 2027, we ask that you include a plan to substantively and finally address the petroleum tank farms that dominate our city’s landscape. They have polluted our neighborhoods for generations. Here, we offer some background and an outline of the actions your office can take.</p>
+        <p>First, a metaphor. Perhaps you, like many Mainers driving north, experience a sense of relief when you cross the Piscataqua River bridge and see the ‘Welcome Home’ sign on the Interstate. That bridge, an essential piece of public infrastructure, carries well over 20 million vehicles per year and supports countless people in their work, leisure, and travel.</p>
+        <p>In no world would it make sense for the town of Kittery to be solely responsible for maintaining that bridge. Yes, the infrastructure is in Kittery, but the value of that bridge is realized well beyond the Kittery line. In practice, the maintenance costs are spread across both Maine and New Hampshire’s state agencies, sharing the fiscal burden with the institutions that benefit from its continued service.</p>
+        <p>Much less majestic and inspiring than the Piscatacqua River bridge are the 120 petroleum storage tanks located around South Portland’s waterfront. For nearly a century, these tank farms have served as the entry point for petroleum products that are distributed throughout Maine, across northern New England, and into Canada. In 2024, 81% of all petroleum products that entered Maine came through South Portland—over 27.4 million barrels. That included 86% of all unleaded regular gasoline, 75% of asphalt, and 70% of No. 2 fuel oil, which is used for home heating.</p>
+        <p>For nearly a century, those tanks have been surrounded by homes, businesses, playgrounds, schools, day cares, and assisted living facilities. In several neighborhoods, there is no separation between the tank farm fencelines and the spaces in which people spend their lives.</p>
+        <p>Generations of our neighbors have borne the cost of having infrastructure with a capacity to hold 8.6 million barrels of petroleum products embedded in our community. That infrastructure includes six facilities that are each licensed and analyzed separately but, in reality, sit very close to one another. When viewed in total, they are permitted to emit about as much volatile organic compounds as a small oil refinery would.</p>
+        <p>We recognize that individuals and businesses across the entire state currently rely on the petroleum products stored in these tanks, and we expect state regulatory bodies to take every measure possible to protect the health of the people who live alongside the tanks. Instead, both the tank operators and the Department of Environmental Protection have shirked their responsibility to our city and our neighbors.</p>
+        <p>In 2019, the U.S. EPA sued two of those tank operators (Global and Sprague) for violating the federal Clean Air Act for years. The agency sued because the state DEP had explicitly declined to act. The suits were settled with no new mandatory protections in place for our community. Residents continued to push for action alongside Senator Anne Carney, and in 2023 the legislature passed a bill to collect air quality data along the tank farm fencelines.</p>
+        <p>The first year of data is in, and the picture is much clearer than the air we are breathing every day: At five of the six tank farms in South Portland, the air exceeds state health guidelines for benzene, a well-studied carcinogen for which the World Health Organization says there is no safe level of exposure. The fenceline monitors at two facilities in particular—Citgo and South Portland Terminal—consistently and often dramatically exceeded the state ambient air guideline for benzene. Homes, businesses, and the city’s beloved Greenbelt directly abut their fencelines.</p>
+        <p>We have many unanswered questions, but we now have more than enough data from Maine’s DEP to know that these tanks represent a clear and measurable risk to our health. What we need is action. We ask that you consider the following requests:</p>
+        <ol>
+          <li>Direct the DEP to use its existing authority to protect our community. State statute gives Maine DEP the authority to require emitters to do more when their operations pose an “unreasonable risk to environment or public health,” including adding pollution controls. Eric Kennedy, acting director of the Bureau of Air Quality, told the South Portland City Council that these benzene levels represent an unreasonable risk to this community. We ask you to direct the department to use its full authority to stop the emissions.</li>
+          <li>
+            <p>Control emissions, don’t simply study them. In response to the latest data, the DEP has proposed more testing. At a December 1 City Council workshop, Mayor Elyse Tipton said, “Testing in the absence of further action is not acceptable for our community.” Today, there is no mechanism that converts fenceline readings that exceed health guidelines into an enforcement action. South Portland’s legislative delegation is working directly with our community to draft suitable legislation towards this end.</p>
+            <p>As you finalize your legislative agenda, we ask you to put your full support behind these efforts and direct DEP expertise and resources toward working with the Legislature to bring forward the strongest bills possible, pursuing any subsequent rulemaking rigorously and expeditiously, and taking action to mitigate emissions under its existing authority. We recognize the budget challenges the state faces this year, and residents of South Portland have worked and waited decades for the state to act on our behalf. We believe the latest fenceline data demands an urgent response.</p>
+          </li>
+          <li>Include community members. Over the past decade, members of our community have built deep and valuable expertise on tank farm operations, the existing permitting frameworks, legislative mechanisms, monitoring and control technology, and more, because we’ve had to. Everything we know about the price our community pays is rooted in this citizen advocacy. Community participation makes regulatory action stronger, more effective, and more responsive to public concern. Please insist that fenceline residents and Protect South Portland representatives be included in any deliberations, task forces, or working groups that will influence when, where, and how state resources can be deployed.</li>
+        </ol>
+        <p>During your campaign, you pledged to hold fossil fuel companies accountable for the damages they cause. We are excited to see your work on PFAS remediation and a Climate Superfund take shape, and many of us hope to support these initiatives in the coming months. But in the interim, fossil fuel companies in South Portland are polluting our neighborhoods while their owners and operators report record profits and the state looks the other way. This is a cost we are no longer willing to bear alone.</p>
+        <p>Thank you for considering our requests. We look forward to working with your administration to take bold action to protect our neighbors and other tank farm communities. Fenceline monitors at tank farms in Searsport, Bucksport, Bangor, and Hampden also found benzene levels that exceed the state health guideline.</p>
+        <p>We would like to formally invite you to take a walk with us in the Pleasantdale neighborhood of South Portland, where all 18 fenceline monitors around the Citgo facility consistently exceeded the state benzene guideline, and where residents regularly complain of headaches, respiratory difficulties, and more. We hope you will learn what residents experience each day, and direct your DEP to make sure that all communities in Maine have clean air to breathe.</p>
+        <p>Respectfully, on behalf of Protect South Portland:</p>
+        <ul class="contact-list">
+          <li>Chelsea Byun</li>
+          <li>Pamela Cragin</li>
+          <li>Willys DeVoll</li>
+          <li>Alexandra Gulachenski</li>
+          <li>Melinda Hull</li>
+          <li>Cristos Lianides-Chin</li>
+          <li>Alexander Redfield</li>
+          <li>Eliza Ruel</li>
+        </ul>
+        <p>15 Cottage Road, Suite 2154 South Portland, ME 04116</p>
+        <p>Founded in 2013, Protect South Portland is an all-volunteer nonprofit organization with a mission to promote actions and practices that serve to protect the environment and the health and welfare of South Portland.</p>
+        <p>protectsouthportland.org<br>protectsouthportland@gmail.com<br>@protectsouthportland</p>
+      </article>
+      <p class="cta-row"><a class="btn btn--cta" href="assets/files/open-letter-pingree-2026-12-22.pdf" download="Protect-South-Portland-Letter-to-Governor-Elect-Pingree-2026-12-22.pdf">Download the letter (PDF)</a></p>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="footer">
+  <div class="wrap footer__grid">
+    <div>
+      <img src="assets/psp-logo.png" alt="Protect South Portland logo">
+    </div>
+    <div class="footer__links">
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="our-campaigns.html">Our work</a></li>
+        <li><a href="tank-farms.html">Tank farms</a></li>
+        <li><a href="toolkit.html">Tank farms toolkit</a></li>
+        <li><a href="fertilizer-ban.html">Fertilizer ban</a></li>
+        <li><a href="coastal-flooding.html">Coastal flooding</a></li>
+        <li><a href="past-work.html">Past work</a></li>
+        <li><a href="yard-south-proposal.html">Yard South proposal</a></li>
+        <li><a href="clear-skies.html">Clear Skies</a></li>
+        <li><a href="pesticides.html">Pesticides</a></li>
+        <li><a href="newsletter.html">Newsletter</a></li>
+        <li><a href="act-now.html">Act now</a></li>
+        <li><a href="report-an-odor.html">Report an odor</a></li>
+        <li><a href="donate.html">Donate</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </div>
+    <div class="footer__donate">
+      <p>Help defend our <strong>COMMUNITY</strong>. Please donate to Protect South Portland.</p>
+      <a class="btn btn--cta" href="donate.html">Donate</a>
+    </div>
+  </div>
+  <div class="wrap footer__base">
+    <div class="social">
+      <a href="https://x.com/ProtectSoPo" rel="noopener">X</a>
+      <a href="https://www.facebook.com/protectsouthportland/" rel="noopener">Facebook</a>
+    </div>
+    <p class="credit">A special thank you goes out to Dan Woods and Karen Silverman for their photography donations.</p>
+  </div>
+</footer>
+<script>
+/* Dropdown a11y (2026-10-15), progressive enhancement only. The menus already
+   open and close in CSS (:hover and :focus-within; blur closes) with no
+   JavaScript at all; this script adds Escape-to-close (drop focus, the
+   :focus-within release closes the panel) and keeps aria-expanded truthful
+   on the two parent links, including the mobile static list where the
+   children are always visible at <=1120px. */
+(function () {
+  var nav = document.querySelector(".main-nav");
+  if (!nav) return;
+  var parents = nav.querySelectorAll(".has-sub > a");
+  var MOBILE = window.matchMedia("(max-width: 1120px)");
+  function sync() {
+    parents.forEach(function (a) {
+      var li = a.parentElement;
+      var open = MOBILE.matches || li.matches(":hover") || li.matches(":focus-within");
+      a.setAttribute("aria-expanded", String(open));
+    });
+  }
+  parents.forEach(function (a) {
+    ["focusin", "focusout", "mouseenter", "mouseleave"].forEach(function (type) {
+      a.addEventListener(type, function () { setTimeout(sync, 0); });
+    });
+  });
+  nav.addEventListener("keydown", function (e) {
+    if (e.key !== "Escape" || !e.target.closest(".has-sub")) return;
+    e.preventDefault();
+    if (document.activeElement) document.activeElement.blur();
+    sync();
+  });
+  if (typeof MOBILE.addEventListener === "function") MOBILE.addEventListener("change", sync);
+  sync();
+})();
+</script>
+
+</body>
+</html>

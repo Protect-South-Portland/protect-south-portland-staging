@@ -1778,3 +1778,68 @@ blockquote {
 .calendar-event__title { margin: 0 0 4px; font-size: 1.15rem; color: var(--teal-900); }
 .calendar-event .event-description { color: var(--muted); }
 .calendar-event .cal-add__menu { left: 0; transform: none; }
+
+/* ---------- open letter page (2026-12-22 design review) ----------
+
+   The signed open letter to Governor-elect Pingree is a civic document, so
+   the page gives it its own material: one --paper sheet with a 1px --line
+   border, 3px corners and the --shadow token, resting on a --mist field.
+   The sheet is 760px inside an 800px wrap with 20px gutters; 80px of sheet
+   padding leaves a 600px measure at the 18px root (about 68-78 characters).
+   The kicker,
+   Bitter headline, Lato dek and the single red-kite PDF button share the
+   column's left edge. The .cta-row alignment is overridden here on purpose:
+   the button belongs to the header's left spine rather than to a centered
+   button-only row, per the design-director Review brief. Below 700px the
+   sheet padding tightens so the measure stays readable on a phone. */
+
+.letter-page { background: var(--mist); }
+
+.letter-wrap { max-width: 800px; }
+
+.letter-head { padding: 44px 0 30px; }
+
+.letter-head h1 { font-size: clamp(1.85rem, 3.6vw, 2.65rem); text-wrap: balance; }
+
+.letter-head .cta-row { justify-content: flex-start; }
+
+.letter-body { padding: 0 0 60px; }
+
+.letter-sheet {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 3px;
+  box-shadow: var(--shadow);
+  padding: 80px;
+  line-height: 1.68;
+}
+
+.letter-sheet p { margin: 0 0 22px; }
+
+.letter-sheet p:last-child { margin-bottom: 0; }
+
+.letter-sheet > p:nth-of-type(1),
+.letter-sheet > p:nth-of-type(2),
+.letter-sheet > p:nth-of-type(3) { margin-bottom: 38px; }
+
+.letter-sheet > ol { margin: 0 0 22px; padding-left: 1.4em; }
+
+.letter-sheet > ol li { margin: 0 0 18px; }
+
+.letter-sheet > ol li p { margin: 0 0 18px; }
+
+.letter-sheet > ol li p:last-child { margin-bottom: 0; }
+
+.letter-sheet > ol li:last-child { margin-bottom: 0; }
+
+.letter-sheet .contact-list { columns: 1; margin: 6px 0 26px; }
+
+.letter-sheet .contact-list li { margin-bottom: 6px; }
+
+.letter-sheet .contact-list li:last-child { margin-bottom: 0; }
+
+@media (max-width: 700px) {
+  .letter-head { padding: 30px 0 24px; }
+  .letter-body { padding-bottom: 40px; }
+  .letter-sheet { padding: 32px 22px; }
+}

@@ -1,0 +1,158 @@
+{
+  "leg": "Homepage action callout: remove the duplicate Act now link from the compact next-up card",
+  "date": "2026-12-22",
+  "branch": "bb/action-callout-links-2026-12-22",
+  "page": "index.html",
+  "evidence_widths": [
+    412,
+    768,
+    1024,
+    1100,
+    1440
+  ],
+  "before_docs": "staging-fork/main d135e3ae",
+  "after_docs": "working tree with the compact card change",
+  "captures": {
+    "before": [
+      {
+        "label": "before",
+        "width": 412,
+        "file": "before-412.png",
+        "clip": {
+          "x": 0,
+          "y": 4111.984375,
+          "width": 412,
+          "height": 1946.328125
+        },
+        "horizontal_overflow_px": 0,
+        "sha256": "dec589469edf1365cddf3403db55cdccabe2c85c2242cd5a5d59380a7fc9cf66"
+      },
+      {
+        "label": "before",
+        "width": 768,
+        "file": "before-768.png",
+        "clip": {
+          "x": 0,
+          "y": 3792.96875,
+          "width": 768,
+          "height": 1034.5
+        },
+        "horizontal_overflow_px": 0,
+        "sha256": "eb759fa390c92653a478159841659c7d540b37f03c83d2cbd7eb251d9c434ba0"
+      },
+      {
+        "label": "before",
+        "width": 1024,
+        "file": "before-1024.png",
+        "clip": {
+          "x": 0,
+          "y": 3705.5,
+          "width": 1024,
+          "height": 886.0625
+        },
+        "horizontal_overflow_px": 0,
+        "sha256": "fae48d95e81f6bac6f8d5cfbd6ff0660310a5d5615049abf1a41fb865805eccc"
+      },
+      {
+        "label": "before",
+        "width": 1100,
+        "file": "before-1100.png",
+        "clip": {
+          "x": 0,
+          "y": 3767.15625,
+          "width": 1100,
+          "height": 856.375
+        },
+        "horizontal_overflow_px": 0,
+        "sha256": "1942d746aa8c9fd4c3f5941ed051ff327a9f54911c8f7d2be9fd0d94928c358d"
+      },
+      {
+        "label": "before",
+        "width": 1440,
+        "file": "before-1440.png",
+        "clip": {
+          "x": 0,
+          "y": 3734.703125,
+          "width": 1440,
+          "height": 856.375
+        },
+        "horizontal_overflow_px": 0,
+        "sha256": "2fbd15d12fa61fc7c98e672da3968c76d87b5293c73c26d1fdfd36c639f9b83c"
+      }
+    ],
+    "after": [
+      {
+        "label": "after",
+        "width": 412,
+        "file": "after-412.png",
+        "clip": {
+          "x": 0,
+          "y": 4111.984375,
+          "width": 412,
+          "height": 1946.328125
+        },
+        "horizontal_overflow_px": 0,
+        "sha256": "f5df6931a6f2637a249e9e1d10861507154befe185caff81c13ca4afaa457f5b"
+      },
+      {
+        "label": "after",
+        "width": 768,
+        "file": "after-768.png",
+        "clip": {
+          "x": 0,
+          "y": 3792.96875,
+          "width": 768,
+          "height": 1034.5
+        },
+        "horizontal_overflow_px": 0,
+        "sha256": "29ccaeb0466cc4175987ef60d444dfae67c4bdfe4354369e036b1d67a016e769"
+      },
+      {
+        "label": "after",
+        "width": 1024,
+        "file": "after-1024.png",
+        "clip": {
+          "x": 0,
+          "y": 3705.5,
+          "width": 1024,
+          "height": 886.0625
+        },
+        "horizontal_overflow_px": 0,
+        "sha256": "d26c78b262caecbb24475e428de4ae4e4a48b5d6d27598088fe0ce3460f888d2"
+      },
+      {
+        "label": "after",
+        "width": 1100,
+        "file": "after-1100.png",
+        "clip": {
+          "x": 0,
+          "y": 3767.15625,
+          "width": 1100,
+          "height": 856.375
+        },
+        "horizontal_overflow_px": 0,
+        "sha256": "d999c4490fe3c71ff77775cdec4180f7c1fe0c6d1c336f3e6e017ad9e74a21c6"
+      },
+      {
+        "label": "after",
+        "width": 1440,
+        "file": "after-1440.png",
+        "clip": {
+          "x": 0,
+          "y": 3734.703125,
+          "width": 1440,
+          "height": 856.375
+        },
+        "horizontal_overflow_px": 0,
+        "sha256": "9a18cab0c1c3fc9a3d39605eef9ebf2c568d6b025b8eec152315df0b53c1d1b5"
+      }
+    ]
+  },
+  "notes": [
+    "Each PNG crops the homepage #tank-farms .callout at the five standing evidence widths, with 12px of surrounding margin.",
+    "Before: the white NEXT UP card carries Full calendar and Act now, directly above the red ACT NOW button and the outlined CITY COUNCIL EMAILS button.",
+    "After: the card keeps Full calendar only; the red ACT NOW button is the callout's single Act now control.",
+    "The live inline expiry script promoted Jan. 5, 2027 City Council Meeting in both captures because the capture ran after the Dec. 22 subcommittee event ended.",
+    "No copy changed; copy audit on site/pages/index.html reports its 5 pre-existing violations outside this callout."
+  ]
+}

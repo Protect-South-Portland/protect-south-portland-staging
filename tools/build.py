@@ -704,7 +704,7 @@ def _render_compact_event(event, levels):
       <p class="next-up__line"><time datetime="{_esc(event["start"])}">{_esc(_format_event_when(event))}</time></p>
       <h4 class="next-up__name">{_esc(event["title"])}</h4>
       <p class="next-up__meta">{_esc(event["where"])}. <span class="event-level__label">{_esc(level["label"])}</span></p>{wear}
-      <p class="next-up__links"><a href="calendar.html">Full calendar</a> <a href="act-now.html">Act now</a></p>
+      <p class="next-up__links"><a href="calendar.html">Full calendar</a></p>
     </div>'''
 
 
@@ -724,7 +724,7 @@ def _render_calendar_event(event, levels):
 def _empty_state(hidden, with_compact_links=False):
     flag = " hidden" if hidden else ""
     links = ('\n      <p class="next-up__links"><a href="calendar.html">'
-             'Full calendar</a> <a href="act-now.html">Act now</a></p>'
+             'Full calendar</a></p>'
              if with_compact_links else "")
     return (f'<div class="next-up__empty" data-events-empty{flag}>'
             f'<p>{_esc(EMPTY_EVENTS_SENTENCE)}</p>{links}</div>')

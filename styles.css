@@ -1822,17 +1822,107 @@ blockquote {
 
 .next-up__empty p { margin: 0; }
 
-/* The Act now panel is a dark teal surface: the widget's text stays white,
-   its links use the cyan-soft dark-band token, and the calendar popup keeps
-   its own ink on its white panel. */
-.callout--ask .next-up { color: #fff; }
-.callout--ask .next-up__event { border-top-color: rgba(255, 255, 255, 0.35); }
-.callout--ask .next-up__label,
-.callout--ask .next-up .event-kind { color: var(--cyan-soft); }
-.callout--ask .next-up a { color: var(--cyan-soft); }
+/* The Act now panel is a dark teal surface. 2026-12-22 (operator legibility
+   review): the right column read as overload because the Next up widget
+   carried two all-caps kickers, a level pill that repeated the action
+   sentence beneath it, two underlined links at different weights, and two
+   equal white pills above the report-odor ask. The rules below keep the
+   palette and the button family but give the event one calm hierarchy: a
+   sentence-case Next up label, the event title and date as the two bold
+   anchors, quiet meta lines, one plain action sentence (the duplicate level
+   label is dropped in the widget markup when the sentence already says it),
+   a regular-weight wear-green reminder, and one consistent link style.
+   Add to Calendar stays the event's single button in the family's outline
+   treatment on the dark field, so the white Report an odor pill remains the
+   column's one filled control beside the red Email the Council button. */
+.callout--ask .next-up { color: #fff; margin: 14px 0 0; }
+.callout--ask .next-up__event { border-top: 0; padding-top: 0; }
+.callout--ask .next-up__label {
+  margin: 0 0 4px;
+  font-size: 0.95rem;
+  font-weight: 700;
+  letter-spacing: normal;
+  text-transform: none;
+  color: var(--cyan-soft);
+}
+.callout--ask .next-up__title {
+  margin: 0 0 2px;
+  font-size: 1.1rem;
+  line-height: 1.35;
+  color: #fff;
+}
+.callout--ask .next-up__title strong { font-weight: 700; }
+.callout--ask .next-up .event-when {
+  margin: 0 0 4px;
+  font-size: 0.95rem;
+  font-weight: 700;
+  line-height: 1.45;
+  color: #fff;
+  text-wrap: pretty;
+}
+.callout--ask .next-up .event-kind {
+  margin: 0 0 2px;
+  font-size: 0.95rem;
+  font-weight: 400;
+  line-height: 1.45;
+  letter-spacing: normal;
+  text-transform: none;
+  color: var(--teal-100);
+}
+.callout--ask .next-up .event-where {
+  margin: 0 0 8px;
+  font-size: 0.95rem;
+  line-height: 1.45;
+  color: var(--teal-100);
+}
+.callout--ask .next-up .event-description {
+  margin: 0 0 10px;
+  line-height: 1.55;
+  color: #fff;
+}
+.callout--ask .next-up .event-level { margin: 0 0 4px; }
+.callout--ask .next-up .event-level__label {
+  display: block;
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  padding: 0;
+  font-size: inherit;
+  font-weight: 700;
+  line-height: inherit;
+  color: #fff;
+}
+.callout--ask .next-up .event-action { font-weight: 700; }
+.callout--ask .next-up .event-wear {
+  margin: 0 0 10px;
+  font-weight: 400;
+  color: #fff;
+}
+.callout--ask .next-up .event-details {
+  margin: 0 0 12px;
+  font-size: 1rem;
+  line-height: 1.5;
+}
+.callout--ask .next-up a {
+  color: var(--cyan-soft);
+  font-weight: 400;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
 .callout--ask .next-up a:hover { color: #fff; }
 .callout--ask .next-up .cal-add__menu a { color: var(--teal-900); }
 .callout--ask .next-up .cal-add__menu a:hover { color: var(--teal-900); }
+.callout--ask .next-up__actions { margin-top: 0; }
+.callout--ask .next-up .cal-add summary.btn--light {
+  background: transparent;
+  color: #fff;
+  border-color: var(--cyan-soft);
+}
+.callout--ask .next-up .cal-add summary.btn--light:hover {
+  background: var(--teal-950);
+  color: #fff;
+}
+.callout--ask .next-up__more { margin: 10px 0 0; font-weight: 400; }
 .callout--ask .next-up p:last-child { display: block; margin-bottom: 0; }
 
 /* The homepage compact line sits inside the light action callout as a white

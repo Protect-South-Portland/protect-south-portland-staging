@@ -22,23 +22,6 @@ TZNAME:EDT
 END:DAYLIGHT
 END:VTIMEZONE
 BEGIN:VEVENT
-UID:air-quality-legislation-subcommittee-2026-12-22@protectsouthportland.or
- g
-DTSTAMP:20261222T140000Z
-DTSTART;TZID=America/New_York:20261222T090000
-DTEND;TZID=America/New_York:20261222T110000
-SUMMARY:Air Quality Legislation Subcommittee
-LOCATION:City Hall Council Chambers\, 25 Cottage Rd\, South Portland (also 
- on Google Meet)
-DESCRIPTION:The subcommittee reviews draft air quality legislation and take
- s public comment before it goes to the full City Council.\nCome in person 
- and speak up if you feel comfortable.\nWear green when you come.\nAgenda a
- nd meeting details: https://southportland-gov.community.diligentoneplatfor
- m.com/Portal/MeetingInformation.aspx?Id=2661
-URL:https://southportland-gov.community.diligentoneplatform.com/Portal/Meet
- ingInformation.aspx?Id=2661
-END:VEVENT
-BEGIN:VEVENT
 UID:city-council-meeting-2027-01-05@protectsouthportland.org
 DTSTAMP:20270105T233000Z
 DTSTART;TZID=America/New_York:20270105T183000

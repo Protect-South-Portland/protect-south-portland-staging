@@ -1,0 +1,17 @@
+{
+  "leg": "Act now: arms-length copy for state legislators (operator directive 2026-12-22)",
+  "date": "2026-12-22",
+  "branch": "bb/act-now-arms-length-2026-12-22 (off staging-fork/main bf65e87)",
+  "operator_message_verbatim": "the act now page is too chummy about some of the legislators (\"took notes during Dec 1 meeting\", etc.). We need a more arms-length description, don't get overly familiar with ANY public figure as PSP",
+  "why_this_capture_exists": "The state legislators block changed copy. The operator reviews staging by looking at the site, so the page is captured before and after at the five standing evidence widths, plus a clip of the changed section so the copy is readable at full size.",
+  "before_tree": "staging-fork/main bf65e87, its committed docs/ (built for the 2026-12-23 event window)",
+  "after_tree": "this branch's docs/ built with tools/build.py --today 2026-12-23, the same event window as the committed tree",
+  "method": "headless Chromium (Playwright, uv tool python) over a local http.server bound to 127.0.0.1, networkidle and document.fonts.ready awaited, full-page PNG at 412, 768, 1024, 1100 and 1440 with a 900px viewport; the section clips run from the state legislators heading to the next heading",
+  "script": "capture.py, the script that took every file here. Run it as capture.py capture <docs_dir> <outdir> <label> for the full-page set, and as capture.py section <docs_dir> <outdir> <label> for the section clips. It needs the Playwright Python package.",
+  "captures": [
+    "before-<width>.png: the staging head's act-now.html at each width",
+    "after-<width>.png: this branch's act-now.html at each width",
+    "before-section-<width>.png and after-section-<width>.png: the state legislators block at each width"
+  ],
+  "not_done": "nothing here publishes anything; the page reaches staging only through this branch's pull request"
+}

@@ -2408,7 +2408,10 @@ def test_homepage_who_we_are_block(docs):
     # secondary control takes the family's dark-surface treatment,
     # `.btn--light` (white fill, teal-900 ink, the same pair the ask panel
     # renders), and this pin holds it there.
-    idx_top = idx[idx.index('<section class="hero">'):idx.index('<span class="kicker">Current campaign</span>')]
+    index_hero = idx[idx.index('<section class="hero">'):idx.index('<span class="kicker">Current campaign</span>')]
+    # The inward Start here control is outside this original action row.
+    idx_top = index_hero[index_hero.index('<p class="hero__ask">'):]
+    idx_top = idx_top[:idx_top.index('</p>')]
     assert idx_top.count('class="btn') == 2, "the hero action row carries Act now and Report an odor"
     assert 'class="btn btn--cta" href="act-now.html">Act now</a>' in idx_top
     assert 'class="btn btn--light" href="report-an-odor.html">Report an odor</a>' in idx_top
@@ -6203,9 +6206,10 @@ def test_button_rows_center_in_their_container(docs):
         "the campaign-page line is a centered button-only cta-row")
     bare = re.compile(r'<p(?:\s+(?!class="cta-row")[^>]*)?><a class="btn')
     for name in html_files(docs):
-        # the hero's Act now paragraph rides its own pinned design (row 157)
+        # The two hero action rows have their own pinned designs.
         page = read(docs, name).replace(
-            '<p class="hero__ask"><a class="btn', "")
+            '<p class="hero__ask"><a class="btn', "").replace(
+            '<p class="cta-row hero__start"><a class="btn', "")
         m = bare.search(page)
         assert not m, (
             f"{name}: a button-only paragraph does not wear cta-row: "

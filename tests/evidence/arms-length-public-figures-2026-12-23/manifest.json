@@ -1,0 +1,357 @@
+{
+  "leg": "Arms-length public figure copy across staging pages (operator directive 2026-12-22/23)",
+  "date": "2026-12-23",
+  "thread": "thr_pmfwa6hrz5",
+  "branch": "bb/arms-length-public-figures-2026-12-23 (off staging-fork/main 250b3e3)",
+  "operator_directive_verbatim": "the act now page is too chummy about some of the legislators (\"took notes during Dec 1 meeting\", etc.). We need a more arms-length description, don't get overly familiar with ANY public figure as PSP",
+  "scope": "Extends the arms-length rule to the remaining staging pages. Rewrites the LD 163 and LD 71 history on tank-farms.html and the Comprehensive Plan paragraph on past-work.html. The signed open letter to Governor-elect Pingree is flagged for operator review and left unchanged because its HTML and PDF match the sent letter.",
+  "before_tree": "staging-fork/main 250b3e3 committed docs/ (built for 2026-12-23)",
+  "after_tree": "this branch docs/ built with tools/build.py --today 2026-12-23",
+  "method": "headless Chromium (Playwright 1.65.2, uv run --with playwright==1.65.2) over a local http.server bound to 127.0.0.1, networkidle and document.fonts.ready awaited, full-page PNG at 412, 768, 1024, 1100 and 1440 with a 900px viewport; section clips run from the start heading to the next heading named in capture.py",
+  "script": "capture.py, the script that took every file here",
+  "widths": [
+    412,
+    768,
+    1024,
+    1100,
+    1440
+  ],
+  "captures": {
+    "full_pages": [
+      {
+        "file": "before-tank-farms-412.png",
+        "width": 412,
+        "bytes": 3297036,
+        "sha256": "ca4583479b236e1ef7a133716be41f27a8cae3417cc46360e463570af141d144"
+      },
+      {
+        "file": "before-tank-farms-768.png",
+        "width": 768,
+        "bytes": 3720921,
+        "sha256": "648afa2558a197d5e03e71160c1db1817ed20795263aa0c73c0055086ea34478"
+      },
+      {
+        "file": "before-tank-farms-1024.png",
+        "width": 1024,
+        "bytes": 4202320,
+        "sha256": "4c32ec984c00c3e67b45330d6edc7b40b90e672ec8076025fe66f85b61908f47"
+      },
+      {
+        "file": "before-tank-farms-1100.png",
+        "width": 1100,
+        "bytes": 4317318,
+        "sha256": "80833f4414631a0e4b1adb2b821480554dc109242cbac024320f62ba922b588d"
+      },
+      {
+        "file": "before-tank-farms-1440.png",
+        "width": 1440,
+        "bytes": 4452385,
+        "sha256": "a9806fe637d8b5a0aea891d0c50777472a7d9beaf17059b89abe7460cda7d7c4"
+      },
+      {
+        "file": "before-past-work-412.png",
+        "width": 412,
+        "bytes": 996999,
+        "sha256": "9de35b2dbdc488c9154bf5b51dd20187350d5840465fefed6dd93c192c5243eb"
+      },
+      {
+        "file": "before-past-work-768.png",
+        "width": 768,
+        "bytes": 1465675,
+        "sha256": "a5b673846dfd262c16e1402f53b7aa13e0d2b863502caf2c49fdfe1cfd1975b8"
+      },
+      {
+        "file": "before-past-work-1024.png",
+        "width": 1024,
+        "bytes": 1948983,
+        "sha256": "bd1f7e7469ec1fc20fa8d4f53e1c29f7b21805bace6760b6cbdcd96b2e54a4e7"
+      },
+      {
+        "file": "before-past-work-1100.png",
+        "width": 1100,
+        "bytes": 2093816,
+        "sha256": "db2f5c194a00dc92ae3ab05c35381c2eb2c29b7bccd2d12ec23d6266685c7fb0"
+      },
+      {
+        "file": "before-past-work-1440.png",
+        "width": 1440,
+        "bytes": 2144401,
+        "sha256": "43599b440fd7a9e5ad6b741973363c4f0e453fdfa76de535b8ed7f1cdf996638"
+      },
+      {
+        "file": "after-tank-farms-412.png",
+        "width": 412,
+        "bytes": 3283540,
+        "sha256": "1c8c055a42003d547a2e57af1101d42ebe15c7f51182b57f9de6860498496722"
+      },
+      {
+        "file": "after-tank-farms-768.png",
+        "width": 768,
+        "bytes": 3707983,
+        "sha256": "a1abf80d181c937f07a234529f30b28c75c686b58cfdfe169d1f9771ed8034dc"
+      },
+      {
+        "file": "after-tank-farms-1024.png",
+        "width": 1024,
+        "bytes": 4188947,
+        "sha256": "da2e1222110175646ed3bcfc873572c4c5dafd22b4042352a6a81db365593cb5"
+      },
+      {
+        "file": "after-tank-farms-1100.png",
+        "width": 1100,
+        "bytes": 4303599,
+        "sha256": "fc9c1d70791d4274e7d718731629efba86ae5f5dfd638a8afe3f249d69185110"
+      },
+      {
+        "file": "after-tank-farms-1440.png",
+        "width": 1440,
+        "bytes": 4438386,
+        "sha256": "b8851e811a12a92e6451cb64a2b6cc695c14a3bc24fa460eff81688930bcd336"
+      },
+      {
+        "file": "after-past-work-412.png",
+        "width": 412,
+        "bytes": 987486,
+        "sha256": "f579861280cbf07c715316512109ba86d7d9fd2fdbb7d1e16f995339e0105921"
+      },
+      {
+        "file": "after-past-work-768.png",
+        "width": 768,
+        "bytes": 1457088,
+        "sha256": "bde6abdd0be593a9ed238ea07a4ab8d83d5461cd6058d08572147113ca2dbcd4"
+      },
+      {
+        "file": "after-past-work-1024.png",
+        "width": 1024,
+        "bytes": 1941464,
+        "sha256": "31b8a0ecae9515f81b55b96b2294a3524daf02a3ebab958f23331930eb724ea1"
+      },
+      {
+        "file": "after-past-work-1100.png",
+        "width": 1100,
+        "bytes": 2087470,
+        "sha256": "941081babdc85329d283bffe0433b24825ec780ebb522c184fd7581bdbd005f1"
+      },
+      {
+        "file": "after-past-work-1440.png",
+        "width": 1440,
+        "bytes": 2137139,
+        "sha256": "26ba30f007760d7239e885f97e2cdc5c4b95a3fdea5c21e07bfa1e4ae1ff63ed"
+      }
+    ],
+    "sections": [
+      {
+        "file": "before-ld163-412.png",
+        "width": 412,
+        "bytes": 214597,
+        "sha256": "8619a0435761ddf1eb72d3e060bda3d96cbb67ed32b22a2be7d3260d76dda304"
+      },
+      {
+        "file": "before-ld163-768.png",
+        "width": 768,
+        "bytes": 201152,
+        "sha256": "952f8950ab727a04e1f89605e08195444bd5ba0d3f6c53c6a8a3a9197d0cbce8"
+      },
+      {
+        "file": "before-ld163-1024.png",
+        "width": 1024,
+        "bytes": 208336,
+        "sha256": "94794b1388889beb216bf6614a7d69939896d0d5e7e4619432e7272888467cf6"
+      },
+      {
+        "file": "before-ld163-1100.png",
+        "width": 1100,
+        "bytes": 210399,
+        "sha256": "53c231e01a17b88e689f4530f15ff36cbe1655756523739e8c4a8a6e3396a3f8"
+      },
+      {
+        "file": "before-ld163-1440.png",
+        "width": 1440,
+        "bytes": 215787,
+        "sha256": "e6a9b7dec0c0af5784eb33535cd1e3634e7eb967f55d80c38a7e3a80d320b032"
+      },
+      {
+        "file": "before-ld71-412.png",
+        "width": 412,
+        "bytes": 124917,
+        "sha256": "cb37779399b34a1a63ad63215204aa6761f955b7c4b654a0ec97d27021fecad4"
+      },
+      {
+        "file": "before-ld71-768.png",
+        "width": 768,
+        "bytes": 114889,
+        "sha256": "6790f1391a2cff9e70cc07b29a9136802bcf63350b23d6ae746e33630ac00f4d"
+      },
+      {
+        "file": "before-ld71-1024.png",
+        "width": 1024,
+        "bytes": 119055,
+        "sha256": "5a494ff1d4b5222a473e5767dd82e4a0c98bdb3a1983d19af127ac428975e177"
+      },
+      {
+        "file": "before-ld71-1100.png",
+        "width": 1100,
+        "bytes": 119876,
+        "sha256": "1f3a3789a915400a450617e3e5e9c062e5f92a660572b2676ce80163653a8569"
+      },
+      {
+        "file": "before-ld71-1440.png",
+        "width": 1440,
+        "bytes": 125388,
+        "sha256": "c694ca1797bf7e110887bc4c8de5a5a2e6eb1b36daeccb882da111d5923bcf20"
+      },
+      {
+        "file": "before-comp-plan-412.png",
+        "width": 412,
+        "bytes": 362071,
+        "sha256": "7803bdeee89c9c463b608a2818dd11c54cad02b1f7c39f9aaa903a381c419472"
+      },
+      {
+        "file": "before-comp-plan-768.png",
+        "width": 768,
+        "bytes": 721917,
+        "sha256": "2fc3530d56c110442de8e54f20804c54532dd7f17cf332683a9683f0c7e3a9d7"
+      },
+      {
+        "file": "before-comp-plan-1024.png",
+        "width": 1024,
+        "bytes": 1135032,
+        "sha256": "1bf6db044c332e1fa37481a9eea9a3657f62df35713cfe72c59e6518f3a66068"
+      },
+      {
+        "file": "before-comp-plan-1100.png",
+        "width": 1100,
+        "bytes": 1259085,
+        "sha256": "cdcbe3215d31e8257b182b985d16c1abac510d570323705c7a47f8d8705854a7"
+      },
+      {
+        "file": "before-comp-plan-1440.png",
+        "width": 1440,
+        "bytes": 1285682,
+        "sha256": "2818285d6461ee6ef92e3c7fea28b71061a1ded3c5f55d107b334bc4e63dfe1b"
+      },
+      {
+        "file": "after-ld163-412.png",
+        "width": 412,
+        "bytes": 207144,
+        "sha256": "16749069ec83250002bb33523d52a7736183b6f021a1a5587ac0189b6cc189f8"
+      },
+      {
+        "file": "after-ld163-768.png",
+        "width": 768,
+        "bytes": 194799,
+        "sha256": "86fac959b032ed136fbca2e9a860ce25fda8a8746f4dca0a802a363ea4ba0a18"
+      },
+      {
+        "file": "after-ld163-1024.png",
+        "width": 1024,
+        "bytes": 201832,
+        "sha256": "a9a94b1977c2313d3faef1892b28cf8e6ce940940fec1393dae3ca0a9fd36760"
+      },
+      {
+        "file": "after-ld163-1100.png",
+        "width": 1100,
+        "bytes": 203776,
+        "sha256": "d492942ded4ea2dc1c70c8aaca213638b1b87dac86b6d599bceebd0237a6208f"
+      },
+      {
+        "file": "after-ld163-1440.png",
+        "width": 1440,
+        "bytes": 209170,
+        "sha256": "f06d838c49d3924023a47f8c5a8fcb6719eab3dd26b7b3c490a9861d01472a56"
+      },
+      {
+        "file": "after-ld71-412.png",
+        "width": 412,
+        "bytes": 118750,
+        "sha256": "d44dc843f2dea3a74f353a2ff4528c31663f072c710cba44f18f9e8a32d96828"
+      },
+      {
+        "file": "after-ld71-768.png",
+        "width": 768,
+        "bytes": 107993,
+        "sha256": "3290fad52de70a326fae74d1cc66605629a2a4b849dd8fefcbf78f2484029bab"
+      },
+      {
+        "file": "after-ld71-1024.png",
+        "width": 1024,
+        "bytes": 112065,
+        "sha256": "ea951c01e129131b27f10f9dbc745ce993a5eed85d070d8a2c31ace1f7cd47ec"
+      },
+      {
+        "file": "after-ld71-1100.png",
+        "width": 1100,
+        "bytes": 112905,
+        "sha256": "ac601605f2e8838e2b027944ac840843da3c1dd829ea2361345be3e40180e756"
+      },
+      {
+        "file": "after-ld71-1440.png",
+        "width": 1440,
+        "bytes": 118295,
+        "sha256": "d88844907e12488ab88c4b6552f9c62b75c44eff88635c91532d3630b3efab5b"
+      },
+      {
+        "file": "after-comp-plan-412.png",
+        "width": 412,
+        "bytes": 352455,
+        "sha256": "a5003d60d11fd7388a75abb2b86cafe5a549401887f32658f64c305fdf89e6d6"
+      },
+      {
+        "file": "after-comp-plan-768.png",
+        "width": 768,
+        "bytes": 713588,
+        "sha256": "2a7963acbd412f167e4a280984f1ff3a0e21bf6331592432f15315cbb5cfcb4d"
+      },
+      {
+        "file": "after-comp-plan-1024.png",
+        "width": 1024,
+        "bytes": 1126806,
+        "sha256": "1891b98058f533b7ffc5a5804f288656eca01c2d186af3ba52e26e98deb51d45"
+      },
+      {
+        "file": "after-comp-plan-1100.png",
+        "width": 1100,
+        "bytes": 1251145,
+        "sha256": "43ea6d42bb11ba1108a68cab1ab85b5be2a6361200f57ef9542fcc710e575446"
+      },
+      {
+        "file": "after-comp-plan-1440.png",
+        "width": 1440,
+        "bytes": 1277577,
+        "sha256": "59b7d1428d6b3696262b5cab8cae87918ffd9974fa50f9d668c52e77da3e79eb"
+      }
+    ]
+  },
+  "files_changed": [
+    "site/pages/tank-farms.html",
+    "site/pages/past-work.html",
+    "docs/tank-farms.html",
+    "docs/past-work.html",
+    "tests/test_site.py",
+    "tests/evidence/arms-length-public-figures-2026-12-23/"
+  ],
+  "copy_audit": {
+    "before": "copy-audit-before.json",
+    "after": "copy-audit-after.json",
+    "tank-farms.html": {
+      "grade_before": 9.1,
+      "violations_before": 63,
+      "grade_after": 9.1,
+      "violations_after": 61
+    },
+    "past-work.html": {
+      "grade_before": 8.8,
+      "violations_before": 22,
+      "grade_after": 8.8,
+      "violations_after": 22
+    },
+    "open_letter_pingree_html": {
+      "grade_before": 10.8,
+      "violations_before": 13,
+      "changed": false
+    },
+    "note": "All remaining violations on both changed pages are pre-existing legacy copy (em dashes, banned phrase matches in proper names such as Comprehensive Plan, and long sentences). The two rewritten tank-farms lines had two long-sentence violations before; no new violations were introduced."
+  },
+  "read_note": "The section clips and full-page captures were read after capture. The ld163, ld71 and comp-plan clips show the old familiar text removed and the neutral office/record text in place with the page layout intact.",
+  "not_done": "No production change. The open letter HTML and PDF are unchanged; its two chummy passages are flagged in the report."
+}

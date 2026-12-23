@@ -1,0 +1,435 @@
+[
+  {
+    "path": "site/pages/tank-farms.html",
+    "words": 3982,
+    "sentences": 262,
+    "average_sentence": 15.2,
+    "grade": 9.1,
+    "violations": [
+      {
+        "rule": "em-dash",
+        "line": 11,
+        "detail": "em or en dash in prose"
+      },
+      {
+        "rule": "em-dash",
+        "line": 73,
+        "detail": "em or en dash in prose"
+      },
+      {
+        "rule": "meta-discourse",
+        "line": 96,
+        "detail": "this page"
+      },
+      {
+        "rule": "em-dash",
+        "line": 113,
+        "detail": "em or en dash in prose"
+      },
+      {
+        "rule": "em-dash",
+        "line": 114,
+        "detail": "em or en dash in prose"
+      },
+      {
+        "rule": "banned-phrase",
+        "line": 149,
+        "detail": "comprehensive"
+      },
+      {
+        "rule": "em-dash",
+        "line": 163,
+        "detail": "em or en dash in prose"
+      },
+      {
+        "rule": "banned-phrase",
+        "line": 180,
+        "detail": "comprehensive"
+      },
+      {
+        "rule": "meta-discourse",
+        "line": 193,
+        "detail": "this page"
+      },
+      {
+        "rule": "em-dash",
+        "line": 199,
+        "detail": "em or en dash in prose"
+      },
+      {
+        "rule": "em-dash",
+        "line": 206,
+        "detail": "em or en dash in prose"
+      },
+      {
+        "rule": "em-dash",
+        "line": 207,
+        "detail": "em or en dash in prose"
+      },
+      {
+        "rule": "em-dash",
+        "line": 208,
+        "detail": "em or en dash in prose"
+      },
+      {
+        "rule": "em-dash",
+        "line": 209,
+        "detail": "em or en dash in prose"
+      },
+      {
+        "rule": "em-dash",
+        "line": 210,
+        "detail": "em or en dash in prose"
+      },
+      {
+        "rule": "em-dash",
+        "line": 211,
+        "detail": "em or en dash in prose"
+      },
+      {
+        "rule": "em-dash",
+        "line": 212,
+        "detail": "em or en dash in prose"
+      },
+      {
+        "rule": "em-dash",
+        "line": 217,
+        "detail": "em or en dash in prose"
+      },
+      {
+        "rule": "em-dash",
+        "line": 218,
+        "detail": "em or en dash in prose"
+      },
+      {
+        "rule": "em-dash",
+        "line": 219,
+        "detail": "em or en dash in prose"
+      },
+      {
+        "rule": "em-dash",
+        "line": 220,
+        "detail": "em or en dash in prose"
+      },
+      {
+        "rule": "em-dash",
+        "line": 221,
+        "detail": "em or en dash in prose"
+      },
+      {
+        "rule": "em-dash",
+        "line": 222,
+        "detail": "em or en dash in prose"
+      },
+      {
+        "rule": "em-dash",
+        "line": 223,
+        "detail": "em or en dash in prose"
+      },
+      {
+        "rule": "em-dash",
+        "line": 224,
+        "detail": "em or en dash in prose"
+      },
+      {
+        "rule": "em-dash",
+        "line": 225,
+        "detail": "em or en dash in prose"
+      },
+      {
+        "rule": "em-dash",
+        "line": 226,
+        "detail": "em or en dash in prose"
+      },
+      {
+        "rule": "em-dash",
+        "line": 227,
+        "detail": "em or en dash in prose"
+      },
+      {
+        "rule": "em-dash",
+        "line": 228,
+        "detail": "em or en dash in prose"
+      },
+      {
+        "rule": "em-dash",
+        "line": 229,
+        "detail": "em or en dash in prose"
+      },
+      {
+        "rule": "em-dash",
+        "line": 230,
+        "detail": "em or en dash in prose"
+      },
+      {
+        "rule": "em-dash",
+        "line": 231,
+        "detail": "em or en dash in prose"
+      },
+      {
+        "rule": "em-dash",
+        "line": 232,
+        "detail": "em or en dash in prose"
+      },
+      {
+        "rule": "em-dash",
+        "line": 233,
+        "detail": "em or en dash in prose"
+      },
+      {
+        "rule": "em-dash",
+        "line": 234,
+        "detail": "em or en dash in prose"
+      },
+      {
+        "rule": "em-dash",
+        "line": 235,
+        "detail": "em or en dash in prose"
+      },
+      {
+        "rule": "em-dash",
+        "line": 236,
+        "detail": "em or en dash in prose"
+      },
+      {
+        "rule": "em-dash",
+        "line": 237,
+        "detail": "em or en dash in prose"
+      },
+      {
+        "rule": "em-dash",
+        "line": 238,
+        "detail": "em or en dash in prose"
+      },
+      {
+        "rule": "em-dash",
+        "line": 239,
+        "detail": "em or en dash in prose"
+      },
+      {
+        "rule": "em-dash",
+        "line": 240,
+        "detail": "em or en dash in prose"
+      },
+      {
+        "rule": "grade-level",
+        "line": 0,
+        "detail": "9.1 > 9.0"
+      },
+      {
+        "rule": "long-sentence",
+        "line": 0,
+        "detail": "44 words: The reports are public on the City\u2019s Air Quality page: the September 2..."
+      },
+      {
+        "rule": "long-sentence",
+        "line": 0,
+        "detail": "33 words: New state data measuring air quality along the fence lines of these ta..."
+      },
+      {
+        "rule": "long-sentence",
+        "line": 0,
+        "detail": "32 words: At Citgo on Mechanic Street, which sits very close to homes in Pleasan..."
+      },
+      {
+        "rule": "long-sentence",
+        "line": 0,
+        "detail": "33 words: We know that increasing amounts of these VOCs in the air we breathe ar..."
+      },
+      {
+        "rule": "long-sentence",
+        "line": 0,
+        "detail": "35 words: We have heard testimony from people living in the vicinity of the Glob..."
+      },
+      {
+        "rule": "long-sentence",
+        "line": 0,
+        "detail": "35 words: The Human Exposure Model (HEM-3) is a streamlined yet rigorous tool th..."
+      },
+      {
+        "rule": "long-sentence",
+        "line": 0,
+        "detail": "32 words: The risk factors are based upon the permitted levels of emissions for..."
+      },
+      {
+        "rule": "long-sentence",
+        "line": 0,
+        "detail": "31 words: Were those tanks to fill again, the risk estimates above would rise: t..."
+      },
+      {
+        "rule": "long-sentence",
+        "line": 0,
+        "detail": "42 words: The citizens and city officials of South Portland were alerted to this..."
+      },
+      {
+        "rule": "long-sentence",
+        "line": 0,
+        "detail": "31 words: The citizens in the neighborhood of Pleasantdale, where Global\u2019s stora..."
+      },
+      {
+        "rule": "long-sentence",
+        "line": 0,
+        "detail": "34 words: The issue has been further complicated by the fact that the Federal EP..."
+      },
+      {
+        "rule": "long-sentence",
+        "line": 0,
+        "detail": "49 words: The EPA filed a consent decree to address the violations by Global, wh..."
+      },
+      {
+        "rule": "long-sentence",
+        "line": 0,
+        "detail": "43 words: When the citizens of South Portland discovered the terms of the consen..."
+      },
+      {
+        "rule": "long-sentence",
+        "line": 0,
+        "detail": "37 words: After much research on best practices for abating emissions, Protect S..."
+      },
+      {
+        "rule": "long-sentence",
+        "line": 0,
+        "detail": "31 words: After pressure from the people of South Portland, the Maine DEP agreed..."
+      },
+      {
+        "rule": "long-sentence",
+        "line": 0,
+        "detail": "43 words: In 2020 the legislature, according to Resolve LD 1915, directed the Ma..."
+      },
+      {
+        "rule": "long-sentence",
+        "line": 0,
+        "detail": "33 words: Senator Anne Carney\u2019s bill LD 163 with amendments includes fence line..."
+      },
+      {
+        "rule": "long-sentence",
+        "line": 0,
+        "detail": "46 words: In South Portland alone, six tank farm facilities combined are permitt..."
+      },
+      {
+        "rule": "long-sentence",
+        "line": 0,
+        "detail": "36 words: This does not answer the central question: what is the exposure to hig..."
+      }
+    ]
+  },
+  {
+    "path": "site/pages/past-work.html",
+    "words": 936,
+    "sentences": 72,
+    "average_sentence": 13.0,
+    "grade": 8.8,
+    "violations": [
+      {
+        "rule": "em-dash",
+        "line": 12,
+        "detail": "em or en dash in prose"
+      },
+      {
+        "rule": "banned-phrase",
+        "line": 12,
+        "detail": "comprehensive"
+      },
+      {
+        "rule": "banned-phrase",
+        "line": 13,
+        "detail": "comprehensive"
+      },
+      {
+        "rule": "banned-phrase",
+        "line": 19,
+        "detail": "comprehensive"
+      },
+      {
+        "rule": "banned-phrase",
+        "line": 20,
+        "detail": "comprehensive"
+      },
+      {
+        "rule": "banned-phrase",
+        "line": 21,
+        "detail": "comprehensive"
+      },
+      {
+        "rule": "em-dash",
+        "line": 24,
+        "detail": "em or en dash in prose"
+      },
+      {
+        "rule": "banned-phrase",
+        "line": 28,
+        "detail": "comprehensive"
+      },
+      {
+        "rule": "em-dash",
+        "line": 35,
+        "detail": "em or en dash in prose"
+      },
+      {
+        "rule": "em-dash",
+        "line": 38,
+        "detail": "em or en dash in prose"
+      },
+      {
+        "rule": "banned-phrase",
+        "line": 50,
+        "detail": "comprehensive"
+      },
+      {
+        "rule": "banned-phrase",
+        "line": 69,
+        "detail": "comprehensive"
+      },
+      {
+        "rule": "em-dash",
+        "line": 83,
+        "detail": "em or en dash in prose"
+      },
+      {
+        "rule": "em-dash",
+        "line": 84,
+        "detail": "em or en dash in prose"
+      },
+      {
+        "rule": "em-dash",
+        "line": 85,
+        "detail": "em or en dash in prose"
+      },
+      {
+        "rule": "long-sentence",
+        "line": 0,
+        "detail": "32 words: The Comprehensive Plan forms the \u201cfoundation for community actions, po..."
+      },
+      {
+        "rule": "long-sentence",
+        "line": 0,
+        "detail": "39 words: After the January 13th storm surge and flooding, PSP and the community..."
+      },
+      {
+        "rule": "long-sentence",
+        "line": 0,
+        "detail": "32 words: Plan for sea level rise & coastal storms: at least 1.5 \u2013 3 feet of sea..."
+      },
+      {
+        "rule": "long-sentence",
+        "line": 0,
+        "detail": "35 words: At the time, PSP encouraged residents to work with the Comprehensive P..."
+      },
+      {
+        "rule": "long-sentence",
+        "line": 0,
+        "detail": "33 words: The owner filed the contract-zone and zoning amendments on July 31, 20..."
+      },
+      {
+        "rule": "long-sentence",
+        "line": 0,
+        "detail": "32 words: The proximity of bulk petroleum storage facilities to existing residen..."
+      },
+      {
+        "rule": "long-sentence",
+        "line": 0,
+        "detail": "39 words: The 2020 Maine Climate Council Scientific and Technical Committee Repo..."
+      }
+    ]
+  }
+]

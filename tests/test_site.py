@@ -3204,6 +3204,42 @@ def test_where_things_stand_section(docs):
     assert "spo-voc-monitor.html" in ot
 
 
+def test_arms_length_public_figure_copy(docs):
+    """Operator directive, 2026-12-23: public figures are named by office and
+    public action, never with praise or personal familiarity. The campaign
+    page's LD 163/LD 71 history and the past-work Comprehensive Plan paragraph
+    were rewritten from admiring copy to neutral office and record language."""
+    tank = read(docs, "tank-farms.html")
+    for retired in (
+        "diligent advocating",
+        "tireless work",
+        "very appreciative",
+        "very grateful",
+        "overwhelming support of State Legislators",
+    ):
+        assert retired not in tank, retired
+    assert (
+        "LD 163 was signed into law by Governor Mills on June 22, 2021. "
+        "Senator Anne Carney, PSP, and the Tank Coalition of Maine advocated "
+        "for it before the BEP, the ENR, and the State Legislature." in tank
+    )
+    assert (
+        "LD 163 passed with support from Senator Carney, Representatives "
+        "Morales and Millett, PSP, and the Tank Emissions Coalition." in tank
+    )
+    assert "state legislators supported LD 71." in tank
+
+    past = read(docs, "past-work.html")
+    assert "grateful to have such responsive" not in past
+    assert "responsive Comprehensive Plan Committee members" not in past
+    assert (
+        "After the January 13th storm surge and flooding, PSP and the "
+        "community advocated for the Comprehensive Plan Committee to move "
+        "its climate goals from the last of five goals to the number one "
+        "goal for future planning and development." in past
+    )
+
+
 def test_wix_pdfs_mirrored_locally(docs):
     all_html = "\n".join(read(docs, n) for n in html_files(docs))
     assert "protectsouthportland.com/_files" not in all_html

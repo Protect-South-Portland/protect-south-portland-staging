@@ -683,6 +683,24 @@ def render_cal_add(event, level):
 </details>'''
 
 
+def _next_event_level_html(level):
+    """The next widget's encouragement line without repeating its own label.
+
+    The level label and its action sentence can open with the same words
+    ("Come in person" / "Come in person and speak up if you feel comfortable.").
+    The action sentence already carries the level, so the next widget renders
+    it once; other levels keep both, with the label as its own line above the
+    action sentence.
+    """
+    label = level["label"].strip()
+    action = level["action"].strip()
+    action_html = f'<span class="event-action">{_esc(action)}</span>'
+    if label.lower() in action.lower():
+        return action_html
+    return (f'<span class="event-level__label">{_esc(label)}</span> '
+            + action_html)
+
+
 def _render_next_event(event, levels):
     level = levels[event["encouragement"]]
     return f'''<article class="next-up__event" {_event_attrs(event)}>
@@ -691,7 +709,7 @@ def _render_next_event(event, levels):
       <p class="event-kind">{_esc(event["kind"])}</p>
       <p class="event-where">{_esc(event["where"])}</p>
       <p class="event-description">{_esc(event["description"])}</p>
-      <p class="event-level">{_event_level_html(level)}</p>{_event_wear_html(event)}{_event_details_html(event)}
+      <p class="event-level">{_next_event_level_html(level)}</p>{_event_wear_html(event)}{_event_details_html(event)}
       <div class="next-up__actions">{render_cal_add(event, level)}</div>
     </article>'''
 

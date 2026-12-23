@@ -5625,6 +5625,52 @@ def test_act_now_calendar_dropdown_is_native_details(docs):
         assert vendor not in act.lower(), vendor
     for script in re.findall(r'<script[^>]*src="([^"]+)"', act):
         assert script == "assets/js/staging-bar.js", script
+def test_act_now_next_up_legibility_hierarchy(docs):
+    """2026-12-22 operator legibility review of the Act now ask box.
+
+    The annotated right column carried stacked all-caps kickers, a level pill
+    that repeated the action sentence next to it, two underlined links at
+    different weights, and two equal white pills above the report-odor ask.
+    The panel-scoped rules hold the calmer hierarchy: sentence-case Next up
+    and event kind, no pill chrome on the level label, one consistent link
+    weight, the Add to Calendar trigger as the event's one outline button on
+    the dark field, and the duplicate turnout label omitted from the widget
+    markup while the action sentence keeps both facts.
+    """
+    act = read(docs, "act-now.html")
+    css = read(docs, "styles.css")
+    widget = act[act.index('<div class="next-up" data-events-widget="next">'):
+                 act.index('<div class="prose">')]
+    first = re.search(
+        r'<article class="next-up__event"([^>]*)>(.*?)</article>', widget, re.S)
+    assert first, "act-now.html carries the next-up event article"
+    first_body = first.group(2)
+    assert "event-level__label" not in first_body, (
+        "the turnout next-up event must not repeat its level label beside "
+        "the sentence that already says 'Come in person'")
+    assert ('<span class="event-action">Come in person and speak up if you '
+            "feel comfortable.</span>") in first_body
+    assert re.search(r"\.callout--ask \.next-up__label \{[^}]*"
+                     r"text-transform: none;", css, re.S)
+    assert re.search(r"\.callout--ask \.next-up \.event-kind \{[^}]*"
+                     r"text-transform: none;", css, re.S)
+    assert re.search(r"\.callout--ask \.next-up \.event-kind \{[^}]*"
+                     r"letter-spacing: normal;", css, re.S)
+    assert re.search(r"\.callout--ask \.next-up \.event-level__label \{[^}]*"
+                     r"display: block;[^}]*background: transparent;[^}]*"
+                     r"border: 0;", css, re.S)
+    assert re.search(r"\.callout--ask \.next-up a \{[^}]*"
+                     r"font-weight: 400;[^}]*text-decoration-thickness: 1px;",
+                     css, re.S)
+    assert re.search(
+        r"\.callout--ask \.next-up \.cal-add summary\.btn--light \{[^}]*"
+        r"background: transparent;[^}]*color: #fff;[^}]*"
+        r"border-color: var\(--cyan-soft\);", css, re.S)
+    # scope isolation: the general next-up and calendar event rules still
+    # keep their own styling outside the dark Act now panel
+    assert ".event-level__label {\n  display: inline-block;" in css
+
+
 def test_act_now_action_row_keeps_its_gap_when_the_pills_wrap(docs):
     """Retargeted 2026-12-05 (post-Dec 1 cleanup, fb #22).
 

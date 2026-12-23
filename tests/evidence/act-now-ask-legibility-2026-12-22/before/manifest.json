@@ -1,0 +1,104 @@
+{
+  "base": "https://staging.protectsouthportland.org/",
+  "label": "before",
+  "widths": [
+    1440,
+    1280,
+    1024,
+    768,
+    412,
+    360
+  ],
+  "shots": [
+    {
+      "width": 1440,
+      "full": "tests/evidence/act-now-ask-legibility-2026-12-22/before/before-act-now-1440.png",
+      "box": "tests/evidence/act-now-ask-legibility-2026-12-22/before/before-ask-box-1440.png",
+      "compact": "tests/evidence/act-now-ask-legibility-2026-12-22/before/before-next-up-compact-1440.png",
+      "calendar": "tests/evidence/act-now-ask-legibility-2026-12-22/before/before-calendar-list-1440.png",
+      "metrics": {
+        "viewport": 1440,
+        "askWidth": 1060,
+        "nextWidth": 477,
+        "eventId": "city-council-meeting-2027-01-05",
+        "linksInNextUp": 10,
+        "overflowX": false
+      }
+    },
+    {
+      "width": 1280,
+      "full": "tests/evidence/act-now-ask-legibility-2026-12-22/before/before-act-now-1280.png",
+      "box": "tests/evidence/act-now-ask-legibility-2026-12-22/before/before-ask-box-1280.png",
+      "compact": "tests/evidence/act-now-ask-legibility-2026-12-22/before/before-next-up-compact-1280.png",
+      "calendar": "tests/evidence/act-now-ask-legibility-2026-12-22/before/before-calendar-list-1280.png",
+      "metrics": {
+        "viewport": 1280,
+        "askWidth": 1060,
+        "nextWidth": 477,
+        "eventId": "city-council-meeting-2027-01-05",
+        "linksInNextUp": 10,
+        "overflowX": false
+      }
+    },
+    {
+      "width": 1024,
+      "full": "tests/evidence/act-now-ask-legibility-2026-12-22/before/before-act-now-1024.png",
+      "box": "tests/evidence/act-now-ask-legibility-2026-12-22/before/before-ask-box-1024.png",
+      "compact": "tests/evidence/act-now-ask-legibility-2026-12-22/before/before-next-up-compact-1024.png",
+      "calendar": "tests/evidence/act-now-ask-legibility-2026-12-22/before/before-calendar-list-1024.png",
+      "metrics": {
+        "viewport": 1024,
+        "askWidth": 984,
+        "nextWidth": 439,
+        "eventId": "city-council-meeting-2027-01-05",
+        "linksInNextUp": 10,
+        "overflowX": false
+      }
+    },
+    {
+      "width": 768,
+      "full": "tests/evidence/act-now-ask-legibility-2026-12-22/before/before-act-now-768.png",
+      "box": "tests/evidence/act-now-ask-legibility-2026-12-22/before/before-ask-box-768.png",
+      "compact": "tests/evidence/act-now-ask-legibility-2026-12-22/before/before-next-up-compact-768.png",
+      "calendar": "tests/evidence/act-now-ask-legibility-2026-12-22/before/before-calendar-list-768.png",
+      "metrics": {
+        "viewport": 768,
+        "askWidth": 728,
+        "nextWidth": 311,
+        "eventId": "city-council-meeting-2027-01-05",
+        "linksInNextUp": 10,
+        "overflowX": false
+      }
+    },
+    {
+      "width": 412,
+      "full": "tests/evidence/act-now-ask-legibility-2026-12-22/before/before-act-now-412.png",
+      "box": "tests/evidence/act-now-ask-legibility-2026-12-22/before/before-ask-box-412.png",
+      "compact": "tests/evidence/act-now-ask-legibility-2026-12-22/before/before-next-up-compact-412.png",
+      "calendar": "tests/evidence/act-now-ask-legibility-2026-12-22/before/before-calendar-list-412.png",
+      "metrics": {
+        "viewport": 412,
+        "askWidth": 372,
+        "nextWidth": 330,
+        "eventId": "city-council-meeting-2027-01-05",
+        "linksInNextUp": 10,
+        "overflowX": false
+      }
+    },
+    {
+      "width": 360,
+      "full": "tests/evidence/act-now-ask-legibility-2026-12-22/before/before-act-now-360.png",
+      "box": "tests/evidence/act-now-ask-legibility-2026-12-22/before/before-ask-box-360.png",
+      "compact": "tests/evidence/act-now-ask-legibility-2026-12-22/before/before-next-up-compact-360.png",
+      "calendar": "tests/evidence/act-now-ask-legibility-2026-12-22/before/before-calendar-list-360.png",
+      "metrics": {
+        "viewport": 360,
+        "askWidth": 320,
+        "nextWidth": 278,
+        "eventId": "city-council-meeting-2027-01-05",
+        "linksInNextUp": 10,
+        "overflowX": true
+      }
+    }
+  ]
+}

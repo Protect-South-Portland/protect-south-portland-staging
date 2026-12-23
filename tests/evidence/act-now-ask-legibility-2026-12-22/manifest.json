@@ -1,0 +1,239 @@
+{
+  "leg": "Act now ask-box legibility and visual-overload fix (operator annotation of the right-hand column)",
+  "date": "2026-12-22",
+  "branch": "bb/act-now-ask-legibility-2026-12-22",
+  "base": "staging-fork/main d135e3ae (served staging head 6331ac42 at audit time)",
+  "scope": "Only the Act now dark ask box panel-scoped CSS and the Next up widget markup. Nav, letter/PDF/toolkit, persona pages, homepage compact card and calendar page are untouched; shared widget crops are included as proof.",
+  "defects_found": [
+    "Two all-caps kickers (NEXT UP and COUNCIL MEETING) with wide tracking competed with the event title and date.",
+    "The level pill \"Come in person\" sat directly beside the sentence \"Come in person and speak up if you feel comfortable.\", repeating the identical phrase and adding pill chrome.",
+    "Two underlined links had different weights and sizes (City calendar listing 17.1px/400; See the full calendar 18px/700), and \"Wear green when you come.\" was 800 weight, adding to bold saturation.",
+    "Two equal solid white pills (ADD TO CALENDAR and REPORT AN ODOR) sat in the same right column beside the red Email the Council CTA, flattening the hierarchy.",
+    "At 768 the bold 18px date line wrapped \"p.m.\" onto a second line in the 311px column, and the event packed 12 separate visual elements into one narrow stack."
+  ],
+  "changes": [
+    "Panel-scoped Next up CSS (.callout--ask .next-up...) makes the label and event kind sentence-case without tracking, sets the title (1.1rem/700) and date (0.95rem/700) as two clear anchors, puts kind/place in quiet --teal-100 meta lines, makes the description 1rem regular, and makes Wear green regular weight.",
+    "Markup helper _next_event_level_html drops the duplicated level label when the action sentence already contains it (turnout: Come in person); other levels keep label and action as separate plain lines, no pill.",
+    "Both calendar links use one calm link treatment (cyan-soft, 400 weight, 1px underline, 3px offset) and the text-wrap pretty balance keeps the 768 date on one line.",
+    "Add to Calendar stays the event's single button but renders as the button family's outline treatment on the dark field (white label, cyan-soft border, transparent fill, teal-950 hover), so the white Report an odor pill is the column's one filled control beneath the red Email the Council button."
+  ],
+  "tokens_and_contrast": {
+    "no_new_colour_tokens": true,
+    "pairs": [
+      {
+        "pair": "white on --teal-900 (panel body, title, date, outline button label)",
+        "ratio": "11.57:1"
+      },
+      {
+        "pair": "--cyan-soft on --teal-900 (label, links, outline border, focus ring)",
+        "ratio": "10.10:1"
+      },
+      {
+        "pair": "--teal-100 on --teal-900 (kind/place meta)",
+        "ratio": "10.00:1"
+      },
+      {
+        "pair": "white on --teal-950 (outline button hover fill)",
+        "ratio": "15.07:1"
+      }
+    ]
+  },
+  "before_captures": [
+    {
+      "width": 1440,
+      "full": "tests/evidence/act-now-ask-legibility-2026-12-22/before/before-act-now-1440.png",
+      "box": "tests/evidence/act-now-ask-legibility-2026-12-22/before/before-ask-box-1440.png",
+      "compact": "tests/evidence/act-now-ask-legibility-2026-12-22/before/before-next-up-compact-1440.png",
+      "calendar": "tests/evidence/act-now-ask-legibility-2026-12-22/before/before-calendar-list-1440.png",
+      "metrics": {
+        "viewport": 1440,
+        "askWidth": 1060,
+        "nextWidth": 477,
+        "eventId": "city-council-meeting-2027-01-05",
+        "linksInNextUp": 10,
+        "overflowX": false
+      }
+    },
+    {
+      "width": 1280,
+      "full": "tests/evidence/act-now-ask-legibility-2026-12-22/before/before-act-now-1280.png",
+      "box": "tests/evidence/act-now-ask-legibility-2026-12-22/before/before-ask-box-1280.png",
+      "compact": "tests/evidence/act-now-ask-legibility-2026-12-22/before/before-next-up-compact-1280.png",
+      "calendar": "tests/evidence/act-now-ask-legibility-2026-12-22/before/before-calendar-list-1280.png",
+      "metrics": {
+        "viewport": 1280,
+        "askWidth": 1060,
+        "nextWidth": 477,
+        "eventId": "city-council-meeting-2027-01-05",
+        "linksInNextUp": 10,
+        "overflowX": false
+      }
+    },
+    {
+      "width": 1024,
+      "full": "tests/evidence/act-now-ask-legibility-2026-12-22/before/before-act-now-1024.png",
+      "box": "tests/evidence/act-now-ask-legibility-2026-12-22/before/before-ask-box-1024.png",
+      "compact": "tests/evidence/act-now-ask-legibility-2026-12-22/before/before-next-up-compact-1024.png",
+      "calendar": "tests/evidence/act-now-ask-legibility-2026-12-22/before/before-calendar-list-1024.png",
+      "metrics": {
+        "viewport": 1024,
+        "askWidth": 984,
+        "nextWidth": 439,
+        "eventId": "city-council-meeting-2027-01-05",
+        "linksInNextUp": 10,
+        "overflowX": false
+      }
+    },
+    {
+      "width": 768,
+      "full": "tests/evidence/act-now-ask-legibility-2026-12-22/before/before-act-now-768.png",
+      "box": "tests/evidence/act-now-ask-legibility-2026-12-22/before/before-ask-box-768.png",
+      "compact": "tests/evidence/act-now-ask-legibility-2026-12-22/before/before-next-up-compact-768.png",
+      "calendar": "tests/evidence/act-now-ask-legibility-2026-12-22/before/before-calendar-list-768.png",
+      "metrics": {
+        "viewport": 768,
+        "askWidth": 728,
+        "nextWidth": 311,
+        "eventId": "city-council-meeting-2027-01-05",
+        "linksInNextUp": 10,
+        "overflowX": false
+      }
+    },
+    {
+      "width": 412,
+      "full": "tests/evidence/act-now-ask-legibility-2026-12-22/before/before-act-now-412.png",
+      "box": "tests/evidence/act-now-ask-legibility-2026-12-22/before/before-ask-box-412.png",
+      "compact": "tests/evidence/act-now-ask-legibility-2026-12-22/before/before-next-up-compact-412.png",
+      "calendar": "tests/evidence/act-now-ask-legibility-2026-12-22/before/before-calendar-list-412.png",
+      "metrics": {
+        "viewport": 412,
+        "askWidth": 372,
+        "nextWidth": 330,
+        "eventId": "city-council-meeting-2027-01-05",
+        "linksInNextUp": 10,
+        "overflowX": false
+      }
+    },
+    {
+      "width": 360,
+      "full": "tests/evidence/act-now-ask-legibility-2026-12-22/before/before-act-now-360.png",
+      "box": "tests/evidence/act-now-ask-legibility-2026-12-22/before/before-ask-box-360.png",
+      "compact": "tests/evidence/act-now-ask-legibility-2026-12-22/before/before-next-up-compact-360.png",
+      "calendar": "tests/evidence/act-now-ask-legibility-2026-12-22/before/before-calendar-list-360.png",
+      "metrics": {
+        "viewport": 360,
+        "askWidth": 320,
+        "nextWidth": 278,
+        "eventId": "city-council-meeting-2027-01-05",
+        "linksInNextUp": 10,
+        "overflowX": true
+      }
+    }
+  ],
+  "after_captures": [
+    {
+      "width": 1440,
+      "full": "tests/evidence/act-now-ask-legibility-2026-12-22/after/after-act-now-1440.png",
+      "box": "tests/evidence/act-now-ask-legibility-2026-12-22/after/after-ask-box-1440.png",
+      "compact": "tests/evidence/act-now-ask-legibility-2026-12-22/after/after-next-up-compact-1440.png",
+      "calendar": "tests/evidence/act-now-ask-legibility-2026-12-22/after/after-calendar-list-1440.png",
+      "metrics": {
+        "viewport": 1440,
+        "askWidth": 1060,
+        "nextWidth": 477,
+        "eventId": "city-council-meeting-2027-01-05",
+        "linksInNextUp": 10,
+        "overflowX": false
+      }
+    },
+    {
+      "width": 1280,
+      "full": "tests/evidence/act-now-ask-legibility-2026-12-22/after/after-act-now-1280.png",
+      "box": "tests/evidence/act-now-ask-legibility-2026-12-22/after/after-ask-box-1280.png",
+      "compact": "tests/evidence/act-now-ask-legibility-2026-12-22/after/after-next-up-compact-1280.png",
+      "calendar": "tests/evidence/act-now-ask-legibility-2026-12-22/after/after-calendar-list-1280.png",
+      "metrics": {
+        "viewport": 1280,
+        "askWidth": 1060,
+        "nextWidth": 477,
+        "eventId": "city-council-meeting-2027-01-05",
+        "linksInNextUp": 10,
+        "overflowX": false
+      }
+    },
+    {
+      "width": 1024,
+      "full": "tests/evidence/act-now-ask-legibility-2026-12-22/after/after-act-now-1024.png",
+      "box": "tests/evidence/act-now-ask-legibility-2026-12-22/after/after-ask-box-1024.png",
+      "compact": "tests/evidence/act-now-ask-legibility-2026-12-22/after/after-next-up-compact-1024.png",
+      "calendar": "tests/evidence/act-now-ask-legibility-2026-12-22/after/after-calendar-list-1024.png",
+      "metrics": {
+        "viewport": 1024,
+        "askWidth": 984,
+        "nextWidth": 439,
+        "eventId": "city-council-meeting-2027-01-05",
+        "linksInNextUp": 10,
+        "overflowX": false
+      }
+    },
+    {
+      "width": 768,
+      "full": "tests/evidence/act-now-ask-legibility-2026-12-22/after/after-act-now-768.png",
+      "box": "tests/evidence/act-now-ask-legibility-2026-12-22/after/after-ask-box-768.png",
+      "compact": "tests/evidence/act-now-ask-legibility-2026-12-22/after/after-next-up-compact-768.png",
+      "calendar": "tests/evidence/act-now-ask-legibility-2026-12-22/after/after-calendar-list-768.png",
+      "metrics": {
+        "viewport": 768,
+        "askWidth": 728,
+        "nextWidth": 311,
+        "eventId": "city-council-meeting-2027-01-05",
+        "linksInNextUp": 10,
+        "overflowX": false
+      }
+    },
+    {
+      "width": 412,
+      "full": "tests/evidence/act-now-ask-legibility-2026-12-22/after/after-act-now-412.png",
+      "box": "tests/evidence/act-now-ask-legibility-2026-12-22/after/after-ask-box-412.png",
+      "compact": "tests/evidence/act-now-ask-legibility-2026-12-22/after/after-next-up-compact-412.png",
+      "calendar": "tests/evidence/act-now-ask-legibility-2026-12-22/after/after-calendar-list-412.png",
+      "metrics": {
+        "viewport": 412,
+        "askWidth": 372,
+        "nextWidth": 330,
+        "eventId": "city-council-meeting-2027-01-05",
+        "linksInNextUp": 10,
+        "overflowX": false
+      }
+    },
+    {
+      "width": 360,
+      "full": "tests/evidence/act-now-ask-legibility-2026-12-22/after/after-act-now-360.png",
+      "box": "tests/evidence/act-now-ask-legibility-2026-12-22/after/after-ask-box-360.png",
+      "compact": "tests/evidence/act-now-ask-legibility-2026-12-22/after/after-next-up-compact-360.png",
+      "calendar": "tests/evidence/act-now-ask-legibility-2026-12-22/after/after-calendar-list-360.png",
+      "metrics": {
+        "viewport": 360,
+        "askWidth": 320,
+        "nextWidth": 278,
+        "eventId": "city-council-meeting-2027-01-05",
+        "linksInNextUp": 10,
+        "overflowX": true
+      }
+    }
+  ],
+  "capture_note": "before/ are the served staging page (staging.protectsouthportland.org, cookie gate passed) on 2026-12-22; after/ are the freshly built docs/ tree served over local http. Element shots used a capture-only static chrome rule so the sticky masthead/staging bar cannot overlay tall crops. Shared widget crops (homepage compact card, calendar list) are unchanged in presentation because all new rules are panel-scoped.",
+  "orphan_remeasurement": "tests/evidence/act-now-ask-legibility-2026-12-22/remeasure_orphan.py re-measured tests/evidence/act-now-orphan-words-2026-12-05/orphan-measure.json at 412 and 1440 against a fresh --today 2026-11-30 build: counts stay 2/5/6 and 8/5/3, sha 110e45ffa3f73517c5f601d02a629797f4ed9a2238ea9b997e284a35f69ddc02.",
+  "scripts": [
+    {
+      "file": "capture_staging.py",
+      "role": "captures before/after Act now and shared widget crops at 1440, 1280, 1024, 768, 412, 360"
+    },
+    {
+      "file": "remeasure_orphan.py",
+      "role": "re-measures the sha-locked act-now orphan pin against a fresh fixture"
+    }
+  ],
+  "copy_audit": "site/pages/act-now.html source copy is untouched; the copy audit reports the same 7 pre-existing findings (em-dashes, here is what, two long sentences) and no new finding.",
+  "checks": {}
+}

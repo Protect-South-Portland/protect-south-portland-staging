@@ -2,41 +2,41 @@
   "leg": "Act-now ask-paragraph orphan measurements, re-recorded by the post-Dec 1 cleanup leg (ledger row 151's pin)",
   "recorded": "2026-12-05",
   "method": "headless Chromium over a fresh `tools/build.py --today 2026-11-30` fixture tree (the shared banner-window build the suite uses): for every .callout--ask .ask-step .lede paragraph, per-word Range rects grouped by line-top; last-line word count recorded at the two pinning widths",
-  "page_sha256": "7873e736b2926adefea1c12f6c7e1ef8a2188b934dd868ac8189383e7ced56e1",
+  "page_sha256": "110e45ffa3f73517c5f601d02a629797f4ed9a2238ea9b997e284a35f69ddc02",
   "pin_contract": "the sha256 must equal the built act-now.html's hash at test time, so any copy change invalidates the pin until a fresh measurement is recorded; every last_line_word_count must be >= 2",
   "widths": {
     "412": [
       {
-        "opening": "Email the Council and th",
+        "last_line_word_count": 2,
         "last_line": "Manager today",
-        "last_line_word_count": 2
+        "opening": "Email the Council and th"
       },
       {
-        "opening": "Come to City Council mee",
-        "last_line": "Come to City Council meetings",
-        "last_line_word_count": 5
+        "last_line_word_count": 5,
+        "last_line": "Come to City Council meetings.",
+        "opening": "Come to City Council mee"
       },
       {
-        "opening": "Report an odor. Every re",
-        "last_line": "the public record the Council sees",
-        "last_line_word_count": 6
+        "last_line_word_count": 6,
+        "last_line": "the public record the Council sees.",
+        "opening": "Report an odor. Every re"
       }
     ],
     "1440": [
       {
-        "opening": "Email the Council and th",
+        "last_line_word_count": 8,
         "last_line": "Email the Council and the City Manager today",
-        "last_line_word_count": 8
+        "opening": "Email the Council and th"
       },
       {
-        "opening": "Come to City Council mee",
-        "last_line": "Come to City Council meetings",
-        "last_line_word_count": 5
+        "last_line_word_count": 5,
+        "last_line": "Come to City Council meetings.",
+        "opening": "Come to City Council mee"
       },
       {
-        "opening": "Report an odor. Every re",
-        "last_line": "the Council sees",
-        "last_line_word_count": 3
+        "last_line_word_count": 3,
+        "last_line": "the Council sees.",
+        "opening": "Report an odor. Every re"
       }
     ]
   },
@@ -44,5 +44,6 @@
   "remeasured_after_2026_12_10": "Seat-email hotpatch (operator directive 2026-12-10): the Act now card label and example message changed, so the built page's sha256 moved. Re-measured in headless Chromium at both pinning widths against a fresh `tools/build.py --today 2026-11-30` build, the same fixture the suite uses. Captures beside this recording are retaken from that build.",
   "remeasured_after_merge_2026_12_10": "Persona-pages merge onto the seat-email patch (the For... nav sitewide plus the officials cross-link line below the ask block merged with fork main's seat-email change). Re-measured in headless Chromium at both pinning widths against a fresh `--today 2026-11-30` fixture, with document.fonts.ready awaited. 412 counts are identical to the seat-email recording (2/3/6). At 1440 the third ask's last line measures 3 words ('the Council sees.') on this platform's Chromium.",
   "remeasured_2026_12_11": "Persona rebuild (operator ruling after the staging review, 2026-12-10): the For... nav item left the shared header, so every built page's bytes moved again and the ask paragraphs' geometry was re-measured at 412 and 1440 against a fresh `--today 2026-11-30` fixture with document.fonts.ready awaited. The ask copy did not change. 412 reads 2/3/6, identical to every earlier recording; 1440 reads 8/4/3, the same as the seat-email recording, so the one-word drift recorded after the persona merge did not persist on this re-run.",
-  "remeasured_2026_12_19": "Event calendar lane: the show-up step now carries the Next up widget and a short lede paragraph; the lower More ways to help paragraph now points at the event calendar instead of repeating the no-workshop line. Re-measured in headless Chromium at both pinning widths against a fresh `tools/build.py --today 2026-11-30` fixture with document.fonts.ready awaited. 412 reads 2/5/6 and 1440 reads 8/5/3; every last line has at least two words."
+  "remeasured_2026_12_19": "Event calendar lane: the show-up step now carries the Next up widget and a short lede paragraph; the lower More ways to help paragraph now points at the event calendar instead of repeating the no-workshop line. Re-measured in headless Chromium at both pinning widths against a fresh `tools/build.py --today 2026-11-30` fixture with document.fonts.ready awaited. 412 reads 2/5/6 and 1440 reads 8/5/3; every last line has at least two words.",
+  "remeasured_2026_12_22": "Act-now ask-box legibility leg: the Next up widget markup dropped the repeated turnout level label, moving the built page's sha256. Re-measured in headless Chromium at 412 and 1440 against a fresh `tools/build.py --today 2026-11-30` fixture with document.fonts awaited. The ask ledes did not change; 412 reads 2/5/6 and 1440 reads 8/5/3, every last line has at least two words."
 }

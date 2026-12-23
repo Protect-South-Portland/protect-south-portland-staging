@@ -23,6 +23,7 @@ import pytest
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, "tools"))
 
+import guard_all as ga
 import guard_visual as gv
 
 FIXTURES = os.path.join(ROOT, "tests", "fixtures", "guard-visual")
@@ -217,6 +218,68 @@ def test_grid_rule_reports_empty_cells():
         "selector": "ul.card-grid", "reason": "intentional ragged row"}]}
     exempt = capture(grids=[dict(grid, exceptions=["ul.card-grid"])])
     assert gv.check_grids(exempt, exceptions) == []
+
+
+def _campaign_boxes(*, capped_status=False, left_cta=False):
+    boxes = []
+    for selector in gv.CAMPAIGN_HEAD_SELECTORS:
+        rect = {"x": 190, "y": 200, "w": 1060, "h": 200,
+                "right": 1250, "bottom": 400}
+        if selector == ".campaign-status" and capped_status:
+            rect.update({"w": 621, "right": 811})
+        boxes.append({
+            "selector": selector,
+            "index": 0,
+            "rect": rect,
+            "justifyContent": (
+                "flex-start" if left_cta else "center")
+                if selector == ".campaign-status + .cta-row" else "flex-start",
+        })
+    return boxes
+
+
+def test_alignment_rule_requires_one_campaign_content_column():
+    assert gv.check_alignment(capture(boxes=_campaign_boxes())) == []
+
+    broken = capture(boxes=_campaign_boxes(capped_status=True, left_cta=True))
+    findings = gv.check_alignment(broken)
+    assert len(findings) == 2
+    assert {finding.selector for finding in findings} == {
+        ".campaign-status", ".campaign-status + .cta-row"}
+    status = findings[0]
+    assert status.detail["left_delta"] == 0
+    assert status.detail["right_delta"] == -439
+    assert "justify-content" in findings[1].message
+
+
+def test_alignment_rule_rejects_a_missing_campaign_region():
+    boxes = [item for item in _campaign_boxes()
+             if item["selector"] != ".campaign-asks"]
+    findings = gv.check_alignment(capture(boxes=boxes))
+    assert [finding.selector for finding in findings] == [".campaign-asks"]
+    assert "missing" in findings[0].message
+
+
+def test_alignment_rule_ignores_pages_without_the_campaign_head():
+    assert gv.check_alignment(capture(boxes=[{
+        "selector": ".callout", "index": 0,
+        "rect": {"x": 190, "y": 200, "w": 500, "h": 200,
+                 "right": 690, "bottom": 400},
+        "justifyContent": "flex-start",
+    }])) == []
+
+
+def test_guard_all_marks_an_alignment_failure_on_its_page():
+    tools = {
+        "content": {"ok": True, "report": {"pages": {}}},
+        "visual": {"report": {"by_page": {"tank-farms.html": {
+            "checks": {"alignment": "fail"}}}}},
+        "baseline": {"report": {"by_page": {"tank-farms.html": {
+            "status": "pass", "layout": "pass", "pixels": "pass"}}}},
+    }
+    pages = ga.aggregate(tools)
+    assert pages["tank-farms.html"]["layout"] == "fail"
+    assert pages["tank-farms.html"]["status"] == "fail"
 
 
 def test_axe_rule_keeps_serious_and_critical_only():

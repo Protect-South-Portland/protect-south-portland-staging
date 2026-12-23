@@ -847,12 +847,12 @@ blockquote {
   margin-top: 8px;
 }
 
-/* The callout shrinks to its text island (about 575px inner measure, 55-75
-   characters in Lato) so the cyan tint no longer stretches across an empty
-   right half; white space beside it frames the block. */
+/* The callout shares the hero and divider's outer edges. Its paragraph keeps
+   a readable measure inside that full-column card, so the alignment comes
+   from the grid rather than from narrowing the component itself. */
 
 .campaign-status {
-  width: min(100%, 34.5rem);
+  width: 100%;
   margin: 0;
   padding: 20px 24px;
 }
@@ -863,15 +863,16 @@ blockquote {
 }
 
 .campaign-status p {
+  max-width: 65ch;
   font-size: 1.05rem;
   line-height: 1.55;
   margin-bottom: 0;
 }
 
-/* The ask row shares the callout's left edge instead of centering under it:
-   the page's reading path stays one left-aligned column (brief rule 5). */
+/* Button-only rows stay centered under the 2026-11-28 design-system rule;
+   the full-width row also shares the hero, callout and divider's outer edges. */
 
-.campaign-status + .cta-row { justify-content: flex-start; margin: 28px 0 28px; }
+.campaign-status + .cta-row { justify-content: center; margin: 28px 0 28px; }
 
 .campaign-asks { margin-top: 0; padding-top: 1.2em; }
 

@@ -324,7 +324,12 @@ const MEASURE = () => {
       if (!visible(el)) continue;
       const rect = rectOf(el);
       if (!rect || (rect.w < 1 && rect.h < 1)) continue;
-      boxes.push({ selector: boxSelector, index, rect });
+      boxes.push({
+        selector: boxSelector,
+        index,
+        rect,
+        justifyContent: getComputedStyle(el).justifyContent,
+      });
       index += 1;
     }
   }

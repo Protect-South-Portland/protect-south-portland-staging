@@ -95,7 +95,17 @@ SEEDS = (
 TYPE_SELECTORS = ("h1", "h2", "p", ".btn--cta")
 EXCEPTION_CHECKS = ("target_size", "offscreen", "paint", "grid_ragged")
 
-CHECKS = ("overflow", "offscreen", "masthead", "footer", "targets", "paint", "grids", "axe")
+# The campaign head is one composition: its photograph, status, action row and
+# divider must share the content column's outer edges. These selectors are
+# measured on every guard run so a capped child cannot silently break the grid.
+CAMPAIGN_HEAD_SELECTORS = (
+    ".campaign-hero",
+    ".campaign-status",
+    ".campaign-status + .cta-row",
+    ".campaign-asks",
+)
+
+CHECKS = ("overflow", "offscreen", "masthead", "footer", "targets", "paint", "grids", "alignment", "axe")
 EMBED_CHECKS = ("overflow", "offscreen", "targets", "paint", "grids", "axe")
 
 
@@ -383,6 +393,46 @@ def check_grids(capture, exceptions):
     return findings
 
 
+def check_alignment(capture):
+    """The tank-farms head shares one content column and the CTA house rule."""
+    grouped = {}
+    for item in capture.get("boxes", []):
+        grouped.setdefault(item["selector"], []).append(item)
+    if ".campaign-hero" not in grouped:
+        return []
+    findings = []
+    reference = grouped[".campaign-hero"][0]["rect"]
+    for selector in CAMPAIGN_HEAD_SELECTORS[1:]:
+        items = grouped.get(selector) or []
+        if not items:
+            findings.append(Finding(
+                "alignment", capture["page"], capture["width"],
+                f"campaign head is missing its {selector} region",
+                selector=selector))
+            continue
+        rect = items[0]["rect"]
+        left_delta = rect["x"] - reference["x"]
+        right_delta = rect["right"] - reference["right"]
+        if abs(left_delta) > EPS or abs(right_delta) > EPS:
+            findings.append(Finding(
+                "alignment", capture["page"], capture["width"],
+                f"{selector} leaves the campaign content column: "
+                f"left {left_delta:+g}px, right {right_delta:+g}px "
+                "relative to the hero",
+                selector=selector,
+                detail={"left_delta": left_delta, "right_delta": right_delta,
+                        "reference": reference, "rect": rect}))
+    cta = (grouped.get(".campaign-status + .cta-row") or [None])[0]
+    if cta is not None and cta.get("justifyContent") != "center":
+        findings.append(Finding(
+            "alignment", capture["page"], capture["width"],
+            "campaign button-only row does not use the site's centered "
+            f"button rule (justify-content: {cta.get('justifyContent')!r})",
+            selector=".campaign-status + .cta-row",
+            detail={"justifyContent": cta.get("justifyContent")}))
+    return findings
+
+
 def check_axe(capture):
     findings = []
     axe = capture.get("axe") or {}
@@ -410,6 +460,7 @@ def run_checks(capture, exceptions):
     findings += check_targets(capture, exceptions)
     findings += check_paint(capture, exceptions)
     findings += check_grids(capture, exceptions)
+    findings += check_alignment(capture)
     findings += check_axe(capture)
     return findings
 
@@ -531,7 +582,8 @@ def collect(docs_dir, pages, widths, *, shots=None, workers=4, settle_ms=150,
         "seeds": list(SEEDS),
         "typeSelectors": list(TYPE_SELECTORS),
         "exceptionSelectors": selector_list,
-        "boxSelectors": list(box_selectors or ()),
+        "boxSelectors": list(CAMPAIGN_HEAD_SELECTORS if box_selectors is None
+                             else box_selectors),
         "axe": True,
         "requireStylesheet": os.path.abspath(docs_dir) == os.path.abspath(DOCS),
         "deviceScaleFactor": device_scale,

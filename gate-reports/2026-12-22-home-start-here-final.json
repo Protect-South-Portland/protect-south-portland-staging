@@ -1,0 +1,598 @@
+{
+  "date": "2026-12-22-home-start-here-final",
+  "review_model": "deterministic/guard-all",
+  "review_class": "full",
+  "pages": {
+    "404.html": {
+      "rounds": 0,
+      "outcome": "pass",
+      "sha256": "a22a74bb8fbf8810475ffb0c17ebc6a461e9221934f11707b5bf9bab763acce5",
+      "checks": {
+        "content": "pass",
+        "layout": "pass",
+        "accessibility": "pass",
+        "baseline": "pass",
+        "overflow": "pass",
+        "offscreen": "pass",
+        "masthead": "pass",
+        "footer": "pass",
+        "targets": "pass",
+        "paint": "pass",
+        "grids": "pass",
+        "axe": "pass",
+        "baseline_layout": "pass",
+        "baseline_pixels": "pass"
+      }
+    },
+    "about.html": {
+      "rounds": 0,
+      "outcome": "pass",
+      "sha256": "c3d78fe092a8619707a4992e11ed96b2439253618f6517706d217100d46b2c1c",
+      "checks": {
+        "content": "pass",
+        "layout": "pass",
+        "accessibility": "pass",
+        "baseline": "pass",
+        "overflow": "pass",
+        "offscreen": "pass",
+        "masthead": "pass",
+        "footer": "pass",
+        "targets": "pass",
+        "paint": "pass",
+        "grids": "pass",
+        "axe": "pass",
+        "baseline_layout": "pass",
+        "baseline_pixels": "n/a"
+      }
+    },
+    "act-now.html": {
+      "rounds": 0,
+      "outcome": "pass",
+      "sha256": "08ddd2db2f905425f26c1eabbaf52e4a0fb24ecc6d07d4f64db703a60a0e1b8b",
+      "checks": {
+        "content": "pass",
+        "layout": "pass",
+        "accessibility": "pass",
+        "baseline": "pass",
+        "overflow": "pass",
+        "offscreen": "pass",
+        "masthead": "pass",
+        "footer": "pass",
+        "targets": "pass",
+        "paint": "pass",
+        "grids": "pass",
+        "axe": "pass",
+        "baseline_layout": "pass",
+        "baseline_pixels": "pass"
+      }
+    },
+    "calendar.html": {
+      "rounds": 0,
+      "outcome": "pass",
+      "sha256": "727832f0c76ae8a7ad0c50977d92e85a224992cfa4bb5efe18343768fa4aa473",
+      "checks": {
+        "content": "pass",
+        "layout": "pass",
+        "accessibility": "pass",
+        "baseline": "pass",
+        "overflow": "pass",
+        "offscreen": "pass",
+        "masthead": "pass",
+        "footer": "pass",
+        "targets": "pass",
+        "paint": "pass",
+        "grids": "pass",
+        "axe": "pass",
+        "baseline_layout": "pass",
+        "baseline_pixels": "n/a"
+      }
+    },
+    "clear-skies.html": {
+      "rounds": 0,
+      "outcome": "pass",
+      "sha256": "e4dadf449d813a8cec938458c3ea5e272bd9a9b565304259ea92cdc9785aa5b7",
+      "checks": {
+        "content": "pass",
+        "layout": "pass",
+        "accessibility": "pass",
+        "baseline": "pass",
+        "overflow": "pass",
+        "offscreen": "pass",
+        "masthead": "pass",
+        "footer": "pass",
+        "targets": "pass",
+        "paint": "pass",
+        "grids": "pass",
+        "axe": "pass",
+        "baseline_layout": "pass",
+        "baseline_pixels": "n/a"
+      }
+    },
+    "coastal-flooding.html": {
+      "rounds": 0,
+      "outcome": "pass",
+      "sha256": "eeb7b681841e7df86e464a02fa4750c97990e41b6191c7cc261cc2bfa915c7c9",
+      "checks": {
+        "content": "pass",
+        "layout": "pass",
+        "accessibility": "pass",
+        "baseline": "pass",
+        "overflow": "pass",
+        "offscreen": "pass",
+        "masthead": "pass",
+        "footer": "pass",
+        "targets": "pass",
+        "paint": "pass",
+        "grids": "pass",
+        "axe": "pass",
+        "baseline_layout": "pass",
+        "baseline_pixels": "n/a"
+      }
+    },
+    "contact.html": {
+      "rounds": 0,
+      "outcome": "pass",
+      "sha256": "bf783c55b33e2c9658038b9e20f7eb589212da5281a32f733f570aebcd2c6116",
+      "checks": {
+        "content": "pass",
+        "layout": "pass",
+        "accessibility": "pass",
+        "baseline": "pass",
+        "overflow": "pass",
+        "offscreen": "pass",
+        "masthead": "pass",
+        "footer": "pass",
+        "targets": "pass",
+        "paint": "pass",
+        "grids": "pass",
+        "axe": "pass",
+        "baseline_layout": "pass",
+        "baseline_pixels": "n/a"
+      }
+    },
+    "dec-1-workshop.html": {
+      "rounds": 0,
+      "outcome": "pass",
+      "sha256": "c99105037d638ffe1f2bc0b133ebc525fa23b211ad75433836d27c29c8eb37bc",
+      "checks": {
+        "content": "pass",
+        "layout": "pass",
+        "accessibility": "pass",
+        "baseline": "pass",
+        "overflow": "pass",
+        "offscreen": "pass",
+        "masthead": "pass",
+        "footer": "pass",
+        "targets": "pass",
+        "paint": "pass",
+        "grids": "pass",
+        "axe": "pass",
+        "baseline_layout": "pass",
+        "baseline_pixels": "pass"
+      }
+    },
+    "donate.html": {
+      "rounds": 0,
+      "outcome": "pass",
+      "sha256": "5ea962e1457d7017a941738a72160424650d3cbca5e1ac2ecb32221583c04f5b",
+      "checks": {
+        "content": "pass",
+        "layout": "pass",
+        "accessibility": "pass",
+        "baseline": "pass",
+        "overflow": "pass",
+        "offscreen": "pass",
+        "masthead": "pass",
+        "footer": "pass",
+        "targets": "pass",
+        "paint": "pass",
+        "grids": "pass",
+        "axe": "pass",
+        "baseline_layout": "pass",
+        "baseline_pixels": "n/a"
+      }
+    },
+    "fertilizer-ban.html": {
+      "rounds": 0,
+      "outcome": "pass",
+      "sha256": "2b1570fe4bfb9d07f93f75e44ba8907248a471bb4464bdf836ea24c10c52b279",
+      "checks": {
+        "content": "pass",
+        "layout": "pass",
+        "accessibility": "pass",
+        "baseline": "pass",
+        "overflow": "pass",
+        "offscreen": "pass",
+        "masthead": "pass",
+        "footer": "pass",
+        "targets": "pass",
+        "paint": "pass",
+        "grids": "pass",
+        "axe": "pass",
+        "baseline_layout": "pass",
+        "baseline_pixels": "n/a"
+      }
+    },
+    "for-officials.html": {
+      "rounds": 0,
+      "outcome": "pass",
+      "sha256": "e2262e6a4578669b26fd30d9df69b1c4c6d3a39635074024b4fd2ab10a4994bb",
+      "checks": {
+        "content": "pass",
+        "layout": "pass",
+        "accessibility": "pass",
+        "baseline": "pass",
+        "overflow": "pass",
+        "offscreen": "pass",
+        "masthead": "pass",
+        "footer": "pass",
+        "targets": "pass",
+        "paint": "pass",
+        "grids": "pass",
+        "axe": "pass",
+        "baseline_layout": "pass",
+        "baseline_pixels": "n/a"
+      }
+    },
+    "for-residents.html": {
+      "rounds": 0,
+      "outcome": "pass",
+      "sha256": "9b4c8b3670c14ad3146fea8a75b051c0927426009a66ddda0088322ea8babded",
+      "checks": {
+        "content": "pass",
+        "layout": "pass",
+        "accessibility": "pass",
+        "baseline": "pass",
+        "overflow": "pass",
+        "offscreen": "pass",
+        "masthead": "pass",
+        "footer": "pass",
+        "targets": "pass",
+        "paint": "pass",
+        "grids": "pass",
+        "axe": "pass",
+        "baseline_layout": "pass",
+        "baseline_pixels": "n/a"
+      }
+    },
+    "index.html": {
+      "rounds": 0,
+      "outcome": "pass",
+      "sha256": "2a6f07ba0498fce0b97be210b816a649c51080a6ab0b1d45cd11c30daa273924",
+      "checks": {
+        "content": "pass",
+        "layout": "pass",
+        "accessibility": "pass",
+        "baseline": "pass",
+        "overflow": "pass",
+        "offscreen": "pass",
+        "masthead": "pass",
+        "footer": "pass",
+        "targets": "pass",
+        "paint": "pass",
+        "grids": "pass",
+        "axe": "pass",
+        "baseline_layout": "pass",
+        "baseline_pixels": "pass"
+      }
+    },
+    "map/embed.html": {
+      "rounds": 0,
+      "outcome": "pass",
+      "sha256": "4cf7b0afbd1075c88fa322b729fbb1f68bf77cb1751d132f6c941f00248e73f9",
+      "checks": {
+        "content": "pass",
+        "layout": "pass",
+        "accessibility": "pass",
+        "baseline": "pass",
+        "overflow": "pass",
+        "offscreen": "pass",
+        "targets": "pass",
+        "paint": "pass",
+        "grids": "pass",
+        "axe": "pass",
+        "masthead": "n/a",
+        "footer": "n/a",
+        "baseline_layout": "pass",
+        "baseline_pixels": "n/a"
+      }
+    },
+    "map/map.html": {
+      "rounds": 0,
+      "outcome": "pass",
+      "sha256": "1556021814ad664eaeecbfa5f6e6fd39690ae69b9ffb3dd5f91707b4587d8414",
+      "checks": {
+        "content": "pass",
+        "layout": "pass",
+        "accessibility": "pass",
+        "baseline": "pass",
+        "overflow": "pass",
+        "offscreen": "pass",
+        "targets": "pass",
+        "paint": "pass",
+        "grids": "pass",
+        "axe": "pass",
+        "masthead": "n/a",
+        "footer": "n/a",
+        "baseline_layout": "pass",
+        "baseline_pixels": "n/a"
+      }
+    },
+    "newsletter.html": {
+      "rounds": 0,
+      "outcome": "pass",
+      "sha256": "6ceb933a80d8e982f353fc7d0e01dcf07138e56df84fd592bf1e8236fe91bd5d",
+      "checks": {
+        "content": "pass",
+        "layout": "pass",
+        "accessibility": "pass",
+        "baseline": "pass",
+        "overflow": "pass",
+        "offscreen": "pass",
+        "masthead": "pass",
+        "footer": "pass",
+        "targets": "pass",
+        "paint": "pass",
+        "grids": "pass",
+        "axe": "pass",
+        "baseline_layout": "pass",
+        "baseline_pixels": "n/a"
+      }
+    },
+    "open-letter-pingree.html": {
+      "rounds": 0,
+      "outcome": "pass",
+      "sha256": "0ecca1756d5910fb2e28467b760211c45070b1ebcad18a0f2e9472a471fbf685",
+      "checks": {
+        "content": "pass",
+        "layout": "pass",
+        "accessibility": "pass",
+        "baseline": "pass",
+        "overflow": "pass",
+        "offscreen": "pass",
+        "masthead": "pass",
+        "footer": "pass",
+        "targets": "pass",
+        "paint": "pass",
+        "grids": "pass",
+        "axe": "pass",
+        "baseline_layout": "pass",
+        "baseline_pixels": "n/a"
+      }
+    },
+    "our-campaigns.html": {
+      "rounds": 0,
+      "outcome": "pass",
+      "sha256": "9ed5b6566121d2be4b55aa32443b5e13ba77e40ef0b3a5c5ba29df79255c2da6",
+      "checks": {
+        "content": "pass",
+        "layout": "pass",
+        "accessibility": "pass",
+        "baseline": "pass",
+        "overflow": "pass",
+        "offscreen": "pass",
+        "masthead": "pass",
+        "footer": "pass",
+        "targets": "pass",
+        "paint": "pass",
+        "grids": "pass",
+        "axe": "pass",
+        "baseline_layout": "pass",
+        "baseline_pixels": "n/a"
+      }
+    },
+    "past-work.html": {
+      "rounds": 0,
+      "outcome": "pass",
+      "sha256": "4b87f6578e31d6b01f333bfdae93b3554dbc6dc6261d92f2750f8c8c68cca51e",
+      "checks": {
+        "content": "pass",
+        "layout": "pass",
+        "accessibility": "pass",
+        "baseline": "pass",
+        "overflow": "pass",
+        "offscreen": "pass",
+        "masthead": "pass",
+        "footer": "pass",
+        "targets": "pass",
+        "paint": "pass",
+        "grids": "pass",
+        "axe": "pass",
+        "baseline_layout": "pass",
+        "baseline_pixels": "n/a"
+      }
+    },
+    "pesticides.html": {
+      "rounds": 0,
+      "outcome": "pass",
+      "sha256": "b952ef56829ad76c204061d9f80db8ac96ec47255ec106b46b94d3b36a761268",
+      "checks": {
+        "content": "pass",
+        "layout": "pass",
+        "accessibility": "pass",
+        "baseline": "pass",
+        "overflow": "pass",
+        "offscreen": "pass",
+        "masthead": "pass",
+        "footer": "pass",
+        "targets": "pass",
+        "paint": "pass",
+        "grids": "pass",
+        "axe": "pass",
+        "baseline_layout": "pass",
+        "baseline_pixels": "n/a"
+      }
+    },
+    "press.html": {
+      "rounds": 0,
+      "outcome": "pass",
+      "sha256": "d669e7d6b15a49dbcc6b324b573caa8277052733bc2ce84156d830538305ff8f",
+      "checks": {
+        "content": "pass",
+        "layout": "pass",
+        "accessibility": "pass",
+        "baseline": "pass",
+        "overflow": "pass",
+        "offscreen": "pass",
+        "masthead": "pass",
+        "footer": "pass",
+        "targets": "pass",
+        "paint": "pass",
+        "grids": "pass",
+        "axe": "pass",
+        "baseline_layout": "pass",
+        "baseline_pixels": "n/a"
+      }
+    },
+    "report-an-odor.html": {
+      "rounds": 0,
+      "outcome": "pass",
+      "sha256": "89a6399bf30efc17d5e6e26319f1aaaeb150d8e66c61520453e616f32b4c3322",
+      "checks": {
+        "content": "pass",
+        "layout": "pass",
+        "accessibility": "pass",
+        "baseline": "pass",
+        "overflow": "pass",
+        "offscreen": "pass",
+        "masthead": "pass",
+        "footer": "pass",
+        "targets": "pass",
+        "paint": "pass",
+        "grids": "pass",
+        "axe": "pass",
+        "baseline_layout": "pass",
+        "baseline_pixels": "n/a"
+      }
+    },
+    "share-your-story.html": {
+      "rounds": 0,
+      "outcome": "pass",
+      "sha256": "c621a298a7d43f1cf748fcbf8f5ec3ff26051662afd3d63330da1cb603b76447",
+      "checks": {
+        "content": "pass",
+        "layout": "pass",
+        "accessibility": "pass",
+        "baseline": "pass",
+        "overflow": "pass",
+        "offscreen": "pass",
+        "masthead": "pass",
+        "footer": "pass",
+        "targets": "pass",
+        "paint": "pass",
+        "grids": "pass",
+        "axe": "pass",
+        "baseline_layout": "pass",
+        "baseline_pixels": "n/a"
+      }
+    },
+    "tank-farms.html": {
+      "rounds": 0,
+      "outcome": "pass",
+      "sha256": "80efb70dc579072a72d715b3cf76f4d3431f144e9ef0fddcd14db6584585afdf",
+      "checks": {
+        "content": "pass",
+        "layout": "pass",
+        "accessibility": "pass",
+        "baseline": "pass",
+        "overflow": "pass",
+        "offscreen": "pass",
+        "masthead": "pass",
+        "footer": "pass",
+        "targets": "pass",
+        "paint": "pass",
+        "grids": "pass",
+        "axe": "pass",
+        "baseline_layout": "pass",
+        "baseline_pixels": "pass"
+      }
+    },
+    "toolkit.html": {
+      "rounds": 0,
+      "outcome": "pass",
+      "sha256": "8fd848eff50dd06bacc272385464d8e124a62425f80e6c6dd0661df25e675bd5",
+      "checks": {
+        "content": "pass",
+        "layout": "pass",
+        "accessibility": "pass",
+        "baseline": "pass",
+        "overflow": "pass",
+        "offscreen": "pass",
+        "masthead": "pass",
+        "footer": "pass",
+        "targets": "pass",
+        "paint": "pass",
+        "grids": "pass",
+        "axe": "pass",
+        "baseline_layout": "pass",
+        "baseline_pixels": "n/a"
+      }
+    },
+    "videos.html": {
+      "rounds": 0,
+      "outcome": "pass",
+      "sha256": "398530b1ca82b5be352e7e19f004fcf525d54d17690f21f3f695bcbd6ae32f9a",
+      "checks": {
+        "content": "pass",
+        "layout": "pass",
+        "accessibility": "pass",
+        "baseline": "pass",
+        "overflow": "pass",
+        "offscreen": "pass",
+        "masthead": "pass",
+        "footer": "pass",
+        "targets": "pass",
+        "paint": "pass",
+        "grids": "pass",
+        "axe": "pass",
+        "baseline_layout": "pass",
+        "baseline_pixels": "pass"
+      }
+    },
+    "yard-south-proposal.html": {
+      "rounds": 0,
+      "outcome": "pass",
+      "sha256": "c9b5a282ec61d431a99a9c946f55a2cab7b57ab9dec0bae800d2c0adb86b6b86",
+      "checks": {
+        "content": "pass",
+        "layout": "pass",
+        "accessibility": "pass",
+        "baseline": "pass",
+        "overflow": "pass",
+        "offscreen": "pass",
+        "masthead": "pass",
+        "footer": "pass",
+        "targets": "pass",
+        "paint": "pass",
+        "grids": "pass",
+        "axe": "pass",
+        "baseline_layout": "pass",
+        "baseline_pixels": "n/a"
+      }
+    }
+  },
+  "scope_note": "Deterministic UTC run on merged source 00ac641367d5722409a1af62c2f55c4f3aa2347c. Content, layout and accessibility passed on all 27 pages at five widths. macOS baselines passed all six key pages. Linux baseline workflow 51248431097 ran on the same source. The report hashes represent the December 23 UTC build, including the expired December 22 calendar event removal.",
+  "deterministic": {
+    "run_generated_at": "2026-12-23T04:39:47+00:00",
+    "run_duration_s": 96.45,
+    "tools": {
+      "content": {
+        "ok": true,
+        "returncode": 0,
+        "duration_s": 0.09
+      },
+      "visual": {
+        "ok": true,
+        "returncode": 0,
+        "duration_s": 20.96
+      },
+      "baseline": {
+        "ok": true,
+        "returncode": 0,
+        "duration_s": 75.4
+      }
+    },
+    "failed_pages": [],
+    "vision_review": "advisory; it is not the blocking gate"
+  }
+}

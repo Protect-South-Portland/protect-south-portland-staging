@@ -26,6 +26,12 @@
   "paint": [],
   "grid_ragged": [
     {
+      "selector": ".campaign__body",
+      "pages": ["index.html"],
+      "widths": [1024, 1100, 1440],
+      "reason": "The campaign uses an asymmetric desktop grid. The left column continues below the shorter right rail; the empty cells are that rail's unused remainder, not a missing block. Phone widths use ordinary document flow."
+    },
+    {
       "selector": ".card-grid",
       "pages": ["past-work.html"],
       "widths": [768],

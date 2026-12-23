@@ -112,13 +112,13 @@
     "note": "Committed review images are head-region crops of full-page captures. Full-page before-and-after runs each contain 162 captures."
   },
   "tests": {
-    "pytest": "509 passed, 1 skipped in 118.38s on the integrated head; skip is test_map_pages_published_chrome_free because the private tank-farms source checkout is absent",
+    "pytest": "512 passed, 1 skipped in 117.02s on the final integrated tree; skip is test_map_pages_published_chrome_free because the private tank-farms source checkout is absent",
     "alignment_guard_before": "10 findings in 6 tank-farms captures",
     "alignment_guard_after": "0 findings in 6 tank-farms captures",
     "guard_visual_targeted": "24 passed",
-    "calendar_and_staging_serve": "42 passed on the integrated head",
+    "calendar_and_staging_serve": "42 passed; final calendar, serve, homepage-routing and alignment-guard selection: 69 passed",
     "campaign_date_build": "Default build selects America/New_York date; the UTC-midnight regression test failed before the change and passes afterward. Event data and widget templates are unchanged.",
-    "guard_all": "PASS on the integrated head: 27 pages, 135 captures at five standing widths, zero findings and zero baseline drift on darwin-arm64, completed in 64.4s",
+    "guard_all": "PASS on the final integrated tree: 27 pages, 135 captures at five standing widths, zero findings and zero baseline drift on darwin-arm64, completed in 63.69s",
     "release_check": "freshness and publication scan clean on the integrated head",
     "payload_sweep": "27 pages, 1 pair, 0 findings",
     "visual_check": "50 geometry checks and 20 validity crops clean"

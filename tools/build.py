@@ -21,6 +21,7 @@ import re
 import shutil
 import sys
 import urllib.parse
+from zoneinfo import ZoneInfo
 
 import psp_public
 
@@ -1139,12 +1140,13 @@ def apply_mailto_bodies(body: str) -> str:
 def build(out_dir: str, today=None) -> list:
     """Assemble every page into out_dir; return the list of pages written.
 
-    `today` selects the alert banner (default: the real date). A banner ships
-    only inside its window; when none is open the alert slot is the empty
-    string and no banner markup or script reaches any page.
+    `today` selects the alert banner and upcoming events. The default is the
+    campaign's local date, not the build host's UTC date, so an Eastern-time
+    laptop and a UTC CI runner produce the same tree at midnight UTC. A banner
+    ships only inside its window; when none is open the alert slot is empty.
     """
     if today is None:
-        today = datetime.date.today()
+        today = datetime.datetime.now(ZoneInfo("America/New_York")).date()
     alert = render_alert(active_banner(BANNERS, today))
     event_levels, all_events = load_events()
     upcoming = upcoming_events(all_events, today)

@@ -52,6 +52,42 @@ def build_on(tmp_path, day):
     return out
 
 
+def test_default_build_uses_campaign_local_date_at_utc_midnight(
+        tmp_path, monkeypatch):
+    """At 04:20 UTC on Dec. 23 it is still Dec. 22 in South Portland.
+
+    A UTC CI runner and an Eastern-time laptop must select the same events and
+    banner for a default build. Otherwise the freshness guard rejects a valid
+    tree at midnight UTC, as it did on 2026-12-23.
+    """
+    real_datetime = datetime
+
+    class HostDate(datetime.date):
+        @classmethod
+        def today(cls):
+            return cls(2026, 12, 23)
+
+    class HostDateTime(datetime.datetime):
+        @classmethod
+        def now(cls, tz=None):
+            value = cls(2026, 12, 23, 4, 20,
+                        tzinfo=real_datetime.timezone.utc)
+            return (value.astimezone(tz) if tz is not None
+                    else value.replace(tzinfo=None))
+
+    class HostDatetimeModule:
+        date = HostDate
+        datetime = HostDateTime
+        timezone = real_datetime.timezone
+        timedelta = real_datetime.timedelta
+
+    monkeypatch.setattr(build, "datetime", HostDatetimeModule)
+    out = tmp_path / "out"
+    build.build(str(out))
+    calendar = read(out, "assets/calendar/psp-events.ics")
+    assert "air-quality-legislation-subcommittee-2026-12-22" in calendar
+
+
 def event_items(page):
     return re.findall(
         r'<li class="calendar-event"[^>]*>(.*?)</li>', page, re.S)

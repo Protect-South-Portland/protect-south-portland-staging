@@ -1,0 +1,124 @@
+{
+  "date": "2026-12-22",
+  "pages": [
+    "404.html",
+    "about.html",
+    "act-now.html",
+    "calendar.html",
+    "clear-skies.html",
+    "coastal-flooding.html",
+    "contact.html",
+    "dec-1-workshop.html",
+    "donate.html",
+    "fertilizer-ban.html",
+    "for-officials.html",
+    "for-residents.html",
+    "index.html",
+    "map/embed.html",
+    "map/map.html",
+    "newsletter.html",
+    "open-letter-pingree.html",
+    "our-campaigns.html",
+    "past-work.html",
+    "pesticides.html",
+    "press.html",
+    "report-an-odor.html",
+    "share-your-story.html",
+    "tank-farms.html",
+    "toolkit.html",
+    "videos.html",
+    "yard-south-proposal.html"
+  ],
+  "page_count": 27,
+  "widths": [
+    360,
+    412,
+    768,
+    1024,
+    1280,
+    1440
+  ],
+  "captures_per_run": 162,
+  "capture_errors_before": [],
+  "capture_errors_after": [],
+  "defects": [
+    {
+      "page": "tank-farms.html",
+      "root_cause": "Page-scoped CSS capped .campaign-status at 34.5rem and overrode the button-only row to flex-start while the hero and divider used the full content column.",
+      "samples": [
+        {
+          "width": 360,
+          "before": "before/tank-farms-360.jpg",
+          "after": "after/tank-farms-360.jpg",
+          "status_right_delta_before_px": 0,
+          "status_right_delta_after_px": 0,
+          "cta_justify_before": null,
+          "cta_justify_after": "center"
+        },
+        {
+          "width": 412,
+          "before": "before/tank-farms-412.jpg",
+          "after": "after/tank-farms-412.jpg",
+          "status_right_delta_before_px": 0,
+          "status_right_delta_after_px": 0,
+          "cta_justify_before": null,
+          "cta_justify_after": "center"
+        },
+        {
+          "width": 768,
+          "before": "before/tank-farms-768.jpg",
+          "after": "after/tank-farms-768.jpg",
+          "status_right_delta_before_px": -107,
+          "status_right_delta_after_px": 0,
+          "cta_justify_before": null,
+          "cta_justify_after": "center"
+        },
+        {
+          "width": 1024,
+          "before": "before/tank-farms-1024.jpg",
+          "after": "after/tank-farms-1024.jpg",
+          "status_right_delta_before_px": -363,
+          "status_right_delta_after_px": 0,
+          "cta_justify_before": null,
+          "cta_justify_after": "center"
+        },
+        {
+          "width": 1280,
+          "before": "before/tank-farms-1280.jpg",
+          "after": "after/tank-farms-1280.jpg",
+          "status_right_delta_before_px": -439,
+          "status_right_delta_after_px": 0,
+          "cta_justify_before": null,
+          "cta_justify_after": "center"
+        },
+        {
+          "width": 1440,
+          "before": "before/tank-farms-1440.jpg",
+          "after": "after/tank-farms-1440.jpg",
+          "status_right_delta_before_px": -439,
+          "status_right_delta_after_px": 0,
+          "cta_justify_before": null,
+          "cta_justify_after": "center"
+        }
+      ]
+    }
+  ],
+  "unchanged_captures": 156,
+  "changed_captures": 6,
+  "evidence_crop": {
+    "top_px": 0,
+    "max_height_px": 1800,
+    "format": "JPEG quality 88",
+    "note": "Committed review images are head-region crops of full-page captures. Full-page before-and-after runs each contain 162 captures."
+  },
+  "tests": {
+    "pytest": "505 passed, 1 skipped in 118.34s; skip is test_map_pages_published_chrome_free because the private tank-farms source checkout is absent",
+    "alignment_guard_before": "10 findings in 6 tank-farms captures",
+    "alignment_guard_after": "0 findings in 6 tank-farms captures",
+    "guard_visual_targeted": "24 passed",
+    "guard_all": "PASS: 27 pages, 135 captures at five standing widths; zero findings and zero baseline drift on darwin-arm64",
+    "release_check": "freshness and publication scan clean",
+    "payload_sweep": "27 pages, 1 pair, 0 findings",
+    "visual_check": "50 geometry checks and 20 validity crops clean"
+  }
+}

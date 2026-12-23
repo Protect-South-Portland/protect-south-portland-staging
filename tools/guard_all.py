@@ -41,7 +41,7 @@ VISUAL_TOOL = os.path.join(ROOT, "tools", "guard_visual.py")
 BASELINE_TOOL = os.path.join(ROOT, "tools", "guard_baseline.py")
 
 LAYOUT_CHECKS = ("overflow", "offscreen", "masthead", "footer", "targets",
-                 "paint", "grids")
+                 "paint", "grids", "alignment")
 
 # A guard_content finding line: "  docs/index.html: retired_phrases [id]: ..."
 FINDING_RE = re.compile(r"^\s{2}(?P<path>[^\s:][^:]*): (?P<rule>[a-z_]+) "

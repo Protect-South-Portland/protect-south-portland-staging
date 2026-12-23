@@ -102,6 +102,7 @@ BOX_SELECTORS = (
     ".footer__grid",
     ".alert-strip",
     "#map",
+    *guard_visual.CAMPAIGN_HEAD_SELECTORS,
 )
 TYPE_SELECTORS = guard_visual.TYPE_SELECTORS
 

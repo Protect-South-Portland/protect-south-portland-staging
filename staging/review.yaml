@@ -9,28 +9,26 @@
 # entry carries a status of fixed, new, or not in this round; issue is the
 # staging-website-feedback number the entry answers, when there is one.
 
-round: The staging round review for December 22, 2026. This round audited 27 rendered pages at 360, 412, 768, 1024, 1280, and 1440 pixels. It found one alignment defect, on the tank farms campaign page, and corrected it without changing copy or the other pages. Rewritten every round.
+round: The staging round review for December 26, 2026. This round fixes the stretched rows in the Act now featured panel's right column and adds a deterministic vertical-gap audit over every built page. Copy is unchanged and no other page was touched. Rewritten every round.
 
 sections:
-  - title: Tank farms campaign page
-    href: tank-farms.html#content
+  - title: Act now ask panel
+    href: act-now.html#content
     entries:
       - status: fixed
-        text: The photo, Where things stand card, button row, and divider below it now share the same outer column. The status text keeps a readable measure inside the full-width card.
-      - status: fixed
-        text: Act now and City Council emails are centered as a button-only row, matching the rule used elsewhere on the site. The change also holds on a 360-pixel phone.
+        text: The two short asks, City Council meetings and Report an odor, now stack together at the top of the right column on an 18-pixel rhythm. The stretched grid rows that left a 196-pixel empty span at 768 (and an 80-pixel span at 1440) between the Next up widget and the report ask are gone, and each button sits directly under its own ask.
       - status: new
-        text: A deterministic alignment guard now checks those relationships on every render. It failed 10 times before the correction and passes at all six widths afterward.
-  - title: Site-wide alignment audit
+        text: A deterministic vertical-gap audit now checks every built page at 412, 768 and 1440 for empty vertical spans over 120 pixels inside multi-column blocks. It failed on the unfixed Act now panel at 768 and passes every page after the fix.
+      - status: not in this round
+        text: The arms-length copy, the Next up event widget inside the City Council meetings step, the persona pages, the calendar page, the homepage layout and every other built page keep their content and layout. The ask copy is unchanged.
+  - title: Staging agent notes
     href: index.html#content
     entries:
-      - status: fixed
-        text: The shared header, content, card, event widget, list, and footer grid was checked on every rendered page. Only the six tank-farms screenshots changed; the other 156 before-and-after captures are identical.
-      - status: not in this round
-        text: The open letter keeps its intentional 800-pixel paper column. The event widgets, persona-page prose, open-letter text and PDF, and parked persona round are unchanged.
+      - status: new
+        text: The site's AGENTS.md now records the operator's standing order to ship verified fixes to staging automatically under the existing gate, unless the operator says staging is reserved for a specific cherry-pick. The umbrella workspace notes carry the same standing order.
 
 deferred:
-  - Production PR #221 needs the tank-farms alignment correction and guard updates carried into its next refresh. Production was not touched in this staging round.
+  - Production PRs #221, #225 and #226 were not touched. This round carries the Act now vertical-gap fix on staging; upstream main and the production release branches stay as they were.
   - The named media contact. press.html still uses the volunteer inbox, and the named-spokesperson slot remains open.
   - LD 163 dating needs one alignment. The chaptered law says effective June 21, 2021, and the persona pages separate enactment in 2021 from that effective date. They make no signing-day claim. The legacy tank-farms page still says signed June 22, 2021; a copyeditor should settle the signing date rather than the agent.
   - The duplicated four-asks block. The same asks appear by hand on index.html, tank-farms.html and dec-1-workshop.html; the shared-block guard only covers the homepage and tank farms.

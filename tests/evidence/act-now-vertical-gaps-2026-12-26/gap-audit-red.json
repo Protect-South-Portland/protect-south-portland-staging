@@ -1,0 +1,155 @@
+{
+  "index.html": {
+    "412": [],
+    "768": [],
+    "1440": []
+  },
+  "dec-1-workshop.html": {
+    "412": [],
+    "768": [],
+    "1440": []
+  },
+  "about.html": {
+    "412": [],
+    "768": [],
+    "1440": []
+  },
+  "act-now.html": {
+    "412": [],
+    "768": [
+      {
+        "container": "div.ask-steps",
+        "column_left_px": 416,
+        "gap_px": 196,
+        "above_band": [
+          497,
+          519
+        ],
+        "below_band": [
+          715,
+          739
+        ]
+      }
+    ],
+    "1440": []
+  },
+  "tank-farms.html": {
+    "412": [],
+    "768": [],
+    "1440": []
+  },
+  "our-campaigns.html": {
+    "412": [],
+    "768": [],
+    "1440": []
+  },
+  "past-work.html": {
+    "412": [],
+    "768": [],
+    "1440": []
+  },
+  "get-involved.html": {
+    "412": {
+      "redirected_to": "act-now.html"
+    },
+    "768": {
+      "redirected_to": "act-now.html"
+    },
+    "1440": {
+      "redirected_to": "act-now.html"
+    }
+  },
+  "contact.html": {
+    "412": [],
+    "768": [],
+    "1440": []
+  },
+  "donate.html": {
+    "412": [],
+    "768": [],
+    "1440": []
+  },
+  "newsletter.html": {
+    "412": [],
+    "768": [],
+    "1440": []
+  },
+  "coastal-flooding.html": {
+    "412": [],
+    "768": [],
+    "1440": []
+  },
+  "clear-skies.html": {
+    "412": [],
+    "768": [],
+    "1440": []
+  },
+  "fertilizer-ban.html": {
+    "412": [],
+    "768": [],
+    "1440": []
+  },
+  "pesticides.html": {
+    "412": [],
+    "768": [],
+    "1440": []
+  },
+  "yard-south-proposal.html": {
+    "412": [],
+    "768": [],
+    "1440": []
+  },
+  "404.html": {
+    "412": [],
+    "768": [],
+    "1440": []
+  },
+  "map/map.html": {
+    "skipped": "not in the fixture build"
+  },
+  "map/embed.html": {
+    "skipped": "not in the fixture build"
+  },
+  "library.html": {
+    "412": {
+      "redirected_to": "tank-farms.html"
+    },
+    "768": {
+      "redirected_to": "tank-farms.html"
+    },
+    "1440": {
+      "redirected_to": "tank-farms.html"
+    }
+  },
+  "press.html": {
+    "412": [],
+    "768": [],
+    "1440": []
+  },
+  "tank-farms-history.html": {
+    "412": {
+      "redirected_to": "tank-farms.html"
+    },
+    "768": {
+      "redirected_to": "tank-farms.html"
+    },
+    "1440": {
+      "redirected_to": "tank-farms.html"
+    }
+  },
+  "report-an-odor.html": {
+    "412": [],
+    "768": [],
+    "1440": []
+  },
+  "share-your-story.html": {
+    "412": [],
+    "768": [],
+    "1440": []
+  },
+  "toolkit.html": {
+    "412": [],
+    "768": [],
+    "1440": []
+  }
+}

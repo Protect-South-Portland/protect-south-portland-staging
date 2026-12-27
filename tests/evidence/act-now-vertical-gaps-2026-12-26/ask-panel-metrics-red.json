@@ -1,0 +1,62 @@
+{
+  "1440": {
+    "width": 1440,
+    "gridTemplateColumns": "477px 477px",
+    "gridTemplateRows": "456.891px 151.25px",
+    "sideWrapper": false,
+    "steps": [
+      {
+        "top": 841,
+        "bottom": 1513,
+        "height": 672,
+        "left": 211
+      },
+      {
+        "top": 841,
+        "bottom": 1297,
+        "height": 457,
+        "left": 752
+      },
+      {
+        "top": 1361,
+        "bottom": 1513,
+        "height": 151,
+        "left": 752
+      }
+    ],
+    "nextUpHeight": 393,
+    "nextUpBottom": 1282,
+    "reportParagraphTop": 1361,
+    "gapNextUpToReportParagraph": 80
+  },
+  "768": {
+    "width": 768,
+    "gridTemplateColumns": "311px 311px",
+    "gridTemplateRows": "646.516px 292.062px",
+    "sideWrapper": false,
+    "steps": [
+      {
+        "top": 873,
+        "bottom": 1875,
+        "height": 1003,
+        "left": 41
+      },
+      {
+        "top": 873,
+        "bottom": 1519,
+        "height": 647,
+        "left": 416
+      },
+      {
+        "top": 1583,
+        "bottom": 1875,
+        "height": 292,
+        "left": 416
+      }
+    ],
+    "nextUpHeight": 476,
+    "nextUpBottom": 1396,
+    "reportParagraphTop": 1583,
+    "gapNextUpToReportParagraph": 187
+  }
+}

@@ -4528,14 +4528,18 @@ def test_act_now_ask_paragraphs_pin_no_orphans(docs):
     sha256 and, once measured, on the Wear-green step's 1-word "Ave." line
     at 412).
 
-    The 2026-12-05 recording is the timed-banner leg's: that leg moved every
-    built page's bytes (data-ends and a sunset branch on the alert strip, then
-    the banner leaving the served tree), so the 2026-11-25 recording was left
-    exactly as measured and the page was re-measured at both widths. Every
-    count is identical; only the sha256 moved.
+    The 2026-12-26 recording is the staging vertical-gap port's: the markup
+    change wraps the two short asks in .ask-steps__side (layout-only; copy is
+    unchanged), moving the built act-now.html sha256 at both widths while the
+    paragraph wrap stays identical - every count matches the 2026-12-22
+    recording (2/5/6 at 412, 8/5/3 at 1440); only the sha256 moved. The
+    recording lives in its own dated directory
+    (act-now-orphan-words-2026-12-26/), leaving the 2026-12-05 recording
+    untouched as history; the pin path was updated red-first - the suite
+    failed this test on the stale sha before the re-record landed.
     """
     path = os.path.join(ROOT, "tests", "evidence",
-                        "act-now-orphan-words-2026-12-05", "orphan-measure.json")
+                        "act-now-orphan-words-2026-12-26", "orphan-measure.json")
     import hashlib
     measured = json.load(open(path, encoding="utf-8"))
     assert measured["page_sha256"] == _act_now_page_sha256(docs), (
@@ -5602,15 +5606,25 @@ def test_ask_panel_headings_render_white_on_the_teal_field(docs):
     assert '<div class="callout callout--ask">' not in read(docs, "dec-1-workshop.html")
     assert '<div class="callout callout--ask">' in read(docs, "act-now.html")
 def test_act_now_panel_holds_three_steps(docs):
-    """Retargeted 2026-12-05 (post-Dec 1 cleanup, fb #22/#26).
+    """Retargeted 2026-12-05 (post-Dec 1 cleanup, fb #22/#26); restructured
+    2026-12-08 (operator directive: "there are huge gaps in the vertical tree
+    on the right"); ported to staging 2026-12-26 from production 34ee662.
 
     Row 109 held two ask steps: email and show up. After Dec. 1 the block
     holds three, all in the same lede type: email the Council, come to Council
-    meetings (no date announced), and report an odor. The grid lays out two
-    columns above 720px and one below. Release gate 2026-12-05, round 1: plain
-    auto-placement left the third step alone in the left column with the right
-    column empty below the show-up step (flagged at 768, 1100 and 1440), so
-    the email step spans both rows and the two short steps stack beside it.
+    meetings, and report an odor. The grid lays out two columns above 720px
+    and one below. Release gate 2026-12-05, round 1: plain auto-placement
+    left the third step alone in the left column with the right column empty
+    below the show-up step (flagged at 768, 1100 and 1440), so the email step
+    was made to span both grid rows. That span distributed the tall step's
+    height across both rows and stretched them, which spread the right
+    column's two short asks apart - on staging the Next up widget fills much
+    of the first row, so the audit measured a 196px hole at 768 (the defect
+    the 2026-12-26 vertical-gap UAT audit catches by name). The shape since
+    the port: the two short asks live in one .ask-steps__side wrapper that
+    stacks them on the 18px rhythm, the grid's rows are content-sized, and
+    nothing stretches. The staging-only Next up widget stays inside the
+    meetings step.
     """
     act = read(docs, "act-now.html")
     css = read(docs, "styles.css")
@@ -5620,13 +5634,27 @@ def test_act_now_panel_holds_three_steps(docs):
                   "<strong>Come to City Council meetings.</strong>",
                   "<strong>Report an odor.</strong>"):
         assert label in steps, label
+    assert '<div class="next-up" data-events-widget="next">' in steps
     assert "Dec. 1 at 6:30" not in steps
     assert "Highland" not in steps
     assert re.search(r"\.ask-steps \{[^}]*grid-template-columns: 1fr", css, re.S)
     assert re.search(r"@media \(min-width: 720px\) \{\s*\.ask-steps \{ grid-template-columns: 1fr 1fr; \}", css, re.S)
-    assert ".ask-steps .ask-step:first-child { grid-row: 1 / 3; }" in css, (
-        "the email step must span both rows so the third step does not leave "
-        "an empty column in the panel")
+    assert ".ask-steps__side {\n  display: flex;\n  flex-direction: column;\n  gap: 18px;\n}" in css, (
+        "the two short asks must stack in one side wrapper on the 18px "
+        "rhythm so the grid rows stay content-sized and nothing stretches")
+    css_no_comments = re.sub(r"/\*.*?\*/", "", css, flags=re.S)
+    assert ".ask-steps .ask-step:first-child { grid-row: 1 / 3; }" not in css_no_comments
+    ask_css = css[css.index(".ask-steps {"):css.index(".ask-step .lede")]
+    assert "grid-row" not in re.sub(r"/\*.*?\*/", "", ask_css, flags=re.S), (
+        "the two-row span rule is the defect: it stretched both rows to the "
+        "tall email step's height and spread the right column apart (the "
+        "homepage's .campaign__body grid-row placement is a separate rule)")
+    side = steps[steps.index('<div class="ask-steps__side">'):]
+    assert "<strong>Come to City Council meetings.</strong>" in side
+    assert "<strong>Report an odor.</strong>" in side
+    assert "<strong>Email the Council</strong>" not in side, (
+        "only the two short asks stack in the side wrapper; the tall email "
+        "step keeps the left column")
 def test_act_now_each_ask_centers_its_own_control(docs):
     """Retargeted 2026-12-05 (post-Dec 1 cleanup, fb #22/#26).
 

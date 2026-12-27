@@ -1,0 +1,44 @@
+{
+  "leg": "Act-now ask-paragraph orphan measurements, re-recorded by the staging vertical-gap port (ledger row 151's pin)",
+  "recorded": "2026-12-26",
+  "method": "headless Chromium over a fresh `tools/build.py --today 2026-11-30` fixture tree (the shared banner-window build the suite uses): for every .callout--ask .ask-step .lede paragraph, per-word Range rects grouped by line-top; last-line word count recorded at the two pinning widths",
+  "page_sha256": "62b907d37f2a0e5dcb5a561d6d57c6f64a87ad67d4fbf3c64c57e6f66dfc6ac9",
+  "pin_contract": "the sha256 must equal the built act-now.html's hash at test time, so any copy change invalidates the pin until a fresh measurement is recorded; every last_line_word_count must be >= 2",
+  "widths": {
+    "412": [
+      {
+        "opening": "Email the Council and th",
+        "last_line": "Manager today",
+        "last_line_word_count": 2
+      },
+      {
+        "opening": "Come to City Council mee",
+        "last_line": "Come to City Council meetings.",
+        "last_line_word_count": 5
+      },
+      {
+        "opening": "Report an odor. Every re",
+        "last_line": "the public record the Council sees.",
+        "last_line_word_count": 6
+      }
+    ],
+    "1440": [
+      {
+        "opening": "Email the Council and th",
+        "last_line": "Email the Council and the City Manager today",
+        "last_line_word_count": 8
+      },
+      {
+        "opening": "Come to City Council mee",
+        "last_line": "Come to City Council meetings.",
+        "last_line_word_count": 5
+      },
+      {
+        "opening": "Report an odor. Every re",
+        "last_line": "the Council sees.",
+        "last_line_word_count": 3
+      }
+    ]
+  },
+  "context": "re-recorded after the staging port of production 34ee662 (PR #226): the two short asks wrapped in .ask-steps__side and the grid's row-span rule dropped. Layout-only change, so counts are compared against the 2026-12-22 staging recording: 412 reads 2/5/6 and 1440 reads 8/5/3, identical; only the built act-now.html sha256 moved."
+}

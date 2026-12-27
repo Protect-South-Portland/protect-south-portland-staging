@@ -1,0 +1,32 @@
+{
+  "leg": "Act-now featured panel vertical gaps: staging port of production 34ee662 plus the sitewide vertical-gap UAT audit",
+  "date": "2026-12-26",
+  "branch": "bb/act-now-gaps-staging-2026-12-26 off staging-fork/main a0e928e",
+  "source_fix": "production release branch release/2026-12-23 commit 34ee662ac1884d340d37ae4539996e8d726c5d39 (PR #226)",
+  "directive": "This should never have passed a visual review, there are huge gaps in the vertical tree on the right. Add an automated UAT check for this kind of problem and fix this page specifically.",
+  "defect": "act-now.html's .ask-steps grid (1fr 1fr at >=720px) spanned the tall email step over both rows (grid-row: 1 / 3, the 2026-12-05 release-gate placement); row sizing distributed the tall step's height across both rows, stretching them, so the right column's two short asks sat at the tops of stretched rows. On staging the Next up event widget inside the Come to City Council meetings step fills most of the first row, so the hole measured 196px in the audit at 768 (187px from the widget bottom to the report paragraph) and 80px at 1440; production without the widget measured 240px at 1440.",
+  "fix": "the two short asks now stack in one .ask-steps__side wrapper (flex column, 18px gap) at the top of the right column; the grid has a single content-sized row so nothing stretches; buttons stay directly beneath their own ask paragraphs (row 129); the 64px gutter, the mobile stacked shape and the visual-brand tokens are unchanged. Staging-only content preserved: the arms-length copy, the Next up widget inside the City Council meetings step, persona pages, calendar page, homepage routing and alignment rules.",
+  "audit": "tests/test_vertical_gap_uat.py: headless-Chromium audit over every built page at 412, 768 and 1440; per multi-column container it groups children into columns, unions content fragments (text-line Range rects plus replaced elements), merges overlaps, and flags empty spans between fragments over 120px; trailing bottom-pinned controls (the cards' card__more, the row-152 shared axis) and meta-refresh redirect stubs are exempted by rule, recorded in the test docstring.",
+  "staging_adaptations": [
+    "AUDIT_WIDTHS is 412, 768, 1440 (production uses 412 and 1440). The staging-only Next up widget leaves the act-now defect's hole under the 120px threshold at 1440 (80px) while it measures 196px at the gate's tablet width 768, so 768 is audited to catch the staging defect red-first.",
+    "A grid whose visible children all carry an explicit grid-row placement compares fragments only within the same row band. The staging homepage's .campaign__body is such a grid (a figure/prose/map column beside a taller 280px sidebar row); the production grouping called the asymmetric sidebar band a 1367px hole between the prose and the map note. Auto-placed grids such as .ask-steps keep the production cross-row comparison that catches the stretched-row defect."
+  ],
+  "red": {
+    "tree": "staging-fork/main a0e928e (unfixed)",
+    "file": "gap-audit-red.json",
+    "findings": "1 flagged: act-now.html@768 div.ask-steps x=416 gap=196px between content bands [497,519] and [715,739]",
+    "metrics_file": "ask-panel-metrics-red.json",
+    "metrics": "1440: rows 456.891px 151.25px, report step stretched to 151px/292px at 768; gap from Next up bottom to report paragraph 80px at 1440, 187px at 768",
+    "screenshots": ["ask-panel-red-1440.png", "ask-panel-red-768.png"]
+  },
+  "green": {
+    "file": "gap-audit-green.json",
+    "findings": "0 findings, every built page at 412, 768 and 1440",
+    "metrics_file": "ask-panel-metrics-green.json",
+    "metrics": "1440: single row 672.141px, report step 135px natural height, gap Next up bottom to report paragraph 18px; 768: single row 1002.58px, report step 169px natural height, gap 18px",
+    "screenshots": ["ask-panel-green-1440.png", "ask-panel-green-768.png"]
+  },
+  "threshold_calibration": "120px: healthy rhythm on this site is the 18px stack gap and the 64px gutter; the staging defect's hole was 196px at 768 (production 240px at 1440); the largest intentional hole (our-campaigns card, trailing control) is 175px",
+  "orphan_pin_remeasure": "the markup change moved the built act-now.html sha256; re-measured into tests/evidence/act-now-orphan-words-2026-12-26/orphan-measure.json at both pinning widths with identical counts (2/5/6 at 412, 8/5/3 at 1440); only the hash moved (committed docs/act-now.html sha256 163c130e967a81c8b299d4750346874eec49bde3aeb4ffcdac3d73014f1e6d9c; fixture --today 2026-11-30 build sha256 62b907d37f2a0e5dcb5a561d6d57c6f64a87ad67d4fbf3c64c57e6f66dfc6ac9)",
+  "recorded": "2026-12-26"
+}

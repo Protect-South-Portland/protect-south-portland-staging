@@ -1420,15 +1420,29 @@ blockquote {
    stacked mobile shape keeps its 18px gap. */
 @media (min-width: 720px) {
   .ask-steps { grid-template-columns: 1fr 1fr; gap: 64px; }
+}
 
-  /* 2026-12-05 release gate: the panel carries three asks now, and plain
-     auto-placement put the report step in row 2 column 1 with column 2 empty
-     (the full-class review flagged the empty dark half at 768, 1100 and
-     1440). The email step spans both rows in the left column and the two
-     short asks stack in the right column, so both columns fill. The
-     per-column controls keep their shared bottom axis through the
-     .ask-step flex rule below. */
-  .ask-steps .ask-step:first-child { grid-row: 1 / 3; }
+/* The two short asks stack in the right column on the same 18px rhythm the
+   mobile stack uses (2026-12-08 operator directive, ported to staging
+   2026-12-26 from production commit 34ee662: "there are huge gaps in the
+   vertical tree on the right"). This replaces the 2026-12-05 release-gate
+   placement, which spanned the tall email step over both grid rows
+   (`.ask-steps .ask-step:first-child { grid-row: 1 / 3; }`): row sizing then
+   distributed the tall step's height across both rows, so the right column's
+   short asks sat at the tops of stretched rows. On staging the Next up
+   widget fills much of the first row, so the hole measured 196px in the
+   audit at 768 (187px to the report paragraph) and 80px at 1440 (recorded in
+   tests/evidence/act-now-vertical-gaps-2026-12-26/). With the short asks in
+   one side wrapper the grid has a single content-sized row: nothing
+   stretches, both columns keep their shapes, and the audit that pins this
+   (test_vertical_gap_uat.py) passes every page. Each button stays directly
+   beneath its own ask paragraph (row 129), the 64px gutter stands, and the
+   mobile stacked shape below 720px is unchanged - this rule is the mobile
+   stack too, since the wrapper is the grid's second item there. */
+.ask-steps__side {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
 }
 
 .ask-step .lede { margin: 0; }
@@ -1479,7 +1493,13 @@ blockquote {
      line's auto margin pins BOTH controls to the same shared bottom axis,
      with the 14px padding floor keeping the minimum gap. Each control stays
      in its own column (row 129 stands); below 720px the stacked shape is
-     untouched - the base .ask-step__action rule keeps its own margin. */
+     untouched - the base .ask-step__action rule keeps its own margin.
+     2026-12-26 amendment (staging port of production 34ee662): the ask
+     grid's rows are content-sized now (see the .ask-steps__side note above),
+     so the auto margin resolves to 0 and each control rests directly
+     beneath its own ask - row 129's placement, which is the shape the
+     operator re-ruled for this fix. The rules stand so the shared axis
+     returns automatically if a future row ever stretches. */
   .ask-step { display: flex; flex-direction: column; }
 
   .ask-step__action { margin-top: auto; padding-top: 14px; }

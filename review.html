@@ -127,27 +127,26 @@ li{margin:.35rem 0}
 <body>
 <main class="review">
 <h1>Staging round review</h1>
-<p class="round">The staging round review for December 22, 2026. This round audited 27 rendered pages at 360, 412, 768, 1024, 1280, and 1440 pixels. It found one alignment defect, on the tank farms campaign page, and corrected it without changing copy or the other pages. Rewritten every round.</p>
-<p class="meta">Served head <code>a0e928e553a887ec7e2edc9df52d7d8fd3e977a4</code>. Rendered <time datetime="2026-12-23T05:37:01+00:00">2026-12-23T05:37:01+00:00</time>.</p>
+<p class="round">The staging round review for December 26, 2026. This round fixes the stretched rows in the Act now featured panel&#x27;s right column and adds a deterministic vertical-gap audit over every built page. Copy is unchanged and no other page was touched. Rewritten every round.</p>
+<p class="meta">Served head <code>df14bbb771f30ac28ee217eab8309ae196c1bbe0</code>. Rendered <time datetime="2026-12-27T01:40:10+00:00">2026-12-27T01:40:10+00:00</time>.</p>
 <section>
-<h2><a href="https://staging.protectsouthportland.org/tank-farms.html#content">Tank farms campaign page</a></h2>
+<h2><a href="https://staging.protectsouthportland.org/act-now.html#content">Act now ask panel</a></h2>
 <ul>
-<li><span class="status status--fixed">fixed</span>The photo, Where things stand card, button row, and divider below it now share the same outer column. The status text keeps a readable measure inside the full-width card.</li>
-<li><span class="status status--fixed">fixed</span>Act now and City Council emails are centered as a button-only row, matching the rule used elsewhere on the site. The change also holds on a 360-pixel phone.</li>
-<li><span class="status status--new">new</span>A deterministic alignment guard now checks those relationships on every render. It failed 10 times before the correction and passes at all six widths afterward.</li>
+<li><span class="status status--fixed">fixed</span>The two short asks, City Council meetings and Report an odor, now stack together at the top of the right column on an 18-pixel rhythm. The stretched grid rows that left a 196-pixel empty span at 768 (and an 80-pixel span at 1440) between the Next up widget and the report ask are gone, and each button sits directly under its own ask.</li>
+<li><span class="status status--new">new</span>A deterministic vertical-gap audit now checks every built page at 412, 768 and 1440 for empty vertical spans over 120 pixels inside multi-column blocks. It failed on the unfixed Act now panel at 768 and passes every page after the fix.</li>
+<li><span class="status status--not-in-this-round">not in this round</span>The arms-length copy, the Next up event widget inside the City Council meetings step, the persona pages, the calendar page, the homepage layout and every other built page keep their content and layout. The ask copy is unchanged.</li>
 </ul>
 </section>
 <section>
-<h2><a href="https://staging.protectsouthportland.org/index.html#content">Site-wide alignment audit</a></h2>
+<h2><a href="https://staging.protectsouthportland.org/index.html#content">Staging agent notes</a></h2>
 <ul>
-<li><span class="status status--fixed">fixed</span>The shared header, content, card, event widget, list, and footer grid was checked on every rendered page. Only the six tank-farms screenshots changed; the other 156 before-and-after captures are identical.</li>
-<li><span class="status status--not-in-this-round">not in this round</span>The open letter keeps its intentional 800-pixel paper column. The event widgets, persona-page prose, open-letter text and PDF, and parked persona round are unchanged.</li>
+<li><span class="status status--new">new</span>The site&#x27;s AGENTS.md now records the operator&#x27;s standing order to ship verified fixes to staging automatically under the existing gate, unless the operator says staging is reserved for a specific cherry-pick. The umbrella workspace notes carry the same standing order.</li>
 </ul>
 </section>
 <section class="deferred">
 <h2>Not in this round</h2>
 <ul>
-<li>Production PR #221 needs the tank-farms alignment correction and guard updates carried into its next refresh. Production was not touched in this staging round.</li>
+<li>Production PRs #221, #225 and #226 were not touched. This round carries the Act now vertical-gap fix on staging; upstream main and the production release branches stay as they were.</li>
 <li>The named media contact. press.html still uses the volunteer inbox, and the named-spokesperson slot remains open.</li>
 <li>LD 163 dating needs one alignment. The chaptered law says effective June 21, 2021, and the persona pages separate enactment in 2021 from that effective date. They make no signing-day claim. The legacy tank-farms page still says signed June 22, 2021; a copyeditor should settle the signing date rather than the agent.</li>
 <li>The duplicated four-asks block. The same asks appear by hand on index.html, tank-farms.html and dec-1-workshop.html; the shared-block guard only covers the homepage and tank farms.</li>
